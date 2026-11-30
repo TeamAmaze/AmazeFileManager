@@ -34,7 +34,7 @@ object ConcatenateFileCommand : IRootCommand() {
         destinationPath: String,
     ) {
         val mountPoint = MountPathCommand.mountPath(destinationPath, MountPathCommand.READ_WRITE)
-        runShellCommand(
+        runShellCommandToList(
             "cat \"${RootHelper.getCommandLineString(sourcePath)}\"" +
                 " > \"${RootHelper.getCommandLineString(destinationPath)}\"",
         )

@@ -47,7 +47,7 @@ object MountPathCommand : IRootCommand() {
             READ_WRITE -> mountReadWrite(path)
             READ_ONLY -> {
                 val command = "umount -r \"$path\""
-                runShellCommand(command)
+                runShellCommandToList(command, requiresRoot = true)
                 null
             }
             else -> null
@@ -96,7 +96,7 @@ object MountPathCommand : IRootCommand() {
             } else if (mountArgument.contains("ro")) {
                 // read-only file system, remount as rw
                 val mountCommand = "mount -o rw,remount $mountPoint"
-                val mountOutput = runShellCommandToList(mountCommand)
+                val mountOutput = runShellCommandToList(mountCommand, requiresRoot = true)
                 return if (mountOutput.isNotEmpty()) {
                     // command failed, and we got a reason echo'ed
                     null

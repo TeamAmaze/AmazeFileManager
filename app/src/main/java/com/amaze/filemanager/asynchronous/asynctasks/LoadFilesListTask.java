@@ -41,6 +41,7 @@ import com.amaze.filemanager.application.AppConfig;
 import com.amaze.filemanager.database.SortHandler;
 import com.amaze.filemanager.database.UtilsHandler;
 import com.amaze.filemanager.fileoperations.exceptions.CloudPluginException;
+import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException;
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode;
 import com.amaze.filemanager.filesystem.FileProperties;
 import com.amaze.filemanager.filesystem.HybridFile;
@@ -51,6 +52,7 @@ import com.amaze.filemanager.filesystem.cloud.CloudUtil;
 import com.amaze.filemanager.filesystem.files.FileListSorter;
 import com.amaze.filemanager.filesystem.files.sort.SortType;
 import com.amaze.filemanager.filesystem.root.ListFilesCommand;
+import com.amaze.filemanager.filesystem.root.RootCommandFailureException;
 import com.amaze.filemanager.ui.activities.MainActivityViewModel;
 import com.amaze.filemanager.ui.fragments.CloudSheetFragment;
 import com.amaze.filemanager.ui.fragments.MainFragment;
@@ -195,7 +197,12 @@ public class LoadFilesListTask
         break;
       default:
         // we're neither in OTG not in SMB, load the list based on root/general filesystem
-        list = listDefault(mainActivityViewModel, mainFragment);
+        try {
+          list = listDefault(mainActivityViewModel, mainFragment);
+        } catch (RootCommandFailureException e) {
+          publishProgress(e);
+          return null;
+        }
         break;
     }
 
@@ -216,7 +223,17 @@ public class LoadFilesListTask
   @Override
   protected void onProgressUpdate(Throwable... values) {
     for (Throwable exception : values) {
-      if (exception instanceof SmbException) {
+      if (exception instanceof RootCommandFailureException) {
+        Context context = this.context.get();
+        if (context != null) {
+          Throwable cause = exception.getCause();
+          String message =
+              cause instanceof ShellNotRunningException
+                  ? cause.getMessage()
+                  : context.getString(R.string.root_command_failed);
+          Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+        }
+      } else if (exception instanceof SmbException) {
         if ("/".equals(Uri.parse(path).getPath())) {
           new AlertDialog.Builder(context.get())
               .setTitle(R.string.error_listfile_smb_title)
