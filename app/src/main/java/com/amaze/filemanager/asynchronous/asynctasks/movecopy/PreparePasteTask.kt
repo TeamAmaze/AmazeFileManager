@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2020 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -29,7 +29,6 @@ import com.afollestad.materialdialogs.DialogAction
 import com.afollestad.materialdialogs.MaterialDialog
 import com.amaze.filemanager.R
 import com.amaze.filemanager.asynchronous.asynctasks.fromTask
-import com.amaze.filemanager.asynchronous.asynctasks.movecopy.PreparePasteTask.CopyNode
 import com.amaze.filemanager.asynchronous.management.ServiceWatcherUtil
 import com.amaze.filemanager.asynchronous.services.CopyService
 import com.amaze.filemanager.databinding.CopyDialogBinding
@@ -43,6 +42,7 @@ import com.amaze.filemanager.filesystem.HybridFile
 import com.amaze.filemanager.filesystem.HybridFileParcelable
 import com.amaze.filemanager.filesystem.MakeDirectoryOperation
 import com.amaze.filemanager.filesystem.files.FileUtils
+import com.amaze.filemanager.filesystem.files.MediaConnectionUtils
 import com.amaze.filemanager.ui.activities.MainActivity
 import com.amaze.filemanager.utils.OnFileFound
 import com.amaze.filemanager.utils.Utils
@@ -62,6 +62,7 @@ import java.util.LinkedList
  * is a directory, the conflicts are resolved by inserting a node in [CopyNode] tree and then doing
  * BFS on this tree.
  */
+@Suppress("LabeledExpression")
 class PreparePasteTask(strongRefMain: MainActivity) {
     private lateinit var targetPath: String
     private var isMove = false
@@ -131,43 +132,54 @@ class PreparePasteTask(strongRefMain: MainActivity) {
             return
         }
 
-        val totalBytes = FileUtils.getTotalBytes(filesToCopy, context.get())
-        destination = HybridFile(openMode, targetPath)
-        destination.generateMode(context.get())
+        coroutineScope.launch {
+            val contextRef = context.get() ?: return@launch
+            val totalBytes = withContext(Dispatchers.IO) { FileUtils.getTotalBytes(filesToCopy, contextRef) }
+            destination =
+                withContext(Dispatchers.IO) {
+                    HybridFile(openMode, targetPath).apply { generateMode(contextRef) }
+                }
 
-        if (filesToCopy.isNotEmpty() &&
-            isMove &&
-            filesToCopy[0].getParent(context.get()) == targetPath
-        ) {
-            Toast.makeText(context.get(), R.string.same_dir_move_error, Toast.LENGTH_SHORT).show()
-            return
-        }
+            if (filesToCopy.isNotEmpty() &&
+                isMove &&
+                filesToCopy[0].getParent(contextRef) == targetPath
+            ) {
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(contextRef, R.string.same_dir_move_error, Toast.LENGTH_SHORT).show()
+                }
+                MediaConnectionUtils.scanFiles(contextRef, filesToCopy.toTypedArray())
+                return@launch
+            }
 
-        val isMoveSupported =
-            isMove &&
-                destination.mode == openMode &&
-                MoveFiles.getOperationSupportedFileSystem().contains(openMode)
+            val isMoveSupported =
+                isMove &&
+                    destination.mode == openMode &&
+                    MoveFiles.getOperationSupportedFileSystem().contains(openMode)
 
-        if (destination.usableSpace < totalBytes &&
-            !isMoveSupported
-        ) {
-            Toast.makeText(context.get(), R.string.in_safe, Toast.LENGTH_SHORT).show()
-            return
-        }
-        @Suppress("DEPRECATION")
-        progressDialog =
-            ProgressDialog.show(
-                context.get(),
-                "",
-                context.get()?.getString(R.string.checking_conflicts),
+            if (destination.usableSpace < totalBytes && !isMoveSupported) {
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(contextRef, R.string.in_safe, Toast.LENGTH_SHORT).show()
+                }
+                return@launch
+            }
+
+            withContext(Dispatchers.Main) {
+                @Suppress("DEPRECATION")
+                progressDialog =
+                    ProgressDialog.show(
+                        contextRef,
+                        "",
+                        contextRef.getString(R.string.checking_conflicts),
+                    )
+            }
+            checkConflicts(
+                isRootMode,
+                filesToCopy,
+                destination,
+                conflictingFiles,
+                conflictingDirActionMap,
             )
-        checkConflicts(
-            isRootMode,
-            filesToCopy,
-            destination,
-            conflictingFiles,
-            conflictingDirActionMap,
-        )
+        }
     }
 
     private fun checkConflicts(

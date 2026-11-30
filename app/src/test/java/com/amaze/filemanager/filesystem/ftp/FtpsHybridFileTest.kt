@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2022 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -20,9 +20,7 @@
 
 package com.amaze.filemanager.filesystem.ftp
 
-import com.amaze.filemanager.BuildConfig
-import com.amaze.filemanager.R
-import com.amaze.filemanager.application.AppConfig
+import com.amaze.filemanager.asynchronous.services.ftp.FtpServerSslKeyStoreProvider
 import com.amaze.filemanager.filesystem.ftp.NetCopyClientConnectionPool.FTPS_URI_PREFIX
 import com.amaze.filemanager.filesystem.ssh.test.TestUtils
 import com.amaze.filemanager.utils.X509CertificateUtil
@@ -31,16 +29,17 @@ import org.apache.ftpserver.listener.ListenerFactory
 import org.apache.ftpserver.ssl.ClientAuth
 import org.apache.ftpserver.ssl.impl.DefaultSslConfiguration
 import org.json.JSONObject
+import org.junit.After
 import org.junit.Ignore
 import java.security.KeyStore
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
 import javax.net.ssl.KeyManagerFactory
 import javax.net.ssl.TrustManagerFactory
-import javax.security.cert.X509Certificate
 
 @Ignore
 open class FtpsHybridFileTest : FtpHybridFileTest() {
     private lateinit var keyStore: KeyStore
-    private lateinit var keyStorePassword: CharArray
     protected lateinit var certInfo: JSONObject
 
     override val ftpPrefix: String
@@ -53,19 +52,30 @@ open class FtpsHybridFileTest : FtpHybridFileTest() {
     }
 
     override fun setUp() {
-        keyStore = KeyStore.getInstance("BKS")
-        keyStorePassword = BuildConfig.FTP_SERVER_KEYSTORE_PASSWORD.toCharArray()
-        keyStore.load(
-            AppConfig.getInstance().resources.openRawResource(R.raw.key),
-            keyStorePassword,
-        )
+        FtpServerSslKeyStoreProvider.keyStoreFactory = {
+            KeyStore.getInstance("BKS").apply {
+                load(null, null)
+            }
+        }
+
+        keyStore = FtpServerSslKeyStoreProvider.getKeyStore()
+        keyStore.load(null, null)
         certInfo =
             JSONObject(
                 X509CertificateUtil.parse(
-                    X509Certificate.getInstance(keyStore.getCertificate("ftpserver").encoded),
+                    CertificateFactory.getInstance(
+                        "X.509",
+                    ).generateCertificate(
+                        keyStore.getCertificate("ftpserver").encoded.inputStream(),
+                    ) as X509Certificate,
                 ),
             )
         super.setUp()
+    }
+
+    @After
+    override fun tearDown() {
+        FtpServerSslKeyStoreProvider.reset()
     }
 
     override fun saveConnectionSettings() = TestUtils.saveFtpConnectionSettings(USERNAME, PASSWORD, certInfo, PORT)
@@ -74,7 +84,7 @@ open class FtpsHybridFileTest : FtpHybridFileTest() {
         val keyManagerFactory =
             KeyManagerFactory
                 .getInstance(KeyManagerFactory.getDefaultAlgorithm())
-        keyManagerFactory.init(keyStore, keyStorePassword)
+        keyManagerFactory.init(keyStore, null)
         val trustManagerFactory =
             TrustManagerFactory
                 .getInstance(TrustManagerFactory.getDefaultAlgorithm())

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2020 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -38,11 +38,13 @@ import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.ConsumeParams
 import com.android.billingclient.api.ConsumeResponseListener
+import com.android.billingclient.api.PendingPurchasesParams
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryProductDetailsParams.Product
+import com.android.billingclient.api.QueryProductDetailsResult
 import org.slf4j.LoggerFactory
 import java.util.concurrent.Callable
 
@@ -58,12 +60,27 @@ class Billing(private val activity: BasicActivity) :
     private lateinit var productDetails: List<ProductDetails>
 
     // create new donations client
-    private lateinit var billingClient: BillingClient
+    private var billingClient: BillingClient
 
     // True if billing service is connected
     private var isServiceConnected = false
 
     private lateinit var donationDialog: MaterialDialog
+
+    init {
+        productList =
+            listOf(
+                createProductWith("donations"),
+                createProductWith("donations_2"),
+                createProductWith("donations_3"),
+                createProductWith("donations_4"),
+            )
+        billingClient =
+            BillingClient.newBuilder(activity).setListener(this).enablePendingPurchases(
+                PendingPurchasesParams.newBuilder().enableOneTimeProducts().build(),
+            ).build()
+        initiatePurchaseFlow()
+    }
 
     override fun onPurchasesUpdated(
         response: BillingResult,
@@ -92,11 +109,11 @@ class Billing(private val activity: BasicActivity) :
 
                 billingClient.queryProductDetailsAsync(
                     params.build(),
-                ) { responseCode: BillingResult, queryResult: List<ProductDetails> ->
-                    if (queryResult.isNotEmpty()) {
+                ) { responseCode: BillingResult, queryResult: QueryProductDetailsResult ->
+                    if (queryResult.productDetailsList.isNotEmpty()) {
                         // Successfully fetched product details
-                        productDetails = queryResult
-                        popProductsList(responseCode, queryResult)
+                        productDetails = queryResult.productDetailsList
+                        popProductsList(responseCode, queryResult.productDetailsList)
                     } else {
                         AppConfig.toast(activity, R.string.error_fetching_google_play_product_list)
                         @Suppress("ktlint:standard:max-line-length")
@@ -197,19 +214,6 @@ class Billing(private val activity: BasicActivity) :
             }
         }
 
-    init {
-        productList =
-            listOf(
-                createProductWith("donations"),
-                createProductWith("donations_2"),
-                createProductWith("donations_3"),
-                createProductWith("donations_4"),
-            )
-        billingClient =
-            BillingClient.newBuilder(activity).setListener(this).enablePendingPurchases().build()
-        initiatePurchaseFlow()
-    }
-
     /**
      * We executes a connection request to Google Play
      *
@@ -270,7 +274,7 @@ class Billing(private val activity: BasicActivity) :
                     val builder: MaterialDialog.Builder = MaterialDialog.Builder(context)
                     builder.title(R.string.donate)
                     builder.adapter(this, null)
-                    builder.theme(context.appTheme.getMaterialDialogTheme())
+                    builder.theme(context.appTheme.materialDialogTheme)
                     builder.cancelListener { purchaseProduct.purchaseCancel() }
                     donationDialog = builder.show()
                     null

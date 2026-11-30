@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2022 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -22,7 +22,6 @@ package com.amaze.filemanager.ui.activities
 
 import android.app.Application
 import android.content.Intent
-import android.provider.MediaStore
 import androidx.collection.LruCache
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
@@ -34,13 +33,15 @@ import com.amaze.filemanager.adapters.data.LayoutElementParcelable
 import com.amaze.filemanager.application.AppConfig
 import com.amaze.filemanager.asynchronous.asynctasks.searchfilesystem.BasicSearch
 import com.amaze.filemanager.asynchronous.asynctasks.searchfilesystem.DeepSearch
+import com.amaze.filemanager.asynchronous.asynctasks.searchfilesystem.FileSearch
 import com.amaze.filemanager.asynchronous.asynctasks.searchfilesystem.IndexedSearch
+import com.amaze.filemanager.asynchronous.asynctasks.searchfilesystem.ListElementsSearch
 import com.amaze.filemanager.asynchronous.asynctasks.searchfilesystem.SearchParameters
 import com.amaze.filemanager.asynchronous.asynctasks.searchfilesystem.SearchResult
 import com.amaze.filemanager.asynchronous.asynctasks.searchfilesystem.searchParametersFromBoolean
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
 import com.amaze.filemanager.filesystem.HybridFile
-import com.amaze.filemanager.filesystem.files.MediaConnectionUtils.scanFile
+import com.amaze.filemanager.filesystem.files.MediaConnectionUtils.scanFiles
 import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_REGEX
 import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_REGEX_MATCHES
 import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_SHOW_HIDDENFILES
@@ -117,18 +118,30 @@ class MainActivityViewModel(val applicationContext: Application) :
         query: String,
     ): LiveData<List<SearchResult>> {
         val searchParameters = createSearchParameters(mainActivity)
-
         val path = mainActivity.currentMainFragment?.currentPath ?: ""
+        val openMode =
+            mainActivity.currentMainFragment?.mainFragmentViewModel?.openMode ?: OpenMode.FILE
 
-        val basicSearch = BasicSearch(query, path, searchParameters, this.applicationContext)
+        val fileSearch: FileSearch =
+            if (openMode == OpenMode.CUSTOM || openMode == OpenMode.TRASH_BIN) {
+                ListElementsSearch(
+                    query,
+                    path,
+                    searchParameters,
+                    mainActivity.currentMainFragment?.mainFragmentViewModel?.listElements
+                        ?: emptyList(),
+                )
+            } else {
+                BasicSearch(query, path, searchParameters, this.applicationContext)
+            }
 
         lastSearchJob =
             viewModelScope.launch(Dispatchers.IO) {
-                basicSearch.search()
+                fileSearch.search()
             }
 
-        lastSearchLiveData = basicSearch.foundFilesLiveData
-        return basicSearch.foundFilesLiveData
+        lastSearchLiveData = fileSearch.foundFilesLiveData
+        return fileSearch.foundFilesLiveData
     }
 
     /**
@@ -138,22 +151,17 @@ class MainActivityViewModel(val applicationContext: Application) :
         mainActivity: MainActivity,
         query: String,
     ): LiveData<List<SearchResult>> {
-        val projection =
-            arrayOf(
-                MediaStore.Files.FileColumns.DATA,
-                MediaStore.Files.FileColumns.DISPLAY_NAME,
-            )
-        val cursor =
-            mainActivity
-                .contentResolver
-                .query(MediaStore.Files.getContentUri("external"), projection, null, null, null)
-                ?: return MutableLiveData()
-
         val searchParameters = createSearchParameters(mainActivity)
 
         val path = mainActivity.currentMainFragment?.currentPath ?: ""
 
-        val indexedSearch = IndexedSearch(query, path, searchParameters, cursor)
+        val indexedSearch =
+            IndexedSearch(
+                query,
+                path,
+                searchParameters,
+                applicationContext.contentResolver,
+            )
 
         lastSearchJob =
             viewModelScope.launch(Dispatchers.IO) {
@@ -235,10 +243,11 @@ class MainActivityViewModel(val applicationContext: Application) :
                                 OpenMode.TRASH_BIN,
                                 originalFilePath,
                             )
-                        scanFile(applicationContext, arrayOf(hybridFile))
+                        scanFiles(applicationContext, arrayOf(hybridFile))
                         val intent = Intent(MainActivity.KEY_INTENT_LOAD_LIST)
                         hybridFile.getParent(applicationContext)?.let {
                             intent.putExtra(MainActivity.KEY_INTENT_LOAD_LIST_FILE, it)
+                            intent.setPackage(applicationContext.packageName)
                             applicationContext.sendBroadcast(intent)
                         }
                         return true
@@ -291,10 +300,11 @@ class MainActivityViewModel(val applicationContext: Application) :
                                 OpenMode.TRASH_BIN,
                                 source,
                             )
-                        scanFile(applicationContext, arrayOf(hybridFile))
+                        scanFiles(applicationContext, arrayOf(hybridFile))
                         val intent = Intent(MainActivity.KEY_INTENT_LOAD_LIST)
                         hybridFile.getParent(applicationContext)?.let {
                             intent.putExtra(MainActivity.KEY_INTENT_LOAD_LIST_FILE, it)
+                            intent.setPackage(applicationContext.packageName)
                             applicationContext.sendBroadcast(intent)
                         }
                         return true

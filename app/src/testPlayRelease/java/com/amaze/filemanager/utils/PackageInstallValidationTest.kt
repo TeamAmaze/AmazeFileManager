@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2022 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -24,7 +24,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageInfo
 import android.os.Build.VERSION.SDK_INT
-import android.os.Build.VERSION_CODES.KITKAT
 import android.os.Build.VERSION_CODES.N
 import android.os.Build.VERSION_CODES.P
 import android.os.storage.StorageManager
@@ -65,7 +64,7 @@ import java.util.concurrent.TimeUnit
 @SuppressLint("SdCardPath")
 @RunWith(AndroidJUnit4::class)
 @Config(
-    sdk = [KITKAT, P],
+    sdk = [P],
     shadows = [ShadowPackageManager::class, ShadowMultiDex::class, ShadowTabHandler::class],
 )
 class PackageInstallValidationTest {

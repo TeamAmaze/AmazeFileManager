@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2024 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -38,6 +38,7 @@ import com.amaze.filemanager.filesystem.HybridFileParcelable;
 import com.amaze.filemanager.filesystem.SafRootHolder;
 import com.amaze.filemanager.filesystem.cloud.CloudUtil;
 import com.amaze.filemanager.filesystem.files.CryptUtil;
+import com.amaze.filemanager.filesystem.files.FileUtils;
 import com.amaze.filemanager.filesystem.files.MediaConnectionUtils;
 import com.amaze.filemanager.ui.activities.MainActivity;
 import com.amaze.filemanager.ui.fragments.CompressedExplorerFragment;
@@ -113,9 +114,13 @@ public class DeleteTask
       }
 
       // delete file from media database
-      if (!file.isSmb() && !file.isSftp())
-        MediaConnectionUtils.scanFile(
+      if (!file.isSmb() && !file.isSftp()) {
+        MediaConnectionUtils.scanFiles(
             applicationContext, files.toArray(new HybridFile[files.size()]));
+
+        if (FileUtils.NOMEDIA_FILE.equals(file.getName()))
+          MediaConnectionUtils.scanFile(applicationContext, file.getParent(applicationContext));
+      }
 
       // delete file entry from encrypted database
       if (file.getName(applicationContext).endsWith(CryptUtil.CRYPT_EXTENSION)) {
@@ -130,10 +135,11 @@ public class DeleteTask
   @Override
   public void onPostExecute(AsyncTaskResult<Boolean> result) {
 
-    Intent intent = new Intent(MainActivity.KEY_INTENT_LOAD_LIST);
     if (files.size() > 0) {
       String path = files.get(0).getParent(applicationContext);
+      Intent intent = new Intent(MainActivity.KEY_INTENT_LOAD_LIST);
       intent.putExtra(MainActivity.KEY_INTENT_LOAD_LIST_FILE, path);
+      intent.setPackage(applicationContext.getPackageName());
       applicationContext.sendBroadcast(intent);
     }
 

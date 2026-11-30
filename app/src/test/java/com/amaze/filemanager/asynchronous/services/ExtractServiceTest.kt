@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2021 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -38,6 +38,7 @@ import com.amaze.filemanager.BuildConfig
 import com.amaze.filemanager.R
 import com.amaze.filemanager.application.AppConfig
 import com.amaze.filemanager.fileoperations.filesystem.compressed.ArchivePasswordCache
+import com.amaze.filemanager.shadows.ShadowFileUtils
 import com.amaze.filemanager.shadows.ShadowMultiDex
 import com.amaze.filemanager.test.ShadowTabHandler
 import com.amaze.filemanager.test.TestUtils
@@ -48,6 +49,8 @@ import org.awaitility.Awaitility.await
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Ignore
 import org.junit.Rule
@@ -70,7 +73,14 @@ import java.nio.file.Paths
 import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
-@Config(shadows = [ShadowMultiDex::class, ShadowTabHandler::class], sdk = [P])
+@Config(
+    shadows = [
+        ShadowMultiDex::class,
+        ShadowTabHandler::class,
+        ShadowFileUtils::class,
+    ],
+    sdk = [P],
+)
 @LooperMode(LooperMode.Mode.PAUSED)
 @Suppress("TooManyFunctions", "StringLiteralDuplication")
 class ExtractServiceTest {
@@ -86,6 +96,11 @@ class ExtractServiceTest {
     private val tarXzfile: File
     private val tarBz2file: File
     private val sevenZipfile: File
+    private val maliciousTarGzFile: File
+    private val maliciousTarBz2File: File
+    private val maliciousTarXzFile: File
+    private val maliciousTarLzmaFile: File
+    private val maliciousSevenZipFile: File
     private val passwordProtectedZipfile: File
     private val passwordProtected7Zipfile: File
     private val listPasswordProtected7Zipfile: File
@@ -99,7 +114,7 @@ class ExtractServiceTest {
     @Rule
     @JvmField
     @RequiresApi(VERSION_CODES.R)
-    val allFilesPermissionRule =
+    val allFilesPermissionRule: GrantPermissionRule =
         GrantPermissionRule
             .grant(Manifest.permission.MANAGE_EXTERNAL_STORAGE)
 
@@ -117,6 +132,11 @@ class ExtractServiceTest {
             tarXzfile = File(this, "test-archive.tar.xz")
             tarBz2file = File(this, "test-archive.tar.bz2")
             sevenZipfile = File(this, "test-archive.7z")
+            maliciousTarGzFile = File(this, "malicious.tar.gz")
+            maliciousTarBz2File = File(this, "malicious.tar.bz2")
+            maliciousTarXzFile = File(this, "malicious.tar.xz")
+            maliciousTarLzmaFile = File(this, "malicious.tar.lzma")
+            maliciousSevenZipFile = File(this, "malicious.7z")
             passwordProtectedZipfile = File(this, "test-archive-encrypted.zip")
             passwordProtected7Zipfile = File(this, "test-archive-encrypted.7z")
             listPasswordProtected7Zipfile = File(this, "test-archive-encrypted-list.7z")
@@ -154,6 +174,11 @@ class ExtractServiceTest {
             getResourceAsStream("test-archive.tar.xz").copyTo(FileOutputStream(tarXzfile))
             getResourceAsStream("test-archive.tar.bz2").copyTo(FileOutputStream(tarBz2file))
             getResourceAsStream("test-archive.7z").copyTo(FileOutputStream(sevenZipfile))
+            getResourceAsStream("malicious.tar.gz").copyTo(FileOutputStream(maliciousTarGzFile))
+            getResourceAsStream("malicious.tar.bz2").copyTo(FileOutputStream(maliciousTarBz2File))
+            getResourceAsStream("malicious.tar.xz").copyTo(FileOutputStream(maliciousTarXzFile))
+            getResourceAsStream("malicious.tar.lzma").copyTo(FileOutputStream(maliciousTarLzmaFile))
+            getResourceAsStream("malicious.7z").copyTo(FileOutputStream(maliciousSevenZipFile))
             getResourceAsStream("test-archive-encrypted.zip")
                 .copyTo(FileOutputStream(passwordProtectedZipfile))
             getResourceAsStream("test-archive-encrypted.7z")
@@ -318,6 +343,72 @@ class ExtractServiceTest {
     }
 
     /**
+     * Test malicious 7z extraction exits with a regular error toast.
+     */
+    @Test
+    fun testExtractMalicious7z() {
+        performTest(maliciousSevenZipFile)
+        ShadowLooper.idleMainLooper()
+        await().atMost(10, TimeUnit.SECONDS).until { ShadowToast.getLatestToast() != null }
+        assertErrorOrInvalidEntriesToast()
+    }
+
+    /**
+     * Test malicious tar.gz extraction exits with a regular error toast.
+     */
+    @Test
+    fun testExtractMaliciousTarGz() {
+        performTest(maliciousTarGzFile)
+        ShadowLooper.idleMainLooper()
+        await().atMost(10, TimeUnit.SECONDS).until { ShadowToast.getLatestToast() != null }
+        assertErrorOrInvalidEntriesToast()
+    }
+
+    /**
+     * Test malicious tar.bz2 extraction exits with a regular error toast.
+     */
+    @Test
+    fun testExtractMaliciousTarBz2() {
+        performTest(maliciousTarBz2File)
+        ShadowLooper.idleMainLooper()
+        await().atMost(10, TimeUnit.SECONDS).until { ShadowToast.getLatestToast() != null }
+        assertErrorOrInvalidEntriesToast()
+    }
+
+    /**
+     * Test malicious tar.xz extraction exits with a regular error toast.
+     */
+    @Test
+    fun testExtractMaliciousTarXz() {
+        performTest(maliciousTarXzFile)
+        ShadowLooper.idleMainLooper()
+        await().atMost(10, TimeUnit.SECONDS).until { ShadowToast.getLatestToast() != null }
+        assertErrorOrInvalidEntriesToast()
+    }
+
+    /**
+     * Test malicious tar.lzma extraction exits with a regular error toast.
+     */
+    @Test
+    fun testExtractMaliciousTarLzma() {
+        performTest(maliciousTarLzmaFile)
+        ShadowLooper.idleMainLooper()
+        await().atMost(10, TimeUnit.SECONDS).until { ShadowToast.getLatestToast() != null }
+        assertErrorOrInvalidEntriesToast()
+    }
+
+    private fun assertErrorOrInvalidEntriesToast() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val latestToastText = ShadowToast.getTextOfLatestToast()
+        assertTrue(
+            setOf(
+                context.getString(R.string.error),
+                context.getString(R.string.multiple_invalid_archive_entries),
+            ).contains(latestToastText),
+        )
+    }
+
+    /**
      * Test password-protected zip.
      */
     @Test
@@ -374,11 +465,8 @@ class ExtractServiceTest {
         if (BuildConfig.FLAVOR == "play") {
             performTest(multiVolumeRarFileV5Part1)
             ShadowLooper.idleMainLooper()
-            await()
-                .atMost(10, TimeUnit.SECONDS)
-                .until {
-                    ShadowToast.getLatestToast() != null
-                }
+            assertNull(ShadowToast.getLatestToast())
+            assertNull(ShadowToast.getTextOfLatestToast())
         }
     }
 

@@ -23,12 +23,12 @@
     tools:ignore="MissingTranslation"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_name">Amaze File Manager</string>
-    <string name="drawer_open">Mở ngăn kéo điều hướng</string>
-    <string name="drawer_close">Thoát ngăn kéo điều hướng</string>
+    <string name="drawer_open">Mở ngăn kéo truy cập nhanh</string>
+    <string name="drawer_close">Đóng ngăn kéo truy cập nhanh</string>
     <string name="icon">biểu tượng</string>
     <string name="apps">Quản lý ứng dụng</string>
     <string name="ftp">Máy chủ FTP</string>
-    <string name="setting">Thiết lập</string>
+    <string name="setting">Cài đặt</string>
     <string name="select">Chọn mục</string>
     <string name="press_again">Nhấn lần nữa để thoát</string>
     <string name="open">Mở</string>
@@ -36,23 +36,24 @@
     <string name="uninstall">Gỡ bỏ</string>
     <string name="play">Cửa hàng Play</string>
     <string name="properties">Thuộc tính</string>
+    <string name="copyingapks">Đang sao chép %d tệp APK vào %s</string>
     <string name="delbook">Xoá dấu trang</string>
-    <string name="add_to_bookmarks">Thêm vào Bookmark</string>
+    <string name="add_to_bookmarks">Thêm vào Dấu trang</string>
     <string name="enterpath">Nhập đường dẫn</string>
     <string name="cancel">Thoát</string>
     <string name="create">Tạo</string>
-    <string name="loading">Đang tải&#8230;</string>
+    <string name="loading">Đang tải&amp;#8230;</string>
     <string name="file_empty">Tệp rỗng</string>
     <string name="error">Lỗi</string>
-    <string name="search_results">Tìm kết quả của %s</string>
+    <string name="search_results">Kết quả tìm kiếm của %s</string>
     <string name="rename">Đổi tên</string>
     <string name="save">Lưu</string>
-    <string name="bookmarks_added">Bookmark đã được thêm vào</string>
+    <string name="bookmarks_added">Đã thêm Dấu trang</string>
     <string name="fileexist">Tệp có cùng tên đã tồn tại </string>
-    <string name="name">Tên: </string>
+    <string name="name">Tên</string>
     <string name="date">Ngày: </string>
     <string name="location">Vị trí: </string>
-    <string name="size_capitalized">Kích thước</string>
+    <string name="size_capitalized">Kích thuớc</string>
     <string name="size">kích thước thư mục</string>
     <string name="enterzipname">Nhập tên Zip</string>
     <string name="no_app_found">Không tìm thấy ứng dụng để mở tệp</string>
@@ -74,12 +75,15 @@
     <string name="no">Không</string>
     <string name="dialog_delete_category_directories">Thư mục</string>
     <string name="dialog_delete_category_files">Tập tin</string>
-    <string name="dialog_delete_disclaimer">Bạn có thực sự muốn xóa các tập tin sau đây?</string>
+    <string name="dialog_delete_disclaimer">Bạn có thực sự muốn xóa các tập tin sau đây\?</string>
+    <string name="dialog_delete_temporarily_disclaimer">Are you sure you want to delete following items\?</string>
+    <string name="dialog_restore_disclaimer">Are you sure you want to restore following items\?</string>
     <string name="dialog_delete_title">Xác nhận</string>
     <string name="deleting">Đang xóa</string>
-    <string name="question_set_path_as_home">Bạn có muốn thiết lập đường dẫn hiện tại như nhà cho thẻ này?</string>
+    <string name="question_set_path_as_home">Bạn có muốn thiết lập đường dẫn hiện tại như nhà cho thẻ này\?</string>
     <string name="directorysort">Chế độ sắp xếp danh mục</string>
     <string name="sort_by">Sắp xếp theo</string>
+    <string name="sort_by_colon">Sort By:</string>
     <string name="sort_only_this">Chỉ thư mục này</string>
     <string name="theme">Chủ đề</string>
     <string name="random">Giao diện ngẫu nhiên</string>
@@ -107,6 +111,7 @@
     <string name="dark">Material Tối</string>
     <string name="daytime">Daytime</string>
     <string name="black">Đen (cho OLED)</string>
+    <string name="system">System (follow system theme)</string>
     <!--Skin-->
     <!--DirectorySortMode-->
     <string name="foldersOnTop">Thư mục trên đầu</string>
@@ -116,9 +121,11 @@
     <string name="sort_name">Tên</string>
     <string name="lastModified">Lần chỉnh sửa cuối</string>
     <string name="sort_size">Kích thuớc</string>
+    <string name="sort_relevance">Relevance</string>
     <!--ListMode-->
     <!--Folder-->
     <string name="pick_a_file">Chọn một tệp</string>
+    <string name="pick_files">Pick one or more files</string>
     <string name="process_viewer">Trình xem tiến trình</string>
     <string name="in_safe">Không đủ bộ nhớ</string>
     <string name="no_file_overwrite">Không có tệp ghi đè</string>
@@ -151,7 +158,7 @@
     <string name="thumb_summary">Hiện ảnh thu nhỏ ứng dụng và hình ảnh</string>
     <string name="thumb">Hiện ảnh thu nhỏ</string>
     <string name="hidden">Hiển thi tệp và thư mục ẩn</string>
-    <string name="lastModifiedSummary">Hiển thị ngày và thời gian khi tệp tin được sửa đổi lần cuối</string>
+    <string name="lastModifiedSummary">Show the date and time of last modification</string>
     <string name="lastModifiedPref">Hiện chỉnh sửa cuối</string>
     <string name="size_pref_summary">Hiện kích thước của tệp tin và số mục trong thư mục</string>
     <string name="size_pref">Hiện kích thước</string>
@@ -167,18 +174,19 @@
     <string name="root_directory">Root</string>
     <string name="add_shortcut">Thêm lối tắt</string>
     <string name="unsaved_changes">Những thay đổi vẫn chưa được lưu</string>
-    <string name="unsaved_changes_description">Bạn có thay đổi chưa được lưu, bạn có muốn lưu chúng trước khi thoát?</string>
+    <string name="unsaved_changes_description">Bạn có thay đổi chưa được lưu, bạn có muốn lưu chúng trước khi thoát\?</string>
     <string name="saving">Đang lưu</string>
     <string name="package_installer">Trình cài đặt gói</string>
     <string name="view">Xem</string>
     <string name="install">Cài đặt</string>
     <string name="archive">Lưu trữ</string>
-    <string name="archive_text">Đây là một gói lưu trữ. Hành động bạn muốn thực thi là gì?</string>
-    <string name="package_installer_text">Đây là một gói cài đặt. Hành động bạn muốn thực thi là gì?</string>
+    <string name="archive_text">Đây là một gói lưu trữ. Hành động bạn muốn thực thi là gì\?</string>
+    <string name="package_installer_text">Đây là một gói cài đặt. Hành động bạn muốn thực thi là gì\?</string>
     <string name="xda_title">Chủ đề tại XDA</string>
-    <string name="xda_summary">H&amp;Đ, Hướng dẫn &amp; Gỡ rối</string>
     <string name="circular_images">Dùng biểu tượng hình tròn cho hình ảnh và video</string>
     <string name="circular_icons">Dùng biểu tượng hình tròn</string>
+    <string name="follow_battery_saver_title">Follow battery saver</string>
+    <string name="follow_battery_saver_desc">If selected and the battery saver mode is turned on, the theme changes to dark theme</string>
     <string name="back_title">Điều hướng quay lại</string>
     <string name="back_summary">Kích hoạt điều hướng qua lại tại đỉnh của danh sách</string>
     <string name="details">Chi tiết</string>
@@ -204,7 +212,6 @@
     <string name="tamil_translation_title">Tiếng Tamil</string>
 
     <string name="zip_viewer">Trình xem Zip</string>
-    <string name="unin_system_apk">Đây là một ứng dụng hệ thống, xóa nó có thể dẫn đến sự mất ổn định hệ thống.\nThực thi?</string>
     <string name="warning">Cảnh báo</string>
     <string name="donate">Ủng hộ</string>
     <string name="archive_extract_folder">Thư mục lưu trữ giải nén</string>
@@ -232,13 +239,11 @@
     <string name="icon_color_title">Màu biểu tượng</string>
     <string name="icon_color_summary">Đặt màu cho biểu tượng</string>
     <string name="choose_color">Chọn màu</string>
-    <string name="files">Tệp</string>
+    <string name="files">Tập tin</string>
     <string name="textreader">Trình đọc văn bản thô</string>
     <string name="databasereader">Trình đọc dữ liệu</string>
     <string name="show_dividers">Hiện bộ chia</string>
     <string name="needs_access">Yêu cầu ghi truy cập</string>
-    <string name="needs_access_summary">Vui lòng chọn thư mục gốc của \t</string>
-    <string name="needs_access_summary1">\tđể ghi truy cập cho việc thao tác </string>
     <string name="smb_connection">Kết nối SMB</string>
     <string name="server_address">Địa chỉ IP máy chủ</string>
     <string name="username">Tên người dùng</string>
@@ -282,13 +287,12 @@
     <string name="cut">Cắt</string>
     <string name="search">Tìm kiếm</string>
     <string name="invalid_name">Tên không hợp lệ</string>
-    <string name="search_hint">Nhập để tìm kiếm&#8230;</string>
+    <string name="search_hint">Nhập để tìm kiếm&amp;#8230;</string>
     <string name="advanced_search">Tìm kiếm nâng cao</string>
     <string name="regular_expression">Cú pháp thường dùng</string>
     <string name="regular_expression_summary">Tìm kiếm dùng một dạng cú pháp BASH thường dùng</string>
     <string name="match_content">Khớp nội dung</string>
-    <string name="match_content_summary">Nếu đặt, cú pháp thường dùng sẽ được xuất hiện với toàn bộ tên tệp tin,
-        sẽ xem xét cho sự xuất hiện khác.</string>
+    <string name="match_content_summary">Nếu đặt, cú pháp thường dùng sẽ được xuất hiện với toàn bộ tên tệp tin,\n        sẽ xem xét cho sự xuất hiện khác.</string>
     <string name="start_ftp">Bắt đầu</string>
     <string name="stop_ftp">Ngừng</string>
     <string name="ftp_status_running">Đang chạy</string>
@@ -316,60 +320,8 @@
     <string name="translate_summary">Dịch Amaze sang ngôn ngữ của bạn</string>
     <string name="paypal_copy_message">Đã chép ID Paypal vào clipboard</string>
     <string name="searching_devices">Đang tìm kiếm thiết bị</string>
-    <string name="use_custom_ip">Dùng IP tuỳ chỉnh</string>
-    <string name="bookmark_lost">Không phát hiện dấu trang, đang tạo lại&#8230;</string>
+    <string name="bookmark_lost">Không phát hiện dấu trang, đang tạo lại&amp;#8230;</string>
 
-    <string name="smb_instructions">
-        <html>
-            <body>
-                <h1>Cách truy cập thư mục Windows được chia sẻ trên Android (SMB)</h1>\n\n
-                <ul>
-                    <li>
-                        <b>Cho phép Chia sẻ Tệp trên Windows</b>\n
-                    </li>
-                    <p style='margin-left: 40px'>
-                        Mở Control Panel, nhấp vào Choose HomeGroup and Sharing options dưới Network
-                        and Internet, và click \"Change Advanced Sharing Settings,\" bật tính năng \"File and
-                        Printer Sharing\".\n\n
-                    </p>
-
-                    <li>
-                        <b>Cài đặt Chia sẻ tệp Bổ sung</b>\n
-                    </li>
-                    <p style='margin-left: 40px'>
-                       Bạn cũng có thể muốn định cấu hình các cài đặt chia sẻ nâng cao khác tại đây. \n
-                       Ví dụ, bạn có thể cho phép truy cập vào các tệp của mình mà không cần mật khẩu nếu bạn tin tưởng tất cả
-                        các thiết bị trên mạng cục bộ của bạn. Sau khi bật tính năng File and Print Sharing, bạn có thể
-                        mở File Explorer hoặc Windows Explorer, nhấp chuột phải vào thư mục bạn muốn chia sẻ và
-                        chọn Properties. \n
-                        Nhấp vào nút Share và làm cho thư mục có sẵn trên mạng.\n\n
-                        </p>
-
-                    <li>
-                        <b>Đảm bảo cả hai thiết bị đều sử dụng cùng một Wifi</b>\n
-                    </li>
-                    <p style='margin-left: 40px'>
-                        Tính năng này làm cho các tệp có sẵn trên mạng cục bộ, vì vậy PC và thiết bị di động của bạn
-                        phải trên cùng một mạng cục bộ. Bạn không thể truy cập vào một thư mục Windows được chia sẻ
-                        qua Internet hoặc khi điện thoại thông minh của bạn được kết nối với dữ liệu di động - nó
-                        phải được kết nối với Wi-Fi.\n\n
-                    </p>
-
-                    <li>
-                        <b>Tìm địa chỉ IP</b>\n
-                    </li>
-                    <p style='margin-left: 40px'>
-                        Mở Command Prompt. Nhập \'ipconfig\' và nhấn Enter. Tìm kiếm Cổng mặc định
-                        dưới bộ điều hợp mạng của bạn cho địa chỉ IP của bộ định tuyến của bạn. Tìm
-                        \\\"Địa chỉ IPv4\\\" trong cùng một phần bộ điều hợp để tìm địa chỉ IP máy tính
-                        của bạn.\n\n
-                    </p>
-
-                    <b>Nhập chi tiết vào hộp thoại SMB</b>\n
-                </ul>
-            </body>
-        </html>
-    </string>
     <string name="share_limit">Không thể chia sẻ hơn 100 tập tin</string>
     <string name="otg_access">Chọn thư mục gốc của thiết bị OTG</string>
     <string name="information">Thông tin</string>
@@ -454,7 +406,7 @@
     <string name="cloud_connection">Kết nối đám mây</string>
     <string name="cloud_connection_new">Kết nối đám mây mới</string>
     <string name="cloud_dropbox">Dropbox</string>
-    <string name="cloud_drive">Google Drive&#8482;</string>
+    <string name="cloud_drive">Google Drive&amp;#8482;</string>
     <string name="cloud_onedrive">OneDrive</string>
     <string name="cloud_box">Hộp</string>
     <string name="cloud_get">Tải xuống plugin Đám mây</string>
@@ -499,15 +451,13 @@
     <string name="crypt_decrypt">Giải mã</string>
     <string name="operation_fail_following">Thao tác không thành công đối với các tệp sau</string>
     <string name="crypt_pref_master_password_title">Mật khảu chính</string>
-    <string name="crypt_pref_master_password_summary">Đặt một mật khẩu chính để mã hóa.
-         Để trống để loại bỏ.</string>
+    <string name="crypt_pref_master_password_summary">Đặt một mật khẩu chính để mã hóa.\n         Để trống để loại bỏ.</string>
     <string name="crypt_pref_fingerprint_title">Dấu vân tay</string>
     <string name="crypt_pref_fingerprint_summary">Sử dụng dấu vân tay để xác thực mã hóa</string>
     <string name="crypt_fingerprint_no_permission">Thiếu quyền sử dụng dấu vân tay</string>
     <string name="crypt_fingerprint_not_enrolled">Không có dấu vân tay nào được đăng ký</string>
     <string name="crypt_fingerprint_no_security">Không có màn hình khóa bảo mật nào được tìm thấy</string>
-    <string name="crypt_warning_key">Hãy lưu ý, khi bạn thay đổi hình thức bảo mật của mình từ
-        Cài đặt hệ thống, bạn sẽ không thể giải mã nội dung này.</string>
+    <string name="crypt_warning_key">Hãy lưu ý, khi bạn thay đổi hình thức bảo mật của mình từ\n        Cài đặt hệ thống, bạn sẽ không thể giải mã nội dung này.</string>
     <string name="warning_never_show">Đừng thông báo lại</string>
     <string name="warning_confirm">Hiểu rồi!</string>
     <string name="crypt_encryption_fail">Không mã hóa được</string>
@@ -530,9 +480,8 @@
     <string name="question_delete_bookmark">Xoá dấu trang</string>
 
     <string name="cloud_error_plugin">Không tìm thấy plugin Amaze Cloud. Vui lòng tải xuống từ Cửa hàng Play.</string>
-    <string name="cloud_error_failed_restart">Không thể tải kết nối.
-        Vui lòng mở Amaze Cloud một lần.</string>
-    <string name="cloud_remove">Bạn có muốn xóa kết nối đám mây không?</string>
+    <string name="cloud_error_failed_restart">Không thể tải kết nối.\n        Vui lòng mở Amaze Cloud một lần.</string>
+    <string name="cloud_remove">Bạn có muốn xóa kết nối đám mây không\?</string>
     <string name="cloud_fail_authenticate">Không thể xác thực</string>
     <string name="cloud_share_copied">Đã sao chép liên kết có thể chia sẻ vào khay nhớ tạm</string>
     <string name="copy_low_memory">Sắp hết bộ nhớ, vui lòng dọn một số RAM</string>
@@ -556,7 +505,7 @@
     <string name="failed_cloud_api_key">Không xác thực được plugin Cloud</string>
 
     <string name="local_inet_addr_error">Lỗi khi lấy địa chỉ inet cục bộ</string>
-    <string name="intent_save_as">Lưu thành&#8230;</string>
+    <string name="intent_save_as">Lưu thành&amp;#8230;</string>
     <string name="go">Đi</string>
     <string name="advanced">Nâng cao</string>
     <string name="typeable_paths_title">Đường dẫn tùy chỉnh</string>
@@ -573,13 +522,14 @@
     <string name="channel_name_ftp">Máy chủ FTP Amaze</string>
     <string name="channel_description_ftp">Thông báo từ Máy chủ FTP Amaze File Manager </string>
 
-    <string name="processing">Đang xử lí&#8230;</string>
+    <string name="processing">Đang xử lí&amp;#8230;</string>
     <string name="failed_no_connection">Không tải được tệp. Vui lòng kiểm tra kết nối của bạn.</string>
 
     <string name="update">CẬP NHẬT</string>
 	<string name="scp_connection">Kết nối SCP/SFTP</string>
+    <string name="ftp_connection">FTP Connection</string>
+    <string name="ftps_connection">FTP over SSL Connection</string>
     <string name="scp_port">Cổng</string>
-    <string name="ssh_host_key_verification_prompt">Tính xác thực của máy chủ \'%1$s\' không thể được thiết lập.\n\n%2$s dấu vân tay chính là %3$s.\n\nVui lòng nhấn \"Có\" để xác nhận danh tính; nếu không, vui lòng nhấn \"Không\".</string>
     <string name="ssh_host_key_verification_prompt_title">Xác minh Máy chủ</string>
     <string name="ssh_select_pem_button">Khóa cá nhân SSH</string>
     <string name="ssh_pem_key_parse_error">Không thể đọc PEM đã chọn: %s</string>
@@ -588,7 +538,6 @@
     <string name="ssh_authentication_failure_key">Đăng nhập thất bại: Không thể xác thực với tên người dùng và khóa cá nhân được cung cấp.</string>
     <string name="ssh_connect_failed">Không thể kết nối với %1$s:%2$d: %3$s</string>
     <string name="ssh_connect_failed_host_key_changed_title">CẢNH BÁO: NHẬN DIỆN TRANG WEB TỪ XA ĐÃ THAY ĐỔI!</string>
-    <string name="ssh_connect_failed_host_key_changed_message">CÓ THỂ MỘT AI ĐÓ ĐANG LÀM GÌ ĐÓ BẨN THỈU!\n\nMột người nào đó có thể đang nghe trộm bạn ngay bây giờ (tấn công man-in-the-middle)! Cũng có thể là khóa máy chủ vừa được thay đổi. Tệp tham chiếu cho khóa công khai do máy chủ từ xa gửi không khớp với tệp được lưu trữ trong Amaze.\n\nVui lòng liên hệ với quản trị viên hệ thống của bạn hoặc thiết lập kết nối mới để tiếp tục kết nối với máy chủ.</string>
     <string name="ssh_key_prompt_passphrase">Vui lòng nhập cụm mật khẩu chính.</string>
     <string name="add_shortcut_not_supported_by_launcher">Tạo lối tắt không được hỗ trợ bởi trình khởi chạy của bạn.</string>
     
@@ -610,6 +559,7 @@
     <string name="create_file_suggest_txt_extension">Được khuyến khích nên sử dụng \".txt\" để làm phần mở rộng tệp.</string>
     <string name="ssh_select_pem">Chọn khóa cá nhân để xác thực</string>
     <string name="ssh_key_invalid_passphrase">Cụm mật khẩu không hợp lệ.</string>
+    <string name="ssh_key_no_decoder_decrypt">No valid decoder to decrypt PEM.</string>
     <string name="encryption_fail_copy">Không cập nhật được mục nhập mã hóa trong cơ sở dữ liệu</string>
     <string name="extracted">Đã giải nén</string>
     <string name="compressed">Đã nén</string>
@@ -617,11 +567,15 @@
     <string name="no_obtainable_info">Không có thông tin nào về tập tin này</string>
     <string name="reopen_from_source">Không thể, vui lòng mở lại từ ứng dụng cuối cùng</string>
     <string name="no_file_error">Đã xảy ra lỗi, không có gì để mở</string>
+    <string name="file_too_long">The file is too long and cannot be edited, however you can read the first %d characters</string>
     <string name="file_read_only">Tệp được mở là tệp chỉ đọc.</string>
     <string name="got_it">Hiểu rồi!</string>
-    <string name="encrypt_file_save_as">Lưu tập tin đã mã hóa thành&#8230;</string>
-    <string name="encrypt_folder_save_as">Lưu thư mục đã mã hóa thành&#8230;</string>
+    <string name="encrypt_file_save_as">Lưu tập tin đã mã hóa thành&amp;#8230;</string>
+    <string name="encrypt_folder_save_as">Lưu thư mục đã mã hóa thành&amp;#8230;</string>
+    <string name="encrypt_option_use_aze">Use Amaze Encryption Format</string>
     <string name="encrypt_file_must_end_with_aze">Các tệp được mã hóa phải sử dụng \".aze\" làm phần mở rộng tệp.</string>
+    <string name="encrypt_file_must_end_with_aes">Encrypted files must use \".aes\" as the file extension.</string>
+    <string name="error_aescrypt_decrypt_failed">Cannot decrypt \'%1$s\': \'%2$s\'</string>
     <string name="cannot_overwrite">Không thể ghi đè tập tin</string>
     <string name="saved_single_file">Tập tin được lưu thành \'%s\'.</string>
     <string name="saved_multi_files">%d tập tin đã lưu.</string>
@@ -640,7 +594,6 @@
     <string name="close">Thoát</string>
     <string name="bookmark_exists">Dấu trang tồn tại</string>
     <string name="hide_media">Ẩn khỏi trình duyệt phương tiện</string>
-    <string name="ssh_connect_failed_host_key_changed_prompt">CÓ THỂ MỘT AI ĐÓ ĐANG LÀM GÌ ĐÓ BẨN THỈU!\n\nMột người nào đó có thể đang nghe trộm bạn ngay bây giờ (tấn công man-in-the-middle)! Cũng có thể là khóa máy chủ vừa được thay đổi. Vân tay cho khóa công khai do máy chủ từ xa gửi không khớp với vân tay được lưu trữ trong Amaze.\n\nBạn có thể tiếp tục cập nhật vân tay máy chủ hoặc hủy cập nhật cài đặt kết nối SSH.</string>
     <string name="update_host_key">Cập nhật khóa máy chủ</string>
     <string name="cancel_recommended">Hủy (Khuyến khích)</string>
     <string name="failed_install_apk">Cài đặt thất bại</string>
@@ -669,7 +622,6 @@
     <string name="error_snackbar_action">Báo cáo</string>
     <string name="what_device_headline">Thông tin:</string>
     <string name="what_happened_headline">Đã xảy ra:</string>
-    <string name="info_labels">Lỗi:\\nYêu cầu:\\nThời gian:\\nGói:\\nPhiên bản:\\nPhiên bản HĐH:\\nThiết bị:\\nMẫu:\\nSản phẩm:</string>
     <string name="your_comment">Bình luận của bạn (trong Tiếng Anh):</string>
     <string name="error_details_headline">Chi tiết:</string>
     <string name="app_ui_crash">Ứng dụng/UI gặp sự cố</string>
@@ -688,7 +640,6 @@
     <string name="ftp_readonly">Truy cập chỉ đọc</string>
     <string name="legacy_listing_title">Sử dụng danh sách cũ cho root</string>
     <string name="legacy_listing_summary">Nếu được bật, sẽ sử dụng phương pháp cũ để liệt kê các tệp</string>
-    <string name="error_unsupported_v5_rar">Lưu trữ RAR \"%s\" là lưu trữ RAR v5 không được hỗ trợ.</string>
     <string name="ftp_prompt_restart_server">Bạn sẽ cần khởi động lại máy chủ FTP để các thay đổi có hiệu lực.</string>
     <string name="error_permission_denied">Quyền bị từ chối</string>
     <string name="error_archive_password_incorrect">Mật khẩu lưu trữ sai.</string>
@@ -700,29 +651,106 @@
     <string name="choose_operation">Chọn thao tác để thực hiện</string>
     <string name="remember">Nhớ cho lần sau</string>
     <string name="ftp_prompt_accept_first_start_saf_access_title">Cấp quyền truy cập SAF cho máy chủ FTP</string>
-    <string name="ftp_prompt_accept_first_start_saf_access">Vì đây là lần đầu tiên bạn chạy máy chủ FTP và bạn đang sử dụng bộ nhớ trong của thiết bị làm thư mục chia sẻ, vui lòng cho phép Amaze truy cập bộ nhớ bằng SAF.\n\n
-
-Bạn chỉ cần làm điều này một lần cho đến lần tiếp theo bạn chọn một vị trí mới để chia sẻ.</string>
-    <string name="android_data_prompt_saf_access">Kể từ Android 10, Android đã áp đặt các hạn chế đối với một số thư mục nhất định và họ cần truy cập bằng Storage Access Framework.\n\nVui lòng cho phép Amaze truy cập vào thư mục từ trình quản lý tệp của hệ thống bằng cách nhấn vào \"Cho phép truy cập\".</string>
     <string name="android_data_prompt_saf_access_title">Cấp quyền truy cập SAF</string>
     <string name="ftp_preference_saf_filesystem_title">Sử dụng filesystem cũ</string>
     <string name="ftp_preference_saf_filesystem">Bật tính năng này để được hỗ trợ sử dụng bộ nhớ ngoài của thiết bị trên các phiên bản Android mới hơn</string>
-    <string name="ftp_server_fallback_path_reset_prompt">Đường dẫn chia sẻ của máy chủ FTP đã được đặt lại thành bộ nhớ trong khi bạn đang chuyển về triển khai filesystem cũ. Vui lòng chọn một đường dẫn mới bằng cách sử dụng menu ở trên cùng bên phải nếu cần.</string>
+    <string name="ftp_server_fallback_path_reset_prompt">FTP server shared path had been reset to internal storage as you are switching back to legacy filesystem implementation. Please select a new path using the menu on the top right as necessary.</string>
+    <string name="ftp_server_reset_notify">FTP server shared path had been reset to internal storage</string>
+    <string name="ftp_server_root_unavailable">You are choosing a path which requires root access. Please enable root explorer in settings if your device is rooted.</string>
     <string name="compressed_explorer_fragment_error_open_uri">Lỗi khi mở URI \"%s\" để đọc.</string>
     <string name="error_empty_archive">\"%s\" là một tệp lưu trữ trống.</string>
+    <string name="error_bad_archive_without_info">\"%s\" is a corrupted archive.</string>
     <string name="security_error">Tập tin không thể được mở bằng ứng dụng này</string>
     <string name="cloud_drive_tooltip">Tạo một kết nối Google Drive™ để quản lý tệp từ trong Amaze File Manager.</string>
     <string name="signin_with_google_title">Xác thực để sử dụng Google Drive™</string>
     <string name="show_system_apps">Hiện ứng dụng hệ thống</string>
     <string name="system_apps">Ứng dụng hệ thống</string>
-    <string name="third_party_apps">Ứng dụng bên thứ ba</string>
     <string name="select_inverse">Chọn ngược lại</string>
     <string name="select_by_type">Chọn theo loại</string>
     <string name="select_by_date">Chọn theo ngày</string>
     <string name="select_similar">Chọn tương tự</string>
+    <string name="select_fill">Select fill</string>
     <string name="error_fetching_google_play_product_list">Lỗi khi lấy danh sách sản phẩm từ Google Play.</string>
-    <string name="grant_all_files_permission"><html><body>Amaze cần quyền truy cập tất cả tệp để tiếp tục.
-        \nỞ màn hình tiếp theo, vui lòng chọn <b>Amaze</b> và chọn tuỳ chọn <b>Cho phép quản lý tất cả tệp</b>.
-            \n\n<font color='#ff6347'><i>Việc huỷ hộp thoại này sẽ thoát ứng dụng.</i></font></body></html></string>
-</resources>
+    <string name="user_apps">User apps</string>
+    <string name="appearance">Appearance</string>
+    <string name="behavior">Behavior</string>
+    <string name="appearance_summary">Customize the theme, colors and appearance of the file manager</string>
+    <string name="ui_summary">Control what information to show, customize the sidebar, and toggle UI preferences</string>
+    <string name="behavior_summary">Modify behaviors such as advanced search and whether to open files as a new task</string>
+    <string name="security_summary">Set up password and encryption</string>
+    <string name="backup_summary">Export/Import Amaze settings</string>
+
+
+    <string name="pref_export">Export</string>
+    <string name="pref_export_summary">Export settings</string>
+    <string name="pref_import">Import</string>
+    <string name="pref_import_summary">Import settings</string>
+
+    <string name="quick_desc">Files recently accessed through Amaze</string>
+    <string name="recent_desc">Recently created or modified files</string>
+    <string name="error_cannot_find_way_open">Could not find way to open the file</string>
+    <string name="error_cant_decompress_that_file">Cannot process the requested archive</string>
+    <string name="analyse_storage">Analyse Storage</string>
+    <string name="download">Download</string>
+    <string name="wifip2p">Wi-Fi P2P</string>
+    <string name="amaze_utils_installed_alias">Thank you for installing Amaze File Utilities. You\'re being redirected to the app.</string>
+    <string name="image_viewer">Amaze Image Viewer</string>
+    <string name="video_player">Amaze Video Player</string>
+    <string name="amaze_audio_player">Amaze Music Player</string>
+    <string name="pdf_viewer">Amaze Document Viewer</string>
+    <string name="docx_viewer">Amaze Document Viewer</string>
+    <string name="share_logs">Share logs</string>
+    <string name="share_logs_summary">Share captured logs via email / telegram</string>
+    <string name="open_with_amaze">Open with Amaze</string>
+    <string name="confirmation">Confirmation</string>
+    <string name="error_google_play_cannot_update_myself">Per Google Play policy mandates, apps are not allowed to update itself on its own. Please update app from Google Play.</string>
+    <string name="error_cannot_get_package_info">Unable to get package info from file \"%s\". Either the specified file is not an APK, or the package file is corrupt.</string>
+    <string name="preference_delete_confirmation">Delete confirmation</string>
+    <string name="preference_delete_confirmation_summary">Ask for confirmation before deleting files. Disabling this is highly discouraged!</string>
+    <string name="protocol_ftps">Secure FTP</string>
+    <string name="unavailable">Unavailable</string>
+
+    <string name="exporting_failed">Exporting failed: could not write the backup file</string>
+    <string name="importing_failed">Importing failed: could not read the backup file</string>
+    <string name="importing_completed">Importing completed</string>
+    <string name="invalid_backup_file">Invalid backup file</string>
+    <string name="import_failed_for">Import failed for:</string>
+    <string name="cloud_error_fdroid">Amaze Cloud Plugin not supported with F-Droid version. Please use Play Store version of Amaze.</string>
+    <string name="disable_player_intent_filters">Disable player intent filters</string>
+    <string name="disable_player_intent_filters_summary">Disables Amaze inbuilt media players from file chooser</string>
+    <string name="no_app_found_intent">No app found to handle this intent. Do you have DocumentsUI installed\?</string>
+    <string name="cloud_connection_credentials_cleared">Cloud Connection credentials cleared</string>
+    <string name="cloud_connection_credentials_cleared_msg">Unfortunately, we were unable to migrate your cloud connection credentials to the new database schema, and we had to remove them from the app. Please create the cloud connection again.</string>
+    <string name="not_finding_what_you_re_looking_for">Not finding what you\'re looking for\?</string>
+    <string name="try_deep_search">Try Deep Search!</string>
+    <string name="try_indexed_search">Try Indexed Search!</string>
+    <string name="search_recent">Recent</string>
+    <string name="results">Results</string>
+    <string name="grant_notification_permission">Amaze needs notification permission to display file operation progress, as well as a handy panel to start/stop the FTP server.</string>
+    <string name="error_unsupported_or_null_uri">Invalid, unsupported, or no URI was provided</string>
+    <string name="complete_paste_warning">Please complete paste operation first</string>
+    <string name="same_dir_move_error">Destination and source folder shouldn\'t match to move.</string>
+    <string name="checking_conflicts">Checking for conflicts</string>
+    <string name="same_dir_overwrite_error">Destination and source folder shouldn\'t match to overwrite.</string>
+    <string name="not_found_enabled_webview">No available browser</string>
+    <string name="preference_language_title">App Language</string>
+    <string name="preference_language_dialog_title">Select Language</string>
+    <string name="preference_language_system_default">System Default</string>
+    <string name="error.listfile.smb.title">Unable to load SMB file list</string>
+    <string name="error.listfile.smb">Error listing files at %s: %s</string>
+    <string name="error.listfile.smb.noipcshare">Error listing files at %s - probably the SMB server does not allow anonymous access to the IPC$ share. You may try specifying the share name directly in connection settings.</string>
+    <string name="trash_bin">Trash Bin</string>
+    <string name="delete_permanently_checkbox">Delete Permanently</string>
+    <string name="restore">Restore</string>
+    <string name="restore_files">Restore Files</string>
+    <string name="restoring">Restoring…</string>
+    <string name="trash_bin_retention_num_of_files_title">Retention by number of files</string>
+    <string name="trash_bin_retention_num_of_files_summary">Maximum files trash bin can store</string>
+    <string name="trash_bin_retention_days_title">Retention by days</string>
+    <string name="trash_bin_retention_days_summary">Maximum days for which trash bin can store a file</string>
+    <string name="trash_bin_retention_bytes_title">Retention by data size</string>
+    <string name="trash_bin_retention_bytes_summary">Maximum data (in MBs) trash bin can store</string>
+    <string name="trash_bin_cleanup_interval_title">Cleanup interval</string>
+    <string name="trash_bin_cleanup_interval_summary">Trigger auto-cleanup interval (hours)</string>
+    </resources>
 

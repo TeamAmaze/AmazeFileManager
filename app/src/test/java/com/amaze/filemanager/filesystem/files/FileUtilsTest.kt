@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2021 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -21,7 +21,7 @@
 package com.amaze.filemanager.filesystem.files
 
 import android.os.Build
-import android.os.Build.VERSION_CODES.KITKAT
+import android.os.Build.VERSION_CODES.M
 import android.os.Build.VERSION_CODES.P
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.amaze.filemanager.filesystem.files.FileUtils.getPathsInPath
@@ -38,9 +38,78 @@ import java.util.TimeZone
 
 @RunWith(AndroidJUnit4::class)
 @LooperMode(LooperMode.Mode.PAUSED)
-@Config(sdk = [KITKAT, P, Build.VERSION_CODES.R])
+@Config(sdk = [M, P, Build.VERSION_CODES.R])
 @Suppress("TooManyFunctions", "StringLiteralDuplication")
 class FileUtilsTest {
+    /**
+     * Test FileUtils.getPathsInPath() with empty
+     *
+     * @see FileUtils.getPathsInPath
+     */
+    @Test
+    fun testGetPathsInPathForEmpty() {
+        getPathsInPath("").run {
+            assertEquals(0, size)
+            assertArrayEquals(
+                arrayOf(),
+                this,
+            )
+        }
+    }
+
+    /**
+     * Test FileUtils.getPathsInPath() with just whitespace
+     *
+     * @see FileUtils.getPathsInPath
+     */
+    @Test
+    fun testGetPathsInPathForWhitespace() {
+        getPathsInPath(" ").run {
+            assertEquals(0, size)
+            assertArrayEquals(
+                arrayOf(),
+                this,
+            )
+        }
+    }
+
+    /**
+     * Test FileUtils.getPathsInPath() with single slash
+     *
+     * @see FileUtils.getPathsInPath
+     */
+    @Test
+    fun testGetPathsInPathForSingleSlash() {
+        getPathsInPath("/").run {
+            assertEquals(1, size)
+            assertArrayEquals(
+                arrayOf(
+                    "/",
+                ),
+                this,
+            )
+        }
+    }
+
+    /**
+     * Test FileUtils.getPathsInPath() for folder with slash at end
+     *
+     * @see FileUtils.getPathsInPath
+     */
+    @Test
+    fun testGetPathsInPathForSingleFolderWithSlashAtEnd() {
+        getPathsInPath("/dir/").run {
+            assertEquals(2, size)
+            assertArrayEquals(
+                arrayOf(
+                    "/",
+                    "/dir",
+                ),
+                this,
+            )
+        }
+    }
+
     /**
      * Test FileUtils.getPathsInPath() for directory
      *
@@ -180,6 +249,25 @@ class FileUtilsTest {
                     "/some/nasty/path/without/slash  ",
                     "/some/nasty/path/without/slash  /as",
                     "/some/nasty/path/without/slash  /as/  prefix",
+                ),
+                this,
+            )
+        }
+    }
+
+    /**
+     * Test FileUtils.getPathsInPath() with an URI that is just a scheme.
+     *
+     * @see FileUtils.getPathsInPath
+     */
+    @Test
+    fun testGetPathsInPathOnlyScheme() {
+        getPathsInPath("file:///").run {
+            assertEquals(2, size)
+            assertArrayEquals(
+                arrayOf(
+                    "file://",
+                    "file:///",
                 ),
                 this,
             )

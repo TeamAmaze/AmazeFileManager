@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2022 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -26,7 +26,7 @@ import android.hardware.fingerprint.FingerprintManager
 import android.os.Build.VERSION_CODES.M
 import android.os.Build.VERSION_CODES.P
 import android.os.Environment
-import androidx.annotation.RequiresApi
+import androidx.test.filters.SdkSuppress
 import com.afollestad.materialdialogs.MaterialDialog
 import com.amaze.filemanager.application.AppConfig
 import com.amaze.filemanager.asynchronous.services.DecryptService.TAG_DECRYPT_PATH
@@ -37,6 +37,7 @@ import com.amaze.filemanager.filesystem.HybridFileParcelable
 import com.amaze.filemanager.filesystem.RandomPathGenerator
 import com.amaze.filemanager.filesystem.files.CryptUtil.CRYPT_EXTENSION
 import com.amaze.filemanager.filesystem.files.EncryptDecryptUtils
+import com.amaze.filemanager.shadows.ShadowFileUtils
 import com.amaze.filemanager.shadows.ShadowMultiDex
 import com.amaze.filemanager.test.ShadowTabHandler
 import com.amaze.filemanager.utils.security.SecretKeygen
@@ -48,6 +49,7 @@ import org.junit.Before
 import org.junit.Test
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowDialog
 import org.robolectric.shadows.ShadowFingerprintManager
 import java.io.File
@@ -58,7 +60,12 @@ import kotlin.random.Random
  * Unit test for [DecryptFingerprintDialog].
  */
 @Config(
-    shadows = [ShadowMultiDex::class, ShadowTabHandler::class, ShadowFingerprintManager::class],
+    shadows = [
+        ShadowMultiDex::class,
+        ShadowTabHandler::class,
+        ShadowFileUtils::class,
+        ShadowFingerprintManager::class,
+    ],
     sdk = [P],
 )
 class DecryptFingerprintDialogTest : AbstractEncryptDialogTests() {
@@ -86,11 +93,11 @@ class DecryptFingerprintDialogTest : AbstractEncryptDialogTests() {
      * Test fingerprint authentication success scenario.
      */
     @Test
-    @RequiresApi(M)
+    @SdkSuppress(minSdkVersion = M)
     fun testDecryptFingerprintDialogSuccess() {
         performTest(
             testContent = {
-                shadowOf(
+                Shadow.extract<ShadowFingerprintManager>(
                     AppConfig.getInstance().getSystemService(FingerprintManager::class.java),
                 ).run {
                     setDefaultFingerprints(1)
@@ -111,11 +118,11 @@ class DecryptFingerprintDialogTest : AbstractEncryptDialogTests() {
      * Test fingerprint authentication failure scenario.
      */
     @Test
-    @RequiresApi(M)
+    @SdkSuppress(minSdkVersion = M)
     fun testDecryptFingerprintDialogFailed() {
         performTest(
             testContent = {
-                shadowOf(
+                Shadow.extract<ShadowFingerprintManager>(
                     AppConfig.getInstance().getSystemService(FingerprintManager::class.java),
                 ).run {
                     setDefaultFingerprints(1)
@@ -147,7 +154,6 @@ class DecryptFingerprintDialogTest : AbstractEncryptDialogTests() {
                         TAG_DECRYPT_PATH,
                         Environment.getExternalStorageDirectory().absolutePath,
                     ),
-                activity.appTheme,
                 callback,
             )
             ShadowDialog.getLatestDialog()?.run {

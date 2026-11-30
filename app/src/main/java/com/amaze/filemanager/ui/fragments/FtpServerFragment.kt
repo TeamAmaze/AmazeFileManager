@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2021 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -22,12 +22,13 @@ package com.amaze.filemanager.ui.fragments
 
 import android.app.Activity.RESULT_OK
 import android.content.BroadcastReceiver
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
-import android.graphics.drawable.ColorDrawable
 import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Build.VERSION.SDK_INT
@@ -56,15 +57,26 @@ import androidx.appcompat.widget.AppCompatButton
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.content.ContextCompat
+import androidx.core.content.edit
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.graphics.drawable.toDrawable
+import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
 import androidx.core.text.HtmlCompat.FROM_HTML_MODE_COMPACT
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
 import com.afollestad.materialdialogs.DialogAction
 import com.afollestad.materialdialogs.MaterialDialog
 import com.afollestad.materialdialogs.folderselector.FolderChooserDialog
 import com.amaze.filemanager.R
 import com.amaze.filemanager.application.AppConfig
+import com.amaze.filemanager.asynchronous.services.ftp.FtpEventBus
+import com.amaze.filemanager.asynchronous.services.ftp.FtpServerSslKeyStoreProvider
+import com.amaze.filemanager.asynchronous.services.ftp.FtpServerSslKeyStoreProvider.FTPS_CERT_ALIAS
 import com.amaze.filemanager.asynchronous.services.ftp.FtpService
 import com.amaze.filemanager.asynchronous.services.ftp.FtpService.Companion.KEY_PREFERENCE_PATH
 import com.amaze.filemanager.asynchronous.services.ftp.FtpService.Companion.KEY_PREFERENCE_ROOT_FILESYSTEM
@@ -83,15 +95,22 @@ import com.amaze.filemanager.utils.NetworkUtil.isConnectedToWifi
 import com.amaze.filemanager.utils.OneCharacterCharSequence
 import com.amaze.filemanager.utils.PasswordUtil
 import com.amaze.filemanager.utils.Utils
+import com.amaze.filemanager.utils.X509CertificateUtil
+import com.amaze.filemanager.utils.X509CertificateUtil.FINGERPRINT
+import com.amaze.filemanager.utils.X509CertificateUtil.ISSUER
+import com.amaze.filemanager.utils.X509CertificateUtil.SUBJECT
+import com.amaze.filemanager.utils.X509CertificateUtil.VALID_FROM
+import com.amaze.filemanager.utils.X509CertificateUtil.VALID_TO
+import com.amaze.filemanager.utils.registerReceiverCompat
 import com.google.android.material.snackbar.BaseTransientBottomBar
 import com.google.android.material.snackbar.Snackbar
-import org.greenrobot.eventbus.EventBus
-import org.greenrobot.eventbus.Subscribe
-import org.greenrobot.eventbus.ThreadMode
+import kotlinx.coroutines.launch
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import java.io.IOException
 import java.security.GeneralSecurityException
+import java.security.KeyStore
+import java.security.cert.X509Certificate
 
 /**
  * Created by yashwanthreddyg on 10-06-2016. Edited by Luca D'Amico (Luca91) on 25 Jul 2017 (Fixed
@@ -100,7 +119,6 @@ import java.security.GeneralSecurityException
 @Suppress("TooManyFunctions")
 class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
     private val log: Logger = LoggerFactory.getLogger(FtpServerFragment::class.java)
-
     private val statusText: AppCompatTextView get() = binding.textViewFtpStatus
     private val url: AppCompatTextView get() = binding.textViewFtpUrl
     private val username: AppCompatTextView get() = binding.textViewFtpUsername
@@ -109,6 +127,7 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
     private val sharedPath: AppCompatTextView get() = binding.textViewFtpPath
     private val ftpBtn: AppCompatButton get() = binding.startStopButton
     private val ftpPasswordVisibleButton: AppCompatImageButton get() = binding.ftpPasswordVisible
+    private val ftpSslCertificateViewButton: AppCompatButton get() = binding.buttonViewCert
     private var accentColor = 0
     private var spannedStatusNoConnection: Spanned? = null
     private var spannedStatusConnected: Spanned? = null
@@ -161,6 +180,18 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
         updateViews(mainActivity, binding)
         ftpBtn.setOnClickListener {
             ftpBtnOnClick()
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                FtpEventBus.events.collect { event ->
+                    onFtpReceiveActions(event)
+                }
+            }
+        }
+
+        ftpSslCertificateViewButton.setOnClickListener {
+            displaySslCertInfoDialog()
         }
         return binding.root
     }
@@ -290,6 +321,12 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
                 item.isChecked = shouldSecure
                 securePreference = shouldSecure
                 promptUserToRestartServer()
+                ftpSslCertificateViewButton.visibility =
+                    if (shouldSecure) {
+                        View.VISIBLE
+                    } else {
+                        View.GONE
+                    }
                 return true
             }
             R.id.checkbox_ftp_legacy_filesystem -> {
@@ -387,13 +424,12 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
         }
 
     /**
-     * Handles messages sent from [EventBus].
+     * Handles messages sent from [FtpEventBus].
      *
      * @param signal as [FtpReceiverActions]
      */
-    @Subscribe(threadMode = ThreadMode.MAIN_ORDERED)
     @Suppress("StringLiteralDuplication")
-    fun onFtpReceiveActions(signal: FtpReceiverActions) {
+    private fun onFtpReceiveActions(signal: FtpReceiverActions) {
         updateSpans()
         when (signal) {
             FtpReceiverActions.STARTED, FtpReceiverActions.STARTED_FROM_TILE -> {
@@ -448,7 +484,7 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
             mainActivity.prefs
                 .getString(KEY_PREFERENCE_PATH, defaultPathFromPreferences)!!
         if (shouldUseSafFileSystem()) {
-            Uri.parse(directoryUri).run {
+            directoryUri.toUri().run {
                 if (requireContext().checkUriPermission(
                         this,
                         Process.myPid(),
@@ -542,15 +578,17 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
         super.onResume()
         val wifiFilter = IntentFilter()
         wifiFilter.addAction(ConnectivityManager.CONNECTIVITY_ACTION)
-        requireContext().registerReceiver(mWifiReceiver, wifiFilter)
-        EventBus.getDefault().register(this)
+        requireContext().registerReceiverCompat(
+            mWifiReceiver,
+            wifiFilter,
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
         updateStatus()
     }
 
     override fun onPause() {
         super.onPause()
         requireContext().unregisterReceiver(mWifiReceiver)
-        EventBus.getDefault().unregister(this)
         dismissSnackbar()
     }
 
@@ -568,6 +606,7 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
             }
             url.text = "URL: "
             ftpBtn.text = resources.getString(R.string.start_ftp).uppercase()
+            ftpSslCertificateViewButton.isEnabled = false
         } else {
             accentColor = mainActivity.accent
             url.text = spannedStatusUrl
@@ -583,8 +622,19 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
             )
         username.text = "${resources.getString(R.string.username)}: $usernameFromPreferences"
         password.text = "${resources.getString(R.string.password)}: $passwordBulleted"
+        ftpSslCertificateViewButton.visibility =
+            if (securePreference) {
+                View.VISIBLE
+            } else {
+                View.GONE
+            }
+        ftpSslCertificateViewButton.isEnabled = isRunning() && securePreference
         ftpPasswordVisibleButton.setImageDrawable(
-            resources.getDrawable(R.drawable.ic_eye_grey600_24dp),
+            ResourcesCompat.getDrawable(
+                resources,
+                R.drawable.ic_eye_grey600_24dp,
+                mainActivity.theme,
+            ),
         )
         ftpPasswordVisibleButton.visibility =
             if (passwordDecrypted?.isEmpty() == true) {
@@ -597,13 +647,21 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
                 // password was not visible, let's make it visible
                 password.text = resources.getString(R.string.password) + ": " + passwordDecrypted
                 ftpPasswordVisibleButton.setImageDrawable(
-                    resources.getDrawable(R.drawable.ic_eye_off_grey600_24dp),
+                    ResourcesCompat.getDrawable(
+                        resources,
+                        R.drawable.ic_eye_off_grey600_24dp,
+                        mainActivity.theme,
+                    ),
                 )
             } else {
                 // password was visible, let's hide it
                 password.text = resources.getString(R.string.password) + ": " + passwordBulleted
                 ftpPasswordVisibleButton.setImageDrawable(
-                    resources.getDrawable(R.drawable.ic_eye_grey600_24dp),
+                    ResourcesCompat.getDrawable(
+                        resources,
+                        R.drawable.ic_eye_grey600_24dp,
+                        mainActivity.theme,
+                    ),
                 )
             }
         }
@@ -648,9 +706,9 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
 
     private fun resetFTPPath() {
         mainActivity.prefs
-            .edit()
-            .putString(KEY_PREFERENCE_PATH, FtpService.defaultPath(requireContext()))
-            .apply()
+            .edit {
+                putString(KEY_PREFERENCE_PATH, FtpService.defaultPath(requireContext()))
+            }
     }
 
     /** Updates the status spans  */
@@ -752,10 +810,10 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
             else -> {
             }
         }
-        val skin_color = mainActivity.currentColorPreference.primaryFirstTab
+        val skinColor = mainActivity.currentColorPreference.primaryFirstTab
         val skinTwoColor = mainActivity.currentColorPreference.primarySecondTab
         mainActivity.updateViews(
-            ColorDrawable(if (MainActivity.currentTab == 1) skinTwoColor else skin_color),
+            if (MainActivity.currentTab == 1) skinTwoColor.toDrawable() else skinColor.toDrawable(),
         )
 
         ftpBtn.setOnKeyListener(
@@ -800,6 +858,49 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
             )
         }
 
+    private fun displaySslCertInfoDialog() {
+        if (isRunning() && securePreference) {
+            val keyEntry =
+                FtpServerSslKeyStoreProvider.getKeyStore()
+                    .getEntry(FTPS_CERT_ALIAS, null) as KeyStore.PrivateKeyEntry
+            val certificate = keyEntry.certificateChain.first() as X509Certificate
+            val certInfo = X509CertificateUtil.parse(certificate)
+            val content =
+                mainActivity.getString(
+                    R.string.ftp_server_ssl_cert_info,
+                    certInfo[SUBJECT],
+                    certInfo[ISSUER],
+                    certInfo[VALID_FROM],
+                    certInfo[VALID_TO],
+                    certInfo[FINGERPRINT],
+                )
+            MaterialDialog.Builder(mainActivity)
+                .title(R.string.ftp_server_ssl_cert_info_title)
+                .content(content)
+                .cancelable(false)
+                .autoDismiss(false)
+                .positiveText(android.R.string.ok)
+                .negativeText(android.R.string.copy)
+                .onPositive { dialog, _ -> dialog.dismiss() }
+                .onNegative { _, _ ->
+                    val clipboard = mainActivity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    val clip =
+                        ClipData.newPlainText(
+                            mainActivity.getString(R.string.ftp_server_ssl_cert_info_title),
+                            content,
+                        )
+                    clipboard.setPrimaryClip(clip)
+                    Toast.makeText(
+                        mainActivity,
+                        R.string.ftp_server_ssl_cert_info_copied_to_clipboard,
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+                .build()
+                .show()
+        }
+    }
+
     private val defaultPortFromPreferences: Int
         get() =
             mainActivity.prefs
@@ -826,7 +927,7 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
             }.onFailure {
                 log.warn("failed to decrypt ftp server password", it)
                 Toast.makeText(requireContext(), R.string.error, Toast.LENGTH_SHORT).show()
-                mainActivity.prefs.edit().putString(FtpService.KEY_PREFERENCE_PASSWORD, "").apply()
+                mainActivity.prefs.edit { putString(FtpService.KEY_PREFERENCE_PASSWORD, "") }
             }.getOrNull()
 
     private val defaultPathFromPreferences: String
@@ -841,7 +942,7 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
                 path.substringAfter("file://")
             }
             path.startsWith("content://") -> {
-                return Uri.parse(path).let {
+                return path.toUri().let {
                     "/storage${it.path?.substringAfter("/tree")?.replace(':', '/')}"
                 }
             }
@@ -852,7 +953,7 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
     }
 
     private fun changeFTPServerPort(port: Int) {
-        mainActivity.prefs.edit().putInt(FtpService.PORT_PREFERENCE_KEY, port).apply()
+        mainActivity.prefs.edit { putInt(FtpService.PORT_PREFERENCE_KEY, port) }
 
         // first update spans which will point to an updated status
         updateSpans()
@@ -866,35 +967,36 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
      * <code>file:///</code> or <code>content://</code> as prefix
      */
     fun changeFTPServerPath(path: String) {
-        val preferences = PreferenceManager.getDefaultSharedPreferences(mainActivity).edit()
-        if (FileUtils.isRunningAboveStorage(path)) {
-            preferences.putBoolean(KEY_PREFERENCE_ROOT_FILESYSTEM, true)
+        mainActivity.prefs.edit {
+            if (FileUtils.isRunningAboveStorage(path)) {
+                putBoolean(KEY_PREFERENCE_ROOT_FILESYSTEM, true)
+            }
+            putString(KEY_PREFERENCE_PATH, path)
         }
-        preferences.putString(KEY_PREFERENCE_PATH, path)
-        preferences.apply()
         updateStatus()
     }
 
     private fun setFTPUsername(username: String) {
         mainActivity
             .prefs
-            .edit()
-            .putString(FtpService.KEY_PREFERENCE_USERNAME, username)
-            .apply()
+            .edit {
+                putString(FtpService.KEY_PREFERENCE_USERNAME, username)
+            }
         updateStatus()
     }
 
+    @Suppress("LabeledExpression")
     private fun setFTPPassword(password: String) {
         try {
             context?.run {
                 mainActivity
                     .prefs
-                    .edit()
-                    .putString(
-                        FtpService.KEY_PREFERENCE_PASSWORD,
-                        PasswordUtil.encryptPassword(this, password),
-                    )
-                    .apply()
+                    .edit {
+                        putString(
+                            FtpService.KEY_PREFERENCE_PASSWORD,
+                            PasswordUtil.encryptPassword(this@run, password),
+                        )
+                    }
             }
         } catch (e: GeneralSecurityException) {
             log.warn("failed to set ftp password", e)
@@ -915,7 +1017,7 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
                 .prefs
                 .getInt(FtpService.KEY_PREFERENCE_TIMEOUT, FtpService.DEFAULT_TIMEOUT)
         private set(seconds) {
-            mainActivity.prefs.edit().putInt(FtpService.KEY_PREFERENCE_TIMEOUT, seconds).apply()
+            mainActivity.prefs.edit { putInt(FtpService.KEY_PREFERENCE_TIMEOUT, seconds) }
         }
 
     private var securePreference: Boolean
@@ -926,9 +1028,9 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
         private set(isSecureEnabled) {
             mainActivity
                 .prefs
-                .edit()
-                .putBoolean(FtpService.KEY_PREFERENCE_SECURE, isSecureEnabled)
-                .apply()
+                .edit {
+                    putBoolean(FtpService.KEY_PREFERENCE_SECURE, isSecureEnabled)
+                }
         }
 
     private var readonlyPreference: Boolean
@@ -936,9 +1038,9 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
         private set(isReadonly) {
             mainActivity
                 .prefs
-                .edit()
-                .putBoolean(FtpService.KEY_PREFERENCE_READONLY, isReadonly)
-                .apply()
+                .edit {
+                    putBoolean(FtpService.KEY_PREFERENCE_READONLY, isReadonly)
+                }
         }
 
     private var legacyFileSystemPreference: Boolean
@@ -946,9 +1048,9 @@ class FtpServerFragment : Fragment(R.layout.fragment_ftp) {
         private set(useSafFileSystem) {
             mainActivity
                 .prefs
-                .edit()
-                .putBoolean(FtpService.KEY_PREFERENCE_SAF_FILESYSTEM, useSafFileSystem)
-                .apply()
+                .edit {
+                    putBoolean(FtpService.KEY_PREFERENCE_SAF_FILESYSTEM, useSafFileSystem)
+                }
         }
 
     private fun promptUserToRestartServer() {

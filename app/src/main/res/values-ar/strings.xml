@@ -315,48 +315,8 @@
     <string name="translate_summary">ترجمة العز باللغة الخاصة بك </string>
     <string name="paypal_copy_message">تم نسخ كود PayPal الى المسودة </string>
     <string name="searching_devices">البحث عن أجهزة </string>
-    <string name="use_custom_ip">استخدام IP المهيأ </string>
     <string name="bookmark_lost">لم يتم ايجاد علامة التوقف ، قم باعادة التكوين ... </string>
 
-    <string name="smb_instructions">
-         <html>
-             <body>
-                 <h1>كيفية التوصل الى حافظة Windows المشتركة في Android (SMB) </h1>\n \n 
-                 <ul>
-                     <li>
-                         <b>اتاحة مشاركة الملف على Windows </b>\n 
-                     </li>
-                     <p style="margin-left: 40px">
-                        قم بفتح لوحة التحكم ، واضغط اختيار HomeGroup واختيارات المشاركة تحت شبكة الاتصالات والانترنت ، واضغط  تغيير محددات المشاركة المتقدمة ، واتاحة ملف ومشاركة وحدة الطباعة  الخاصية المميزة. \n \n 
-                     </p>
-
-                     <li>
-                         <b>محددات مشاركة الملف الاضافية </b>\n 
-                     </li>
-                     <p style="margin-left: 40px">
-                        قد تريد أيضا توصيف محددات المشاركة المتقدمة الأخرى هنا.  \n على سبيل المثال ، يمكنك اتاحة امكانية الاتصال بالملفات الخاصة بك بدون كلمة سرية اذا كنت تثق بكل الأجهزة الموجودة على شبكة الاتصالات المحلية الخاصة بك.  بمجرد اتاحة مشاركة الملف ووحدة الطباعة ، يمكنك فتح File Explorer أو Windows Explorer ، ثم اضغط بمفتاح الفأرة الأيمن على الحافظة التي تريد مشاركتها ، وحدد الاختيار خواص.  \n اضغط على الاختيار مشاركة واجعل الحافظة متاحة على شبكة الاتصال. \n \n 
-                         </p>
-
-                     <li>
-                         <b>تأكد من أن كلا من الأجهزة على نفس Wifi </b>\n 
-                     </li>
-                     <p style="margin-left: 40px">
-                        تقوم هذه الخاصية باتاحة الملفات الموجودة على شبكة الاتصالات المحلية ، ولذلك يجب أن يكون الحاسب الشخصي والأجهزة النقالة على نفس شبكة الاتصالات المحلية.  لا يمكنك الاتصال بحافظة Windows المشتركة عبر شبكة الانترنت أو عند توصيل جهاز التليفون الذكي الخاص بك ببيانات الجهاز النقال الخاص به-يجب توصيله الى Wi-Fi. \n \n 
-                     </p>
-
-                     <li>
-                         <b>ايجاد عنوان IP </b>\n 
-                     </li>
-                     <p style="margin-left: 40px">
-                        فتح رسالة حث الأمر.  أدخل  ipconfig  ثم اضغط Enter.  ابحث عن Default Gateway تحت موفق شبكة الاتصالات الخاص بك لتوجيه مسار التوجيه الخاص بك  عنوان IP.  أنظر الى  عنوان IPv4 تحت نفس قسم الموفق لايجاد IP الخاص بالحاسب الخاص بك 
-                        عنوان. \n \n 
-                     </p>
-
-                     <b>أدخل التفاصيل في مربع حوار SMB </b>\n 
-                 </ul>
-             </body>
-         </html>
-     </string>
     <string name="share_limit">لا يمكن مشاركة أكثر من 100 ملف </string>
     <string name="otg_access">حدد الدليل الرئيسي لجهاز OTG </string>
     <string name="information">المعلومات </string>
@@ -674,7 +634,6 @@
     <string name="ftp_readonly">امكانية توصل للقراءة فقط </string>
     <string name="legacy_listing_title">استخدام كشف التركة للدليل الرئيسي </string>
     <string name="legacy_listing_summary">اذا تم اتاحته ، استخدم الطريقة المتوارثة لعرض الملفات </string>
-    <string name="error_unsupported_v5_rar">ملف تخزين RAR \" %s \" لا يتم دعم أرشيف RAR v5. </string>
     <string name="ftp_prompt_restart_server">سيكون من الضروري اعادة بدء وحدة خدمة FTP لكي تصبح التغييرات فعالة. </string>
     <string name="error_permission_denied">تم رفض التصريح </string>
     <string name="error_archive_password_incorrect">كلمة سرية أرشيف غير صحيحة. </string>

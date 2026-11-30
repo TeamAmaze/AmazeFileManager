@@ -27,11 +27,15 @@
 
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="33" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
-    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="com.amaze.cloud.permission.ACCESS_PROVIDER" />
     <uses-permission android:name="android.permission.USE_FINGERPRINT" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -40,12 +44,20 @@
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
+    <uses-permission android:name="com.termoneplus.permission.RUN_SCRIPT" />
+    <uses-permission android:name="jackpal.androidterm.permission.RUN_SCRIPT" />
 
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
 
     <uses-feature android:name="android.software.leanback"
+        android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.wifi"
         android:required="false" />
 
     <application
@@ -77,6 +89,13 @@
 
             <intent-filter>
                 <action android:name="android.intent.action.GET_CONTENT" />
+                <data android:mimeType="*/*" />
+                <category android:name="android.intent.category.OPENABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.OPEN_DOCUMENT" />
                 <data android:mimeType="*/*" />
                 <category android:name="android.intent.category.OPENABLE" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -255,41 +274,39 @@
             </intent-filter>
         </activity-alias>
 
-        <service
-            android:name = ".asynchronous.services.ExtractService"
-            android:label = "Extracting"
-            >
-        </service>
-        <service
-            android:name = ".asynchronous.services.ZipService"
-            android:label = "Compressing"
-            >
-        </service>
-        <service
-            android:name = ".asynchronous.services.CopyService"
-            android:label = "Copying"
-            >
-        </service>
+        <service android:name=".asynchronous.services.ExtractService"
+            android:label="Extracting"
+            android:foregroundServiceType="dataSync" />
+
+        <service android:name=".asynchronous.services.ZipService"
+            android:label="Compressing"
+            android:foregroundServiceType="dataSync" />
+
+        <service android:name=".asynchronous.services.CopyService"
+            android:label="Copying"
+            android:foregroundServiceType="dataSync" />
 
         <service android:name=".asynchronous.services.EncryptService"
             android:label="@string/crypt_encrypting"
-            />
+            android:foregroundServiceType="dataSync" />
 
         <service android:name=".asynchronous.services.DecryptService"
             android:label="@string/crypt_decrypting"
-            />
+            android:foregroundServiceType="dataSync" />
 
         <service
             android:name=".asynchronous.services.ftp.FtpService"
             android:enabled="true"
             android:exported="true"
-            android:permission="${applicationId}.permission.CONTROL_FTP_SERVER"/>
+            android:foregroundServiceType="dataSync"
+            android:permission="${applicationId}.permission.CONTROL_FTP_SERVER" />
 
         <service android:name=".asynchronous.services.ftp.FtpTileService"
             android:exported="true"
             android:icon="@drawable/ic_ftp_dark"
             android:label="@string/ftp"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            tools:targetApi="24">
             <intent-filter>
                 <action
                     android:name="android.service.quicksettings.action.QS_TILE" />

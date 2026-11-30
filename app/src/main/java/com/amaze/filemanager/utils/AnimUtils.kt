@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2021 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -24,7 +24,6 @@ import android.content.Context
 import android.os.Handler
 import android.view.animation.AnimationUtils
 import android.view.animation.Interpolator
-import com.amaze.filemanager.R
 import com.amaze.filemanager.ui.views.ThemedTextView
 
 /** Utility methods for working with animations.  */
@@ -35,7 +34,7 @@ object AnimUtils {
     fun getFastOutSlowInInterpolator(context: Context?): Interpolator? {
         if (fastOutSlowIn == null) {
             fastOutSlowIn =
-                AnimationUtils.loadInterpolator(context, R.interpolator.fast_out_slow_in)
+                AnimationUtils.loadInterpolator(context, android.R.interpolator.fast_out_slow_in)
         }
         return fastOutSlowIn
     }

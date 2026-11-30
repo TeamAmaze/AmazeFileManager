@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2021 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -20,6 +20,7 @@
 
 package com.amaze.filemanager.adapters.holders
 
+import android.animation.ValueAnimator
 import android.view.View
 import android.widget.RelativeLayout
 import androidx.appcompat.widget.AppCompatImageButton
@@ -79,4 +80,10 @@ class ItemViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
     @JvmField
     val dummyView: View? = view.findViewById(R.id.dummy_view)
+
+    @JvmField
+    var teleportHighlightAnimator: ValueAnimator? = null
+
+    @JvmField
+    var teleportRestoreAction: Runnable? = null
 }

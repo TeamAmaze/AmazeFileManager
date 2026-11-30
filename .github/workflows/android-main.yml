@@ -16,37 +16,81 @@ jobs:
     name: Check spotless
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up JDK 11
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v6
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
-          java-version: 11
-      - name: Check formatting using spotless
-        uses: gradle/actions/setup-gradle@v3
+          java-version: 21
+      - name: Set up NDK
+        uses: nttld/setup-ndk@ed92fe6cadad69be94a966a7ee3271275e62f779
         with:
-          arguments: spotlessCheck
+          ndk-version: r30
+          link-to-sdk: true
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Check formatting using spotless
+        env:
+          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+        run: ./gradlew spotlessCheck
 
   build:
     name: Build debug, Jacoco test and publish to codacy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Raise inotify limits for unit tests
+        run: |
+          sudo sysctl -w fs.inotify.max_user_instances=512
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - name: Set up JDK 11
-        uses: actions/setup-java@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
-          java-version: 11
+          java-version: 21
+      - name: Set up NDK
+        uses: nttld/setup-ndk@ed92fe6cadad69be94a966a7ee3271275e62f779
+        with:
+          ndk-version: r30
+          link-to-sdk: true
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@1.98.1
+      - name: Cache Rust dependencies
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            file_operations/target/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+      - name: Setup Rust for Android
+        run: |
+          cd file_operations
+          chmod +x setup_rust_android.sh
+          ./setup_rust_android.sh
+      - name: Verify Rust setup
+        run: |
+          cd file_operations
+          echo "🔍 Verifying Rust Android targets..."
+          rustup target list --installed | grep android || echo "No Android targets found"
+          echo "🔍 Verifying cargo configuration..."
+          if [ -f .cargo/config.toml ]; then
+            echo "✅ .cargo/config.toml exists"
+          else
+            echo "❌ .cargo/config.toml missing"
+            exit 1
+          fi
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
       - name: Build with Gradle
-        uses: gradle/actions/setup-gradle@v3
-        with:
-          arguments: assembledebug
+        run: ./gradlew assembledebug
       - name: Run test cases
-        uses: gradle/actions/setup-gradle@v3
-        with:
-          arguments: jacocoTestPlayDebugUnitTestReport
+        run: ./gradlew jacocoTestPlayDebugUnitTestReport
       - name: Publish test cases
         run: |
           export CODACY_PROJECT_TOKEN=${{ secrets.CODACY_TOKEN }}
@@ -63,55 +107,56 @@ jobs:
 
   test_emulator:
     timeout-minutes: 30 # Emulator can get stuck
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: true
       matrix:
-        api-level: [ 16, 19, 28 ]
+        api-level: [ 23, 28 ]
     steps:
       - name: checkout
-        uses: actions/checkout@v4
-      - name: Java 15
-        uses: actions/setup-java@v4
+        uses: actions/checkout@v6
+      - name: Java 21
+        uses: actions/setup-java@v5
         with:
-          java-version: 15
-      - name: Gradle cache
-        uses: gradle/actions/setup-gradle@v3
-      - name: AVD cache
-        uses: actions/cache@v4
-        id: avd-cache
+          distribution: "temurin"
+          java-version: 21
+      - name: Set up NDK
+        uses: nttld/setup-ndk@ed92fe6cadad69be94a966a7ee3271275e62f779
+        with:
+          ndk-version: r30
+          link-to-sdk: true
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@1.98.1
+      - name: Cache Rust dependencies
+        uses: actions/cache@v5
         with:
           path: |
-            ~/.android/avd/*
-            ~/.android/adb*
-            ~/.android/debug.keystore
-          key: avd-${{ matrix.api-level }}
-      - name: create AVD and generate snapshot for caching
-        if: steps.avd-cache.outputs.cache-hit != 'true'
-        uses: reactivecircus/android-emulator-runner@v2
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            file_operations/target/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+      - name: Setup Rust for Android
+        run: |
+          cd file_operations
+          chmod +x setup_rust_android.sh
+          ./setup_rust_android.sh
+      - name: Verify Rust setup
+        run: |
+          cd file_operations
+          echo "🔍 Verifying Rust Android targets..."
+          rustup target list --installed | grep android || echo "No Android targets found"
+          echo "🔍 Verifying cargo configuration..."
+          if [ -f .cargo/config.toml ]; then
+            echo "✅ .cargo/config.toml exists"
+          else
+            echo "❌ .cargo/config.toml missing"
+            exit 1
+          fi
+      - name: Run emulator tests
+        uses: ./.github/actions/run-emulator-tests
         with:
           api-level: ${{ matrix.api-level }}
-          force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          disable-animations: false
-          sdcard-path-or-size: 100M
-          arch: x86
-          ram-size: 2048M
-          channel: canary
-          script: echo "Generated AVD snapshot for caching."
-
-      - name: run tests
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.api-level }}
-          force-avd-creation: false
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          disable-animations: true
-          sdcard-path-or-size: 100M
-          arch: x86
-          ram-size: 2048M
-          channel: canary
-          script: |
-            adb logcat -c
-            adb logcat *:E &
-            ./gradlew :app:connectedCheck

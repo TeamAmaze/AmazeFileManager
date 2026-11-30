@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2024 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -58,6 +58,7 @@ import com.amaze.filemanager.filesystem.CustomFileObserver;
 import com.amaze.filemanager.filesystem.FileProperties;
 import com.amaze.filemanager.filesystem.HybridFile;
 import com.amaze.filemanager.filesystem.HybridFileParcelable;
+import com.amaze.filemanager.filesystem.MediaStoreHack;
 import com.amaze.filemanager.filesystem.SafRootHolder;
 import com.amaze.filemanager.filesystem.files.CryptUtil;
 import com.amaze.filemanager.filesystem.files.EncryptDecryptUtils;
@@ -79,6 +80,7 @@ import com.amaze.filemanager.ui.views.DividerItemDecoration;
 import com.amaze.filemanager.ui.views.FastScroller;
 import com.amaze.filemanager.ui.views.WarnableTextInputValidator;
 import com.amaze.filemanager.utils.BottomBarButtonPath;
+import com.amaze.filemanager.utils.ContextCompatExtKt;
 import com.amaze.filemanager.utils.DataUtils;
 import com.amaze.filemanager.utils.GenericExtKt;
 import com.amaze.filemanager.utils.OTGUtil;
@@ -116,6 +118,7 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.AppCompatEditText;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.appcompat.widget.AppCompatTextView;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.pm.ShortcutInfoCompat;
 import androidx.core.content.pm.ShortcutManagerCompat;
 import androidx.core.graphics.drawable.IconCompat;
@@ -134,6 +137,7 @@ import jcifs.smb.SmbException;
 import jcifs.smb.SmbFile;
 import kotlin.collections.ArraysKt;
 import kotlin.collections.CollectionsKt;
+import kotlin.text.StringsKt;
 
 public class MainFragment extends Fragment
     implements BottomBarButtonPath,
@@ -382,7 +386,9 @@ public class MainFragment extends Fragment
     reloadListElements(false, isPathLayoutGrid);
   }
 
-  private void loadViews() {
+  void loadViews() {
+    if (!isAdded() || getView() == null) return;
+
     if (mainFragmentViewModel.getCurrentPath() != null) {
       if (mainFragmentViewModel.getListElements().size() == 0) {
         loadlist(
@@ -398,7 +404,7 @@ public class MainFragment extends Fragment
     }
   }
 
-  private BroadcastReceiver receiver2 =
+  private BroadcastReceiver intentLoadListReceiver =
       new BroadcastReceiver() {
 
         @Override
@@ -430,6 +436,7 @@ public class MainFragment extends Fragment
       };
 
   public void home() {
+    setHideFab(false);
     loadlist((mainFragmentViewModel.getHome()), false, OpenMode.FILE, false);
   }
 
@@ -494,8 +501,8 @@ public class MainFragment extends Fragment
                       .replace(CryptUtil.AESCRYPT_EXTENSION, ""));
 
           EncryptDecryptUtils.decryptFile(
-              getContext(),
-              getMainActivity(),
+              requireContext(),
+              requireMainActivity(),
               this,
               mainFragmentViewModel.getOpenMode(),
               layoutElementParcelable.generateBaseFile(),
@@ -572,10 +579,29 @@ public class MainFragment extends Fragment
         HybridFileParcelable resultBaseFile = result.getKey();
 
         if (requireMainActivity().mRingtonePickerIntent) {
-          intent.setDataAndType(
-              resultUri,
-              MimeTypes.getMimeType(resultBaseFile.getPath(), resultBaseFile.isDirectory()));
-          intent.putExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI, resultUri);
+          // Query MediaStore to get the proper content URI for the selected audio file
+          Uri mediaFileUri =
+              MediaStoreHack.getUriForMusicMediaFrom(resultBaseFile.getPath(), requireContext());
+          if (mediaFileUri != null) {
+            String filename = resultBaseFile.getName();
+            Uri properUri =
+                mediaFileUri
+                    .buildUpon()
+                    .appendQueryParameter("canonical", "1")
+                    .appendQueryParameter(
+                        "title", StringsKt.substringBeforeLast(filename, ".", filename))
+                    .build();
+            // Set the proper content URI as result
+            String mimeType = MimeTypes.getMimeType(resultBaseFile.getPath(), false);
+            intent.setDataAndType(properUri, mimeType);
+            intent.putExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI, properUri);
+          } else {
+            Toast.makeText(requireContext(), R.string.error_mediastore_query_uri, Toast.LENGTH_LONG)
+                .show();
+            requireActivity().setResult(FragmentActivity.RESULT_CANCELED);
+            requireActivity().finish();
+            return;
+          }
         } else {
           LOG.debug("pickup file");
           intent.setDataAndType(resultUri, MimeTypes.getExtension(resultBaseFile.getPath()));
@@ -811,137 +837,145 @@ public class MainFragment extends Fragment
   }
 
   public void reloadListElements(boolean back, boolean grid) {
-    if (isAdded()) {
-      boolean isOtg = (OTGUtil.PREFIX_OTG + "/").equals(mainFragmentViewModel.getCurrentPath());
+    if (!isAdded() || getView() == null) return;
 
-      if (getBoolean(PREFERENCE_SHOW_GOBACK_BUTTON)
-          && !"/".equals(mainFragmentViewModel.getCurrentPath())
-          && (mainFragmentViewModel.getOpenMode() == OpenMode.FILE
-              || mainFragmentViewModel.getOpenMode() == OpenMode.ROOT
-              || (mainFragmentViewModel.getIsCloudOpenMode()
-                  && !mainFragmentViewModel.getIsOnCloudRoot()))
-          && !isOtg
-          && (mainFragmentViewModel.getListElements().size() == 0
-              || !mainFragmentViewModel
-                  .getListElements()
-                  .get(0)
-                  .size
-                  .equals(getString(R.string.goback)))) {
-        mainFragmentViewModel.getListElements().add(0, getBackElement());
-      }
-
-      if (mainFragmentViewModel.getListElements().size() == 0) {
-        nofilesview.setVisibility(View.VISIBLE);
-        listView.setVisibility(View.GONE);
-        mSwipeRefreshLayout.setEnabled(false);
-      } else {
-        mSwipeRefreshLayout.setEnabled(true);
-        nofilesview.setVisibility(View.GONE);
-        listView.setVisibility(View.VISIBLE);
-      }
-
-      if (grid && mainFragmentViewModel.isList()) {
-        switchToGrid();
-      } else if (!grid && !mainFragmentViewModel.isList()) {
-        switchToList();
-      }
-
-      if (adapter == null) {
-        final List<LayoutElementParcelable> listElements = mainFragmentViewModel.getListElements();
-
-        adapter =
-            new RecyclerAdapter(
-                requireMainActivity(),
-                this,
-                utilsProvider,
-                sharedPref,
-                listView,
-                listElements,
-                requireContext(),
-                grid);
-      } else {
-        adapter.setItems(listView, mainFragmentViewModel.getListElements());
-      }
-
-      mainFragmentViewModel.setStopAnims(true);
-
-      if (mainFragmentViewModel.getOpenMode() != OpenMode.CUSTOM
-          && mainFragmentViewModel.getOpenMode() != OpenMode.TRASH_BIN) {
-        DataUtils.getInstance().addHistoryFile(mainFragmentViewModel.getCurrentPath());
-      }
-
-      listView.setAdapter(adapter);
-
-      if (!mainFragmentViewModel.getAddHeader()) {
-        listView.removeItemDecoration(dividerItemDecoration);
-        mainFragmentViewModel.setAddHeader(true);
-      }
-
-      if (mainFragmentViewModel.getAddHeader() && mainFragmentViewModel.isList()) {
-        dividerItemDecoration =
-            new DividerItemDecoration(
-                requireMainActivity(), true, getBoolean(PREFERENCE_SHOW_DIVIDERS));
-        listView.addItemDecoration(dividerItemDecoration);
-        mainFragmentViewModel.setAddHeader(false);
-      }
-
-      if (back && scrolls.containsKey(mainFragmentViewModel.getCurrentPath())) {
-        Bundle b = scrolls.get(mainFragmentViewModel.getCurrentPath());
-        int index = b.getInt("index"), top = b.getInt("top");
-        if (mainFragmentViewModel.isList()) {
-          mLayoutManager.scrollToPositionWithOffset(index, top);
-        } else {
-          mLayoutManagerGrid.scrollToPositionWithOffset(index, top);
-        }
-      }
-
-      requireMainActivity().updatePaths(mainFragmentViewModel.getNo());
-      requireMainActivity().showFab();
-      requireMainActivity().getAppbar().getAppbarLayout().setExpanded(true);
-      listView.stopScroll();
-      fastScroller.setRecyclerView(
-          listView,
-          mainFragmentViewModel.isList()
-              ? 1
-              : (mainFragmentViewModel.getColumns() == 0
-                      || mainFragmentViewModel.getColumns() == -1)
-                  ? 3
-                  : mainFragmentViewModel.getColumns());
-      mToolbarContainer.addOnOffsetChangedListener(
-          (appBarLayout, verticalOffset) -> {
-            fastScroller.updateHandlePosition(verticalOffset, 112);
-          });
-      fastScroller.registerOnTouchListener(
-          () -> {
-            if (mainFragmentViewModel.getStopAnims() && adapter != null) {
-              stopAnimation();
-              mainFragmentViewModel.setStopAnims(false);
-            }
-          });
-
-      startFileObserver();
-
-      listView.post(
-          () -> {
-            String fileName = requireMainActivity().getScrollToFileName();
-
-            if (fileName != null)
-              mainFragmentViewModel
-                  .getScrollPosition(fileName)
-                  .observe(
-                      getViewLifecycleOwner(),
-                      scrollPosition -> {
-                        if (scrollPosition != -1)
-                          listView.scrollToPosition(
-                              Math.min(scrollPosition + 4, adapter.getItemCount() - 1));
-                        adapter.notifyItemChanged(scrollPosition);
-                      });
-          });
-
-    } else {
-      // fragment not added
-      initNoFileLayout();
+    if (listView != null) {
+      listView.removeCallbacks(null);
     }
+
+    // Initialize views if they're null
+    if (mSwipeRefreshLayout == null || listView == null) {
+      initViews();
+      if (mSwipeRefreshLayout == null || listView == null) {
+        LOG.warn("Failed to initialize views in reloadListElements");
+        return;
+      }
+    }
+
+    boolean isOtg = (OTGUtil.PREFIX_OTG + "/").equals(mainFragmentViewModel.getCurrentPath());
+
+    if (getBoolean(PREFERENCE_SHOW_GOBACK_BUTTON)
+        && !"/".equals(mainFragmentViewModel.getCurrentPath())
+        && (mainFragmentViewModel.getOpenMode() == OpenMode.FILE
+            || mainFragmentViewModel.getOpenMode() == OpenMode.ROOT
+            || (mainFragmentViewModel.getIsCloudOpenMode()
+                && !mainFragmentViewModel.getIsOnCloudRoot()))
+        && !isOtg
+        && (mainFragmentViewModel.getListElements().size() == 0
+            || !mainFragmentViewModel
+                .getListElements()
+                .get(0)
+                .size
+                .equals(getString(R.string.goback)))) {
+      mainFragmentViewModel.getListElements().add(0, getBackElement());
+    }
+
+    // Update the empty state after adding the parent-directory entry.
+    // An empty directory can still display the '..' navigation item.
+    if (mainFragmentViewModel.getListElements().isEmpty()) {
+      if (nofilesview != null) nofilesview.setVisibility(View.VISIBLE);
+      if (listView != null) listView.setVisibility(View.GONE);
+      if (mSwipeRefreshLayout != null) mSwipeRefreshLayout.setEnabled(false);
+    } else {
+      if (nofilesview != null) nofilesview.setVisibility(View.GONE);
+      if (listView != null) listView.setVisibility(View.VISIBLE);
+      if (mSwipeRefreshLayout != null) mSwipeRefreshLayout.setEnabled(true);
+    }
+
+    if (grid && mainFragmentViewModel.isList()) {
+      switchToGrid();
+    } else if (!grid && !mainFragmentViewModel.isList()) {
+      switchToList();
+    }
+
+    if (adapter == null) {
+      final List<LayoutElementParcelable> listElements = mainFragmentViewModel.getListElements();
+
+      adapter =
+          new RecyclerAdapter(
+              requireMainActivity(),
+              this,
+              utilsProvider,
+              sharedPref,
+              listView,
+              listElements,
+              requireContext(),
+              grid);
+    } else {
+      adapter.setItems(listView, mainFragmentViewModel.getListElements());
+    }
+
+    mainFragmentViewModel.setStopAnims(true);
+
+    if (mainFragmentViewModel.getOpenMode() != OpenMode.CUSTOM
+        && mainFragmentViewModel.getOpenMode() != OpenMode.TRASH_BIN) {
+      DataUtils.getInstance().addHistoryFile(mainFragmentViewModel.getCurrentPath());
+    }
+
+    listView.setAdapter(adapter);
+
+    if (!mainFragmentViewModel.getAddHeader()) {
+      listView.removeItemDecoration(dividerItemDecoration);
+      mainFragmentViewModel.setAddHeader(true);
+    }
+
+    if (mainFragmentViewModel.getAddHeader() && mainFragmentViewModel.isList()) {
+      dividerItemDecoration =
+          new DividerItemDecoration(
+              requireMainActivity(), true, getBoolean(PREFERENCE_SHOW_DIVIDERS));
+      listView.addItemDecoration(dividerItemDecoration);
+      mainFragmentViewModel.setAddHeader(false);
+    }
+
+    if (back && scrolls.containsKey(mainFragmentViewModel.getCurrentPath())) {
+      Bundle b = scrolls.get(mainFragmentViewModel.getCurrentPath());
+      int index = b.getInt("index"), top = b.getInt("top");
+      if (mainFragmentViewModel.isList()) {
+        mLayoutManager.scrollToPositionWithOffset(index, top);
+      } else {
+        mLayoutManagerGrid.scrollToPositionWithOffset(index, top);
+      }
+    }
+
+    requireMainActivity().updatePaths(mainFragmentViewModel.getNo());
+    requireMainActivity().showFab();
+    requireMainActivity().getAppbar().getAppbarLayout().setExpanded(true);
+    listView.stopScroll();
+    fastScroller.setRecyclerView(
+        listView,
+        mainFragmentViewModel.isList()
+            ? 1
+            : (mainFragmentViewModel.getColumns() == 0 || mainFragmentViewModel.getColumns() == -1)
+                ? 3
+                : mainFragmentViewModel.getColumns());
+    mToolbarContainer.addOnOffsetChangedListener(
+        (appBarLayout, verticalOffset) -> {
+          fastScroller.updateHandlePosition(verticalOffset, 112);
+        });
+    fastScroller.registerOnTouchListener(
+        () -> {
+          if (mainFragmentViewModel.getStopAnims() && adapter != null) {
+            stopAnimation();
+            mainFragmentViewModel.setStopAnims(false);
+          }
+        });
+
+    startFileObserver();
+
+    listView.post(
+        () -> {
+          if (!isAdded()) return;
+
+          String fileName = requireMainActivity().getScrollToFileName();
+          if (fileName != null) {
+            int scrollPosition = mainFragmentViewModel.getScrollPosition(fileName);
+            if (scrollPosition != -1) {
+              requireMainActivity().setScrollToFileName(null);
+              listView.scrollToPosition(Math.min(scrollPosition + 4, adapter.getItemCount() - 1));
+              adapter.notifyItemChanged(scrollPosition);
+            }
+          }
+        });
   }
 
   private LayoutElementParcelable getBackElement() {
@@ -962,9 +996,11 @@ public class MainFragment extends Fragment
    */
   private void resumeDecryptOperations() {
     if (SDK_INT >= JELLY_BEAN_MR2) {
-      (requireMainActivity())
-          .registerReceiver(
-              decryptReceiver, new IntentFilter(EncryptDecryptUtils.DECRYPT_BROADCAST));
+      ContextCompatExtKt.registerReceiverCompat(
+          requireMainActivity(),
+          decryptReceiver,
+          new IntentFilter(EncryptDecryptUtils.DECRYPT_BROADCAST),
+          ContextCompat.RECEIVER_NOT_EXPORTED);
       if (!mainFragmentViewModel.isEncryptOpen()
           && !Utils.isNullOrEmpty(mainFragmentViewModel.getEncryptBaseFiles())) {
         // we've opened the file and are ready to delete it
@@ -1026,13 +1062,14 @@ public class MainFragment extends Fragment
               AppCompatEditText textfield =
                   dialog.getCustomView().findViewById(R.id.singleedittext_input);
               String name1 = textfield.getText().toString().trim();
+              String targetParent = f.getParent(requireContext());
 
               getMainActivity()
                   .mainActivityHelper
                   .rename(
-                      mainFragmentViewModel.getOpenMode(),
+                      f.getMode(),
                       f.getPath(),
-                      mainFragmentViewModel.getCurrentPath(),
+                      targetParent,
                       name1,
                       f.isDirectory(),
                       getActivity(),
@@ -1047,6 +1084,10 @@ public class MainFragment extends Fragment
               } else if (text.length() < 1) {
                 return new WarnableTextInputValidator.ReturnState(
                     WarnableTextInputValidator.ReturnState.STATE_ERROR, R.string.field_empty);
+              } else if (text.equals(f.getName(getMainActivity()))) {
+                return new WarnableTextInputValidator.ReturnState(
+                    WarnableTextInputValidator.ReturnState.STATE_WARNING,
+                    R.string.no_changes_while_rename);
               }
 
               return new WarnableTextInputValidator.ReturnState();
@@ -1066,7 +1107,12 @@ public class MainFragment extends Fragment
   }
 
   public void computeScroll() {
-    View vi = listView.getChildAt(0);
+    View vi = null;
+
+    if (listView != null) {
+      vi = listView.getChildAt(0);
+    }
+
     int top = (vi == null) ? 0 : vi.getTop();
     int index;
     if (mainFragmentViewModel.isList()) index = mLayoutManager.findFirstVisibleItemPosition();
@@ -1221,15 +1267,22 @@ public class MainFragment extends Fragment
         mainFragmentViewModel.getCurrentPath(),
         true,
         mainFragmentViewModel.getOpenMode(),
-        forceReload);
+        forceReload || mainFragmentViewModel.getOpenMode() == OpenMode.CUSTOM);
+  }
+
+  @Override
+  public void onStart() {
+    super.onStart();
+    ContextCompatExtKt.registerReceiverCompat(
+        requireActivity().getApplicationContext(),
+        intentLoadListReceiver,
+        new IntentFilter(MainActivity.KEY_INTENT_LOAD_LIST),
+        ContextCompat.RECEIVER_NOT_EXPORTED);
   }
 
   @Override
   public void onResume() {
     super.onResume();
-    (requireActivity())
-        .registerReceiver(receiver2, new IntentFilter(MainActivity.KEY_INTENT_LOAD_LIST));
-
     resumeDecryptOperations();
     startFileObserver();
   }
@@ -1237,7 +1290,6 @@ public class MainFragment extends Fragment
   @Override
   public void onPause() {
     super.onPause();
-    (requireActivity()).unregisterReceiver(receiver2);
     if (customFileObserver != null) {
       customFileObserver.stopWatching();
     }
@@ -1245,6 +1297,12 @@ public class MainFragment extends Fragment
     if (SDK_INT >= JELLY_BEAN_MR2) {
       (requireActivity()).unregisterReceiver(decryptReceiver);
     }
+  }
+
+  @Override
+  public void onStop() {
+    super.onStop();
+    requireActivity().getApplicationContext().unregisterReceiver(intentLoadListReceiver);
   }
 
   public ArrayList<LayoutElementParcelable> addToSmb(
@@ -1341,7 +1399,7 @@ public class MainFragment extends Fragment
           LOG.warn("failure when hiding file", e);
         }
       }
-      MediaConnectionUtils.scanFile(
+      MediaConnectionUtils.scanFiles(
           requireMainActivity(), new HybridFile[] {new HybridFile(OpenMode.FILE, path)});
     }
   }
@@ -1546,5 +1604,23 @@ public class MainFragment extends Fragment
   /** Set whether the FAB should be hidden when this MainFragment is shown */
   public void setHideFab(boolean hideFab) {
     this.hideFab = hideFab;
+  }
+
+  public void initViews() {
+    if (getView() == null) return;
+
+    if (mSwipeRefreshLayout == null) {
+      mSwipeRefreshLayout = getView().findViewById(R.id.activity_main_swipe_refresh_layout);
+    }
+
+    if (listView == null) {
+      listView = getView().findViewById(R.id.listView);
+    }
+
+    if (mToolbarContainer == null) {
+      mToolbarContainer = requireMainActivity().getAppbar().getAppbarLayout();
+    }
+
+    loadViews();
   }
 }

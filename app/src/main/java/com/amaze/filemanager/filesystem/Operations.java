@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2024 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -442,6 +442,17 @@ public class Operations {
         }
         return null;
       }
+
+      @Override
+      protected void onPostExecute(Void unused) {
+        super.onPostExecute(unused);
+
+        // TODO: run this only when the operation gets completed successfully
+        MediaConnectionUtils.scanFile(context, file.path);
+
+        if (file.name.equals(FileUtils.NOMEDIA_FILE))
+          MediaConnectionUtils.scanFile(context, file.getParent(context));
+      }
     }.executeOnExecutor(executor);
   }
 
@@ -717,7 +728,7 @@ public class Operations {
         super.onPostExecute(aVoid);
         if (newFile != null && oldFile != null) {
           HybridFile[] hybridFiles = {newFile, oldFile};
-          MediaConnectionUtils.scanFile(context, hybridFiles);
+          MediaConnectionUtils.scanFiles(context, hybridFiles);
         }
       }
     }.executeOnExecutor(executor);

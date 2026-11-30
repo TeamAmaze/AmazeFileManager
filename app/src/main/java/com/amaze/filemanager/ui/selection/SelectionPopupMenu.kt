@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2021 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -84,11 +84,12 @@ class SelectionPopupMenu(
         when (item?.itemId) {
             R.id.select_all -> {
                 // select_all
-                recyclerAdapter.toggleChecked(
-                    !recyclerAdapter
-                        .areAllChecked(currentPath),
-                    currentPath,
-                )
+                if (!recyclerAdapter.areAllChecked(currentPath)) {
+                    recyclerAdapter.toggleChecked(
+                        true,
+                        currentPath,
+                    )
+                }
             }
             R.id.select_inverse -> {
                 recyclerAdapter.toggleInverse(currentPath)

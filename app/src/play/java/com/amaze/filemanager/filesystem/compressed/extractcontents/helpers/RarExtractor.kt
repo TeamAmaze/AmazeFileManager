@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2021 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -32,10 +32,11 @@ import com.amaze.filemanager.filesystem.compressed.extractcontents.Extractor
 import com.amaze.filemanager.filesystem.compressed.isPasswordProtectedCompat
 import com.amaze.filemanager.filesystem.files.GenericCopyUtil
 import com.github.junrar.Archive
+import com.github.junrar.exception.BadRarArchiveException
 import com.github.junrar.exception.CorruptHeaderException
 import com.github.junrar.exception.MainHeaderNullException
 import com.github.junrar.exception.RarException
-import com.github.junrar.exception.UnsupportedRarV5Exception
+import com.github.junrar.exception.UnsupportedRarVersionException
 import com.github.junrar.rarfile.FileHeader
 import org.apache.commons.compress.PasswordRequiredException
 import java.io.BufferedInputStream
@@ -58,13 +59,14 @@ class RarExtractor(
     override fun extractWithFilter(filter: Filter) {
         try {
             var totalBytes: Long = 0
+            val file = File(filePath)
             val rarFile =
                 runCatching {
                     ArchivePasswordCache.getInstance()[filePath]?.let {
-                        Archive(File(filePath), it).also { archive ->
+                        Archive(file, it).also { archive ->
                             archive.password = it
                         }
-                    } ?: Archive(File(filePath))
+                    } ?: Archive(file)
                 }.onFailure {
                     when {
                         // Hack. CorruptHeaderException will throw if archive is really corrupt or
@@ -77,9 +79,15 @@ class RarExtractor(
                             MainHeaderNullException::class.java.isAssignableFrom(it::class.java) -> {
                             throw BadArchiveNotice(it)
                         }
-                        UnsupportedRarV5Exception::class.java.isAssignableFrom(it::class.java) -> {
+
+                        BadRarArchiveException::class.java.isAssignableFrom(it::class.java) -> {
+                            throw BadArchiveNotice(it)
+                        }
+
+                        UnsupportedRarVersionException::class.java.isAssignableFrom(it::class.java) -> {
                             throw it
                         }
+
                         else -> {
                             throw PasswordRequiredException(filePath)
                         }
@@ -144,11 +152,7 @@ class RarExtractor(
                 CompressedHelper.SEPARATOR,
             )
         val outputFile = File(outputDir, name)
-        if (!outputFile.canonicalPath.startsWith(outputDir) &&
-            (isRobolectricTest && !outputFile.canonicalPath.startsWith("/private$outputDir"))
-        ) {
-            throw IOException("Incorrect RAR FileHeader path!")
-        }
+        checkEntryPath(outputFile, outputDir)
         if (entry.isDirectory) {
             MakeDirectoryOperation.mkdir(outputFile, context)
             outputFile.setLastModified(entry.mTime.time)
@@ -232,7 +236,12 @@ class RarExtractor(
                             "\\\\".toRegex(),
                             CompressedHelper.SEPARATOR,
                         )
-                    extractEntry(context, archive, header, context.externalCacheDir!!.absolutePath)
+                    extractEntry(
+                        context,
+                        archive,
+                        header,
+                        context.externalCacheDir!!.absolutePath,
+                    )
                     return "${context.externalCacheDir!!.absolutePath}/$filename"
                 }
             }

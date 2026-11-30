@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2024 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -29,6 +29,7 @@ import java.security.SecureRandom;
 import java.util.Collections;
 
 import org.apache.sshd.common.keyprovider.KeyPairProvider;
+import org.apache.sshd.common.session.SessionContext;
 
 import net.schmizz.sshj.common.KeyType;
 import net.schmizz.sshj.userauth.keyprovider.KeyProvider;
@@ -44,7 +45,7 @@ public class TestKeyProvider implements KeyPairProvider, KeyProvider {
   }
 
   @Override
-  public Iterable<KeyPair> loadKeys() {
+  public Iterable<KeyPair> loadKeys(SessionContext sessionContext) {
     return Collections.singleton(keyPair);
   }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2021 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -144,13 +144,15 @@ class SftpConnectDialog : DialogFragment() {
 
         val accentColor = (activity as ThemedActivity).accent
 
-        // Use system provided action to get Uri to PEM.
+        // Use system provided action to get Uri to PEM (mostly via DocumentsUI).
         binding.selectPemBTN.setOnClickListener {
             val intent =
                 Intent()
                     .setType(MimeTypes.ALL_MIME_TYPES)
                     .setAction(Intent.ACTION_GET_CONTENT)
-            activityResultHandlerForPemSelection.launch(intent)
+            activityResultHandlerForPemSelection.launch(
+                Intent.createChooser(intent, getString(R.string.ssh_select_pem)),
+            )
         }
 
         // Define action for buttons
@@ -731,7 +733,7 @@ class SftpConnectDialog : DialogFragment() {
                                 selectedParsedKeyPairName,
                                 getPemContents(),
                             ),
-                        )
+                        ).subscribe()
                         val ma = (activity as MainActivity).currentMainFragment
                         ma?.loadlist(
                             encryptedPath,

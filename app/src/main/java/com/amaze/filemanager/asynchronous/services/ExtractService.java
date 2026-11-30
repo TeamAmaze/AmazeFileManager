@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2024 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -40,10 +40,11 @@ import com.amaze.filemanager.filesystem.compressed.extractcontents.Extractor;
 import com.amaze.filemanager.ui.activities.MainActivity;
 import com.amaze.filemanager.ui.dialogs.GeneralDialogCreation;
 import com.amaze.filemanager.ui.notifications.NotificationConstants;
+import com.amaze.filemanager.utils.ContextCompatExtKt;
 import com.amaze.filemanager.utils.DatapointParcelable;
 import com.amaze.filemanager.utils.ObtainableServiceBinder;
 import com.amaze.filemanager.utils.ProgressHandler;
-import com.github.junrar.exception.UnsupportedRarV5Exception;
+import com.github.junrar.exception.UnsupportedRarVersionException;
 
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -62,6 +63,7 @@ import androidx.annotation.StringRes;
 import androidx.appcompat.widget.AppCompatEditText;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
 
 public class ExtractService extends AbstractProgressiveService {
@@ -87,7 +89,11 @@ public class ExtractService extends AbstractProgressiveService {
   @Override
   public void onCreate() {
     super.onCreate();
-    registerReceiver(receiver1, new IntentFilter(TAG_BROADCAST_EXTRACT_CANCEL));
+    ContextCompatExtKt.registerReceiverCompat(
+        this,
+        cancelReceiver,
+        new IntentFilter(TAG_BROADCAST_EXTRACT_CANCEL),
+        ContextCompat.RECEIVER_NOT_EXPORTED);
   }
 
   @Override
@@ -220,7 +226,7 @@ public class ExtractService extends AbstractProgressiveService {
     if (extractingAsyncTask != null) {
       extractingAsyncTask.cancel(true);
     }
-    unregisterReceiver(receiver1);
+    unregisterReceiver(cancelReceiver);
   }
 
   /**
@@ -358,17 +364,16 @@ public class ExtractService extends AbstractProgressiveService {
             paused = true;
             publishProgress(e);
           } else if (e.getCause() != null
-              && UnsupportedRarV5Exception.class.isAssignableFrom(e.getCause().getClass())) {
-            LOG.error("RAR " + compressedPath + " is unsupported V5 archive", e);
+              && UnsupportedRarVersionException.class.isAssignableFrom(e.getCause().getClass())) {
+            LOG.error(compressedPath + " is an unsupported RAR archive", e);
             AppConfig.toast(
                 getApplicationContext(),
-                extractService.getString(R.string.error_unsupported_v5_rar, compressedPath));
+                extractService.getString(R.string.error_unsupported_rar_version, compressedPath));
             return false;
           } else {
             LOG.error("Error while extracting file " + compressedPath, e);
             AppConfig.toast(getApplicationContext(), extractService.getString(R.string.error));
-            paused = true;
-            publishProgress(e);
+            return false;
           }
         } catch (Throwable unhandledException) {
           LOG.error("Unhandled exception thrown", unhandledException);
@@ -417,6 +422,7 @@ public class ExtractService extends AbstractProgressiveService {
       if (watcherUtil != null) watcherUtil.stopWatch();
       Intent intent = new Intent(MainActivity.KEY_INTENT_LOAD_LIST);
       intent.putExtra(MainActivity.KEY_INTENT_LOAD_LIST_FILE, extractionPath);
+      intent.setPackage(extractService.getPackageName());
       extractService.sendBroadcast(intent);
       extractService.stopSelf();
 
@@ -449,7 +455,7 @@ public class ExtractService extends AbstractProgressiveService {
    * Class used for the client Binder. Because we know this service always runs in the same process
    * as its clients, we don't need to deal with IPC.
    */
-  private final BroadcastReceiver receiver1 =
+  private final BroadcastReceiver cancelReceiver =
       new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {

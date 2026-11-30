@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2024 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -23,7 +23,6 @@ package com.amaze.filemanager.ui.activities;
 import static android.os.Build.VERSION.SDK_INT;
 import static android.os.Build.VERSION_CODES.JELLY_BEAN_MR1;
 import static android.os.Build.VERSION_CODES.KITKAT;
-import static android.os.Build.VERSION_CODES.KITKAT_WATCH;
 import static android.os.Build.VERSION_CODES.LOLLIPOP;
 import static android.os.Build.VERSION_CODES.M;
 import static android.os.Build.VERSION_CODES.N;
@@ -55,7 +54,6 @@ import static com.amaze.filemanager.ui.dialogs.SftpConnectDialog.ARG_PROTOCOL;
 import static com.amaze.filemanager.ui.dialogs.SftpConnectDialog.ARG_USERNAME;
 import static com.amaze.filemanager.ui.fragments.FtpServerFragment.REQUEST_CODE_SAF_FTP;
 import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_BOOKMARKS_ADDED;
-import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_COLORED_NAVIGATION;
 import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_NEED_TO_SET_HOME;
 import static com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_VIEW;
 
@@ -115,6 +113,7 @@ import com.amaze.filemanager.ui.dialogs.AlertDialog;
 import com.amaze.filemanager.ui.dialogs.GeneralDialogCreation;
 import com.amaze.filemanager.ui.dialogs.HiddenFilesDialog;
 import com.amaze.filemanager.ui.dialogs.HistoryDialog;
+import com.amaze.filemanager.ui.dialogs.OpenFolderInTerminalFragment;
 import com.amaze.filemanager.ui.dialogs.RenameBookmark;
 import com.amaze.filemanager.ui.dialogs.RenameBookmark.BookmarkCallback;
 import com.amaze.filemanager.ui.dialogs.SftpConnectDialog;
@@ -132,12 +131,12 @@ import com.amaze.filemanager.ui.fragments.TabFragment;
 import com.amaze.filemanager.ui.fragments.data.MainFragmentViewModel;
 import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants;
 import com.amaze.filemanager.ui.strings.StorageNamingHelper;
-import com.amaze.filemanager.ui.theme.AppTheme;
 import com.amaze.filemanager.ui.views.CustomZoomFocusChange;
 import com.amaze.filemanager.ui.views.appbar.AppBar;
 import com.amaze.filemanager.ui.views.drawer.Drawer;
 import com.amaze.filemanager.utils.AppConstants;
 import com.amaze.filemanager.utils.BookSorter;
+import com.amaze.filemanager.utils.ContextCompatExtKt;
 import com.amaze.filemanager.utils.DataUtils;
 import com.amaze.filemanager.utils.GenericExtKt;
 import com.amaze.filemanager.utils.MainActivityActionMode;
@@ -154,7 +153,6 @@ import com.leinardi.android.speeddial.FabWithLabelView;
 import com.leinardi.android.speeddial.SpeedDialActionItem;
 import com.leinardi.android.speeddial.SpeedDialOverlayLayout;
 import com.leinardi.android.speeddial.SpeedDialView;
-import com.readystatesoftware.systembartint.SystemBarTintManager;
 import com.topjohnwu.superuser.Shell;
 
 import android.annotation.SuppressLint;
@@ -198,6 +196,7 @@ import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
 import androidx.arch.core.util.Function;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.loader.app.LoaderManager;
@@ -210,7 +209,9 @@ import io.reactivex.Flowable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.schedulers.Schedulers;
+import kotlin.Unit;
 import kotlin.collections.ArraysKt;
+import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.text.Charsets;
 
@@ -220,7 +221,7 @@ public class MainActivity extends PermissionsActivity
         CloudConnectionCallbacks,
         LoaderManager.LoaderCallbacks<Cursor>,
         FolderChooserDialog.FolderCallback,
-        PermissionsActivity.OnPermissionGranted {
+        Function0<Unit> {
 
   private static final Logger LOG = LoggerFactory.getLogger(MainActivity.class);
 
@@ -251,6 +252,8 @@ public class MainActivity extends PermissionsActivity
   // oparrayList)
   public String oppathe, oppathe1;
   public ArrayList<String> oppatheList;
+
+  private boolean hadStoragePermission;
 
   // This holds the Uris to be written at initFabToSave()
   private List<Uri> urisToBeSaved;
@@ -409,7 +412,15 @@ public class MainActivity extends PermissionsActivity
       getPrefs().edit().putBoolean(PREFERENCE_BOOKMARKS_ADDED, true).commit();
     }
 
-    checkForExternalPermission();
+    String actionIntent = intent != null ? intent.getAction() : null;
+
+    if (isFilePickerIntent(actionIntent)
+        || RingtoneManager.ACTION_RINGTONE_PICKER.equals(actionIntent)
+        || Intent.ACTION_VIEW.equals(actionIntent)
+        || Intent.ACTION_SEND.equals(actionIntent)
+        || Intent.ACTION_SEND_MULTIPLE.equals(actionIntent)) {
+      checkForExternalPermission();
+    }
 
     Completable.fromRunnable(
             () -> {
@@ -530,9 +541,8 @@ public class MainActivity extends PermissionsActivity
     }
   }
 
-  @Override
   @SuppressLint("CheckResult")
-  public void onPermissionGranted() {
+  public Unit invoke() {
     drawer.refreshDrawer();
     TabFragment tabFragment = getTabFragment();
     boolean b = getBoolean(PREFERENCE_NEED_TO_SET_HOME);
@@ -561,6 +571,7 @@ public class MainActivity extends PermissionsActivity
         if (main1 != null) ((MainFragment) main1).updateList(false);
       }
     }
+    return null;
   }
 
   private void checkForExternalPermission() {
@@ -578,6 +589,30 @@ public class MainActivity extends PermissionsActivity
     }
   }
 
+  /** Ensures storage permission is granted before allowing filesystem browsing. */
+  private boolean ensureStoragePermission() {
+    if (SDK_INT < M) {
+      return true;
+    }
+
+    if (checkStoragePermission()) {
+      return true;
+    }
+
+    if (SDK_INT >= Build.VERSION_CODES.R) {
+      requestAllFilesAccess(this);
+    } else {
+      requestStoragePermission(this, true);
+    }
+
+    return false;
+  }
+
+  private static boolean isFilePickerIntent(@Nullable String actionIntent) {
+    return Intent.ACTION_GET_CONTENT.equals(actionIntent)
+        || Intent.ACTION_OPEN_DOCUMENT.equals(actionIntent);
+  }
+
   /** Checks for the action to take when Amaze receives an intent from external source */
   private void checkForExternalIntent(Intent intent) {
     final String actionIntent = intent.getAction();
@@ -587,7 +622,7 @@ public class MainActivity extends PermissionsActivity
 
     final String type = intent.getType();
 
-    if (actionIntent.equals(Intent.ACTION_GET_CONTENT)) {
+    if (isFilePickerIntent(actionIntent)) {
       // file picker intent
       mReturnIntent = true;
       String text =
@@ -643,16 +678,14 @@ public class MainActivity extends PermissionsActivity
 
     } else if (actionIntent.equals(Intent.ACTION_SEND)) {
       if ("text/plain".equals(type)) {
-        initFabToSave(null);
+        showSaveSnackbar(null);
       } else {
         // save a single file to filesystem
         Uri uri = intent.getParcelableExtra(Intent.EXTRA_STREAM);
-        if (uri != null
-            && uri.getScheme() != null
-            && uri.getScheme().startsWith(ContentResolver.SCHEME_FILE)) {
-          ArrayList<Uri> uris = new ArrayList<>();
+        if (uri != null && uri.getScheme() != null) {
+          List<Uri> uris = new ArrayList<>();
           uris.add(uri);
-          initFabToSave(uris);
+          showSaveSnackbar(uris);
         } else {
           Toast.makeText(this, R.string.error_unsupported_or_null_uri, Toast.LENGTH_LONG).show();
         }
@@ -665,7 +698,7 @@ public class MainActivity extends PermissionsActivity
       // save multiple files to filesystem
 
       ArrayList<Uri> arrayList = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
-      initFabToSave(arrayList);
+      showSaveSnackbar(arrayList);
 
       // disable screen rotation just for convenience purpose
       // TODO: Support screen rotation when saving a file
@@ -674,7 +707,7 @@ public class MainActivity extends PermissionsActivity
   }
 
   /** Initializes the floating action button to act as to save data from an external intent */
-  private void initFabToSave(final List<Uri> uris) {
+  private void showSaveSnackbar(final List<Uri> uris) {
     Utils.showThemedSnackbar(
         this,
         getString(R.string.select_save_location),
@@ -1044,6 +1077,17 @@ public class MainActivity extends PermissionsActivity
     }
   }
 
+  public void teleportToFile(HybridFile file) {
+    String parentPath = file.getParent(this);
+    if (parentPath == null) {
+      scrollToFileName = null;
+      goToMain(file.getPath());
+      return;
+    }
+    scrollToFileName = file.getName(this);
+    goToMain(parentPath);
+  }
+
   @Override
   public boolean onCreateOptionsMenu(Menu menu) {
     MenuInflater menuInflater = getMenuInflater();
@@ -1120,6 +1164,7 @@ public class MainActivity extends PermissionsActivity
       menu.findItem(R.id.hiddenitems).setVisible(true);
       menu.findItem(R.id.view).setVisible(true);
       menu.findItem(R.id.extract).setVisible(false);
+      menu.findItem(R.id.open_in_terminal).setVisible(true);
       invalidatePasteSnackbar(true);
       findViewById(R.id.buttonbarframe).setVisibility(View.VISIBLE);
     } else if (fragment instanceof AppsListFragment
@@ -1133,6 +1178,7 @@ public class MainActivity extends PermissionsActivity
       menu.findItem(R.id.home).setVisible(false);
       menu.findItem(R.id.history).setVisible(false);
       menu.findItem(R.id.extract).setVisible(false);
+      menu.findItem(R.id.open_in_terminal).setVisible(false);
       if (fragment instanceof ProcessViewerFragment) {
         menu.findItem(R.id.sort).setVisible(false);
       } else if (fragment instanceof FtpServerFragment) {
@@ -1156,6 +1202,7 @@ public class MainActivity extends PermissionsActivity
       menu.findItem(R.id.hiddenitems).setVisible(false);
       menu.findItem(R.id.view).setVisible(false);
       menu.findItem(R.id.extract).setVisible(true);
+      menu.findItem(R.id.open_in_terminal).setVisible(false);
       invalidatePasteSnackbar(false);
     }
     return super.onPrepareOptionsMenu(menu);
@@ -1174,124 +1221,114 @@ public class MainActivity extends PermissionsActivity
     // Handle action buttons
     executeWithMainFragment(
         mainFragment -> {
-          switch (item.getItemId()) {
-            case R.id.home:
-              mainFragment.home();
-              break;
-            case R.id.history:
-              HistoryDialog.showHistoryDialog(this, mainFragment);
-              break;
-            case R.id.sethome:
-              if (mainFragment.getMainFragmentViewModel().getOpenMode() != OpenMode.FILE
-                  && mainFragment.getMainFragmentViewModel().getOpenMode() != OpenMode.ROOT) {
-                Toast.makeText(mainActivity, R.string.not_allowed, Toast.LENGTH_SHORT).show();
-                break;
-              }
-              final MaterialDialog dialog =
-                  GeneralDialogCreation.showBasicDialog(
-                      mainActivity,
-                      R.string.question_set_path_as_home,
-                      R.string.set_as_home,
-                      R.string.yes,
-                      R.string.no);
-              dialog
-                  .getActionButton(DialogAction.POSITIVE)
-                  .setOnClickListener(
-                      (v) -> {
-                        mainFragment
-                            .getMainFragmentViewModel()
-                            .setHome(mainFragment.getCurrentPath());
-                        updatePaths(mainFragment.getMainFragmentViewModel().getNo());
-                        dialog.dismiss();
-                      });
-              dialog.show();
-              break;
-            case R.id.exit:
-              finish();
-              break;
-            case R.id.sortby:
-              GeneralDialogCreation.showSortDialog(mainFragment, getAppTheme(), getPrefs());
-              break;
-            case R.id.dsort:
-              String[] sort = getResources().getStringArray(R.array.directorysortmode);
-              MaterialDialog.Builder builder = new MaterialDialog.Builder(mainActivity);
-              builder.theme(getAppTheme().getMaterialDialogTheme());
-              builder.title(R.string.directorysort);
-              int current =
-                  Integer.parseInt(
+          if (item.getItemId() == R.id.home) {
+            mainFragment.home();
+          } else if (item.getItemId() == R.id.history) {
+            HistoryDialog.showHistoryDialog(mainActivity, mainFragment);
+          } else if (item.getItemId() == R.id.sethome) {
+            if (mainFragment.getMainFragmentViewModel().getOpenMode() != OpenMode.FILE
+                && mainFragment.getMainFragmentViewModel().getOpenMode() != OpenMode.ROOT) {
+              Toast.makeText(mainActivity, R.string.not_allowed, Toast.LENGTH_SHORT).show();
+            }
+            final MaterialDialog dialog =
+                GeneralDialogCreation.showBasicDialog(
+                    mainActivity,
+                    R.string.question_set_path_as_home,
+                    R.string.set_as_home,
+                    R.string.yes,
+                    R.string.no);
+            dialog
+                .getActionButton(DialogAction.POSITIVE)
+                .setOnClickListener(
+                    (v) -> {
+                      mainFragment
+                          .getMainFragmentViewModel()
+                          .setHome(mainFragment.getCurrentPath());
+                      updatePaths(mainFragment.getMainFragmentViewModel().getNo());
+                      dialog.dismiss();
+                    });
+            dialog.show();
+          } else if (item.getItemId() == R.id.exit) {
+            finish();
+          } else if (item.getItemId() == R.id.sortby) {
+            GeneralDialogCreation.showSortDialog(mainFragment, getAppTheme(), getPrefs());
+          } else if (item.getItemId() == R.id.dsort) {
+            String[] sort = getResources().getStringArray(R.array.directorysortmode);
+            MaterialDialog.Builder builder = new MaterialDialog.Builder(mainActivity);
+            builder.theme(getAppTheme().getMaterialDialogTheme());
+            builder.title(R.string.directorysort);
+            int current =
+                Integer.parseInt(
+                    getPrefs().getString(PreferencesConstants.PREFERENCE_DIRECTORY_SORT_MODE, "0"));
+
+            builder
+                .items(sort)
+                .itemsCallbackSingleChoice(
+                    current,
+                    (dialog1, view, which, text) -> {
                       getPrefs()
-                          .getString(PreferencesConstants.PREFERENCE_DIRECTORY_SORT_MODE, "0"));
-
-              builder
-                  .items(sort)
-                  .itemsCallbackSingleChoice(
-                      current,
-                      (dialog1, view, which, text) -> {
-                        getPrefs()
-                            .edit()
-                            .putString(
-                                PreferencesConstants.PREFERENCE_DIRECTORY_SORT_MODE, "" + which)
-                            .commit();
-                        mainFragment
-                            .getMainFragmentViewModel()
-                            .initSortModes(
-                                SortHandler.getSortType(
-                                    this, mainFragment.getMainFragmentViewModel().getCurrentPath()),
-                                getPrefs());
-                        mainFragment.updateList(false);
-                        dialog1.dismiss();
-                        return true;
-                      });
-              builder.build().show();
-              break;
-            case R.id.hiddenitems:
-              HiddenFilesDialog.showHiddenDialog(this, mainFragment);
-              break;
-            case R.id.view:
-              int pathLayout =
-                  dataUtils.getListOrGridForPath(mainFragment.getCurrentPath(), DataUtils.LIST);
-              if (mainFragment.getMainFragmentViewModel().isList()) {
-                if (pathLayout == DataUtils.LIST) {
-                  AppConfig.getInstance()
-                      .runInBackground(
-                          () -> {
-                            utilsHandler.removeFromDatabase(
-                                new OperationData(
-                                    UtilsHandler.Operation.LIST, mainFragment.getCurrentPath()));
-                          });
-                }
-                utilsHandler.saveToDatabase(
-                    new OperationData(UtilsHandler.Operation.GRID, mainFragment.getCurrentPath()));
-
-                dataUtils.setPathAsGridOrList(mainFragment.getCurrentPath(), DataUtils.GRID);
-              } else {
-                if (pathLayout == DataUtils.GRID) {
-                  AppConfig.getInstance()
-                      .runInBackground(
-                          () -> {
-                            utilsHandler.removeFromDatabase(
-                                new OperationData(
-                                    UtilsHandler.Operation.GRID, mainFragment.getCurrentPath()));
-                          });
-                }
-
-                utilsHandler.saveToDatabase(
-                    new OperationData(UtilsHandler.Operation.LIST, mainFragment.getCurrentPath()));
-
-                dataUtils.setPathAsGridOrList(mainFragment.getCurrentPath(), DataUtils.LIST);
+                          .edit()
+                          .putString(
+                              PreferencesConstants.PREFERENCE_DIRECTORY_SORT_MODE, "" + which)
+                          .commit();
+                      mainFragment
+                          .getMainFragmentViewModel()
+                          .initSortModes(
+                              SortHandler.getSortType(
+                                  this, mainFragment.getMainFragmentViewModel().getCurrentPath()),
+                              getPrefs());
+                      mainFragment.updateList(false);
+                      dialog1.dismiss();
+                      return true;
+                    });
+            builder.build().show();
+          } else if (item.getItemId() == R.id.hiddenitems) {
+            HiddenFilesDialog.showHiddenDialog(mainActivity, mainFragment);
+          } else if (item.getItemId() == R.id.view) {
+            int pathLayout =
+                dataUtils.getListOrGridForPath(mainFragment.getCurrentPath(), DataUtils.LIST);
+            if (mainFragment.getMainFragmentViewModel().isList()) {
+              if (pathLayout == DataUtils.LIST) {
+                AppConfig.getInstance()
+                    .runInBackground(
+                        () -> {
+                          utilsHandler.removeFromDatabase(
+                              new OperationData(
+                                  UtilsHandler.Operation.LIST, mainFragment.getCurrentPath()));
+                        });
               }
-              mainFragment.switchView();
-              break;
-            case R.id.extract:
-              Fragment fragment1 = getFragmentAtFrame();
-              if (fragment1 instanceof CompressedExplorerFragment) {
-                mainActivityHelper.extractFile(
-                    ((CompressedExplorerFragment) fragment1).compressedFile);
+              utilsHandler.saveToDatabase(
+                  new OperationData(UtilsHandler.Operation.GRID, mainFragment.getCurrentPath()));
+
+              dataUtils.setPathAsGridOrList(mainFragment.getCurrentPath(), DataUtils.GRID);
+            } else {
+              if (pathLayout == DataUtils.GRID) {
+                AppConfig.getInstance()
+                    .runInBackground(
+                        () -> {
+                          utilsHandler.removeFromDatabase(
+                              new OperationData(
+                                  UtilsHandler.Operation.GRID, mainFragment.getCurrentPath()));
+                        });
               }
-              break;
-            case R.id.search:
-              getAppbar().getSearchView().revealSearchView();
-              break;
+
+              utilsHandler.saveToDatabase(
+                  new OperationData(UtilsHandler.Operation.LIST, mainFragment.getCurrentPath()));
+
+              dataUtils.setPathAsGridOrList(mainFragment.getCurrentPath(), DataUtils.LIST);
+            }
+            mainFragment.switchView();
+          } else if (item.getItemId() == R.id.extract) {
+            Fragment fragment1 = getFragmentAtFrame();
+            if (fragment1 instanceof CompressedExplorerFragment) {
+              mainActivityHelper.extractFile(
+                  ((CompressedExplorerFragment) fragment1).compressedFile);
+            }
+          } else if (item.getItemId() == R.id.search) {
+            getAppbar().getSearchView().revealSearchView();
+          } else if (item.getItemId() == R.id.open_in_terminal) {
+            OpenFolderInTerminalFragment.Companion.openTerminalOrShow(
+                mainFragment.getCurrentPath(), this);
           }
           return null;
         },
@@ -1368,6 +1405,15 @@ public class MainActivity extends PermissionsActivity
       materialDialog = null;
     }
 
+    boolean hasPermissionNow = checkStoragePermission();
+
+    if (!hadStoragePermission && hasPermissionNow) {
+      goToMain(null);
+    }
+
+    hadStoragePermission = hasPermissionNow;
+    ensureStoragePermission();
+
     drawer.refreshDrawer();
     drawer.refactorDrawerLockMode();
 
@@ -1375,8 +1421,14 @@ public class MainActivity extends PermissionsActivity
     newFilter.addAction(Intent.ACTION_MEDIA_MOUNTED);
     newFilter.addAction(Intent.ACTION_MEDIA_UNMOUNTED);
     newFilter.addDataScheme(ContentResolver.SCHEME_FILE);
-    registerReceiver(mainActivityHelper.mNotificationReceiver, newFilter);
-    registerReceiver(receiver2, new IntentFilter(TAG_INTENT_FILTER_GENERAL));
+    // This receiver is responsible for receiving media mount events, should be exported
+    ContextCompatExtKt.registerReceiverCompat(
+        this, mainActivityHelper.mNotificationReceiver, newFilter, ContextCompat.RECEIVER_EXPORTED);
+    ContextCompatExtKt.registerReceiverCompat(
+        this,
+        receiver2,
+        new IntentFilter(TAG_INTENT_FILTER_GENERAL),
+        ContextCompat.RECEIVER_NOT_EXPORTED);
 
     if (SDK_INT >= Build.VERSION_CODES.KITKAT) {
       updateUsbInformation();
@@ -1419,7 +1471,7 @@ public class MainActivity extends PermissionsActivity
     IntentFilter otgFilter = new IntentFilter();
     otgFilter.addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED);
     otgFilter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
-    registerReceiver(mOtgReceiver, otgFilter);
+    ContextCompat.registerReceiver(this, mOtgReceiver, otgFilter, ContextCompat.RECEIVER_EXPORTED);
   }
 
   /** Receiver to check if a USB device is connected at the runtime of application */
@@ -1769,36 +1821,6 @@ public class MainActivity extends PermissionsActivity
     mainActivity.getSupportActionBar().setBackgroundDrawable(colorDrawable);
 
     drawer.setBackgroundColor(colorDrawable.getColor());
-
-    if (SDK_INT >= LOLLIPOP) {
-      // for lollipop devices, the status bar color
-      mainActivity.getWindow().setStatusBarColor(colorDrawable.getColor());
-      if (getBoolean(PREFERENCE_COLORED_NAVIGATION)) {
-        mainActivity
-            .getWindow()
-            .setNavigationBarColor(PreferenceUtils.getStatusColor(colorDrawable.getColor()));
-      } else {
-        if (getAppTheme().equals(AppTheme.LIGHT)) {
-          mainActivity
-              .getWindow()
-              .setNavigationBarColor(Utils.getColor(this, android.R.color.white));
-        } else if (getAppTheme().equals(AppTheme.BLACK)) {
-          mainActivity
-              .getWindow()
-              .setNavigationBarColor(Utils.getColor(this, android.R.color.black));
-        } else {
-          mainActivity
-              .getWindow()
-              .setNavigationBarColor(Utils.getColor(this, R.color.holo_dark_background));
-        }
-      }
-    } else if (SDK_INT == KITKAT_WATCH || SDK_INT == KITKAT) {
-
-      // for kitkat devices, the status bar color
-      SystemBarTintManager tintManager = new SystemBarTintManager(this);
-      tintManager.setStatusBarTintEnabled(true);
-      tintManager.setStatusBarTintColor(colorDrawable.getColor());
-    }
   }
 
   void initialiseFab() {
@@ -1908,7 +1930,8 @@ public class MainActivity extends PermissionsActivity
     SpeedDialActionItem.Builder builder =
         new SpeedDialActionItem.Builder(id, icon)
             .setLabel(fabTitle)
-            .setFabBackgroundColor(iconSkin);
+            .setFabBackgroundColor(iconSkin)
+            .setFabImageTintColor(Color.WHITE);
 
     switch (getAppTheme()) {
       case LIGHT:
@@ -1993,7 +2016,7 @@ public class MainActivity extends PermissionsActivity
   public void renameBookmark(final String title, final String path) {
     if (dataUtils.containsBooks(new String[] {title, path}) != -1) {
       RenameBookmark renameBookmark = RenameBookmark.getInstance(title, path, getAccent());
-      if (renameBookmark != null) renameBookmark.show(getFragmentManager(), "renamedialog");
+      if (renameBookmark != null) renameBookmark.show(getSupportFragmentManager(), "renamedialog");
     }
   }
 
@@ -2175,10 +2198,8 @@ public class MainActivity extends PermissionsActivity
     String[] s = new String[] {name, encryptedPath};
     if (!edit) {
       if ((dataUtils.containsServer(encryptedPath)) == -1) {
-        Completable.fromRunnable(
-                () ->
-                    utilsHandler.saveToDatabase(
-                        new OperationData(UtilsHandler.Operation.SMB, name, encryptedPath)))
+        utilsHandler
+            .saveToDatabase(new OperationData(UtilsHandler.Operation.SMB, name, encryptedPath))
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe(
@@ -2537,6 +2558,10 @@ public class MainActivity extends PermissionsActivity
 
   public String getScrollToFileName() {
     return this.scrollToFileName;
+  }
+
+  public void setScrollToFileName(@Nullable String scrollToFileName) {
+    this.scrollToFileName = scrollToFileName;
   }
 
   /**

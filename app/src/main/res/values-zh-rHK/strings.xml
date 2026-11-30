@@ -36,13 +36,13 @@
     <string name="uninstall">卸載</string>
     <string name="play">入 Google Play睇</string>
     <string name="properties">屬性</string>
-    <string name="copyingapks">正复制%d个 APK 文件至%s</string>
+    <string name="copyingapks">正複製%d個 APK 文件至%s</string>
     <string name="delbook">刪除書籤</string>
     <string name="add_to_bookmarks">添加到書籤</string>
     <string name="enterpath">輸入路徑</string>
     <string name="cancel">取消</string>
     <string name="create">新建</string>
-    <string name="loading">正在載入&#8230;</string>
+    <string name="loading">正在載入&amp;#8230;</string>
     <string name="file_empty">個檔案空㗎</string>
     <string name="error">錯誤</string>
     <string name="search_results">%s 的搜尋結果</string>
@@ -76,11 +76,14 @@
     <string name="dialog_delete_category_directories">目錄</string>
     <string name="dialog_delete_category_files">檔案</string>
     <string name="dialog_delete_disclaimer">確定要刪除以下檔案嗎？</string>
+    <string name="dialog_delete_temporarily_disclaimer">您確定要刪除以下項目嗎？</string>
+    <string name="dialog_restore_disclaimer">您確定要恢復以下項目嗎？</string>
     <string name="dialog_delete_title">確認</string>
     <string name="deleting">正在刪除</string>
     <string name="question_set_path_as_home">您要將此頁籤的目前路徑設為首頁嗎？</string>
     <string name="directorysort">目錄排序方式</string>
     <string name="sort_by">排序方式</string>
+    <string name="sort_by_colon">排列方式：</string>
     <string name="sort_only_this">只限呢個檔案夾</string>
     <string name="theme">主題</string>
     <string name="random">隨機皮膚</string>
@@ -108,7 +111,7 @@
     <string name="dark">黑暗</string>
     <string name="daytime">隨晝夜變化</string>
     <string name="black">黑色（AMOLED用）</string>
-    <string name="system">系统 (跟随系统主题)</string>
+    <string name="system">系統 (跟隨系統主題)</string>
     <!--Skin-->
     <!--DirectorySortMode-->
     <string name="foldersOnTop">資料夾排先</string>
@@ -118,9 +121,11 @@
     <string name="sort_name">名稱</string>
     <string name="lastModified">日期</string>
     <string name="sort_size">大小</string>
+    <string name="sort_relevance">相关性</string>
     <!--ListMode-->
     <!--Folder-->
     <string name="pick_a_file">揀個檔案</string>
+    <string name="pick_files">選擇一個或多個文件</string>
     <string name="process_viewer">進程管理器</string>
     <string name="in_safe">空間不足</string>
     <string name="no_file_overwrite">未覆蓋任何檔</string>
@@ -153,7 +158,7 @@
     <string name="thumb_summary">顯示應用程式同圖片嘅縮圖</string>
     <string name="thumb">顯示縮圖</string>
     <string name="hidden">顯示隱藏檔案</string>
-    <string name="lastModifiedSummary">显示文件的最后修改时间</string>
+    <string name="lastModifiedSummary">顯示文件的最後修改時間</string>
     <string name="lastModifiedPref">顯示修改時間</string>
     <string name="size_pref_summary">顯示檔案大小及資料夾內檔案數量</string>
     <string name="size_pref">顯示大小</string>
@@ -178,9 +183,10 @@
     <string name="archive_text">呢個係一個壓縮檔，你想點做？</string>
     <string name="package_installer_text">呢個係一個應用程式 apk，你想點做？</string>
     <string name="xda_title">XDA 鏈接</string>
-    <string name="xda_summary">獲取應用的問答及幫助</string>
     <string name="circular_images">對圖像和視頻使用圓形圖示</string>
     <string name="circular_icons">使用圓形圖示</string>
+    <string name="follow_battery_saver_title">跟隨省電模式</string>
+    <string name="follow_battery_saver_desc">选中该选项后，如果开启省电模式，主题将更改为深色主题。</string>
     <string name="back_title">顯示返回選項</string>
     <string name="back_summary">在列表的頂部顯示返回選項</string>
     <string name="details">詳細</string>
@@ -206,7 +212,6 @@
     <string name="tamil_translation_title">泰米爾語</string>
 
     <string name="zip_viewer">ZIP 壓縮檔檢視器</string>
-    <string name="unin_system_apk">這是一個系統應用，刪除它可能導致系統不穩定。\n是否繼續？</string>
     <string name="warning">警告</string>
     <string name="donate">捐贈</string>
     <string name="archive_extract_folder">壓縮包提取目錄</string>
@@ -235,14 +240,11 @@
     <string name="icon_color_summary">將顏色設定為圖示</string>
     <string name="choose_color">選擇顏色</string>
     <string name="files">檔案</string>
-    <string name="textreader">文字閱讀器</string>
+    <string name="textreader">文字閲讀器</string>
     <string name="databasereader">資料庫讀取器</string>
     <string name="show_dividers">顯示分隔線</string>
     <string name="needs_access">需要寫入的權限</string>
-    <string name="needs_access_summary">請選擇根目錄下的 \t</string>
-    <string name="needs_access_summary1">\t 以授予寫入的權限</string>
     <string name="smb_connection">SMB 連線</string>
-    <string name="smb_server">伺服器 IP 位址</string>
     <string name="server_address">伺服器 IP 位址</string>
     <string name="username">使用者名稱</string>
     <string name="password">密碼</string>
@@ -285,7 +287,7 @@
     <string name="cut">剪切</string>
     <string name="search">搜索</string>
     <string name="invalid_name">無效名稱</string>
-    <string name="search_hint">輸入以搜尋&#8230;</string>
+    <string name="search_hint">輸入以搜尋&amp;#8230;</string>
     <string name="advanced_search">進階搜尋</string>
     <string name="regular_expression">正規運算式</string>
     <string name="regular_expression_summary">使用 BASH 樣式的正規運算式進行搜尋</string>
@@ -318,11 +320,8 @@
     <string name="translate_summary">用您的語言翻譯 Amaze</string>
     <string name="paypal_copy_message">Paypal ID 已複製到剪貼簿</string>
     <string name="searching_devices">正在搜尋裝置</string>
-    <string name="use_custom_ip">使用自訂的 IP</string>
     <string name="bookmark_lost">找不到，重新建立書籤......</string>
 
-    <string name="smb_instructions">
-<html><body><center>\n<h1>如何存取共用 Windows 資料夾上的 android (SMB)</h1>\n</center> \n <ol>\n <li>\n <b>啟用檔案共用</b> \n <br/> 開啟控制台，點選選擇家用群組和共用選項下網路和網際網怒，並按一下更改進階共用設定。啟用檔案和印表機共用功能 \n</li> <br/> <li/> <b>其他檔案共用設定</b> <br/> 您可能還想配置其他例如進階共用設定這裡 \n，您可以啟用存取您無需密碼的檔案，如果您相信在您的本地網路上的所有裝置。一旦啟用了檔案和印表機共用，則可以開啟檔案資源管理器或 Windows 檔案總管中，按右鍵您想要共用的資料夾並選擇屬性。\n 按一下共用按鈕，使此資料夾可在 \n 網路。 <li><li/> <br/> <b>確保兩個裝置都在相同的 Wi-Fi</b> <br/> \n 此功能使檔可用在本地網路上，因此您的 PC 和行動裝置必須具有相同的本地網路上。您無法無法訪問共用的 Windows 資料夾透過網際網路或您的智慧手機連線至其行動數據時 — — 已連線至 Wi-Fi。</li><li>\n <br/><b>尋找 IP 位址</b> \n <br/> 開啟命令提示字元。輸入 ipconfig，然後按 enter 鍵。尋找根據您為您的路由器的 IP 位址的網路介面卡的預設閘道。尋找 \"IPv4 Address\" 相同的配接器部分，以查找您的電腦的 IP 位址下。</li> <li/> <br/>\n <b>在 SMB 對話方塊中輸入詳細資訊</b> \n <br/> \n</ol> \n</body> \n</html>    </string>
     <string name="share_limit">無法分享超過 100 個檔案</string>
     <string name="otg_access">選擇 OTG 裝置的根目錄。</string>
     <string name="information">資訊</string>
@@ -398,7 +397,7 @@
     <string name="permission_write">寫入</string>
     <string name="permission_execute">執行</string>
     <string name="permission_owner">擁有者</string>
-    <string name="permission_group">群組</string>
+    <string name="permission_group">羣組</string>
     <string name="permission_other">其他</string>
     <string name="clipboard_path_copy">路徑已複製到剪貼板</string>
     <string name="service_timer">已用時間</string>
@@ -407,7 +406,7 @@
     <string name="cloud_connection">雲端連線</string>
     <string name="cloud_connection_new">新增雲端連線</string>
     <string name="cloud_dropbox">Dropbox</string>
-    <string name="cloud_drive">Google雲端硬碟&#8482;</string>
+    <string name="cloud_drive">Google雲端硬碟&amp;#8482;</string>
     <string name="cloud_onedrive">OneDrive</string>
     <string name="cloud_box">Box</string>
     <string name="cloud_get">取得雲端套件</string>
@@ -452,15 +451,13 @@
     <string name="crypt_decrypt">解密</string>
     <string name="operation_fail_following">以下檔案操作失敗</string>
     <string name="crypt_pref_master_password_title">主密碼</string>
-    <string name="crypt_pref_master_password_summary">設定一組加密的主密碼。
-         留空以刪除。</string>
+    <string name="crypt_pref_master_password_summary">設定一組加密的主密碼。\n         留空以刪除。</string>
     <string name="crypt_pref_fingerprint_title">指紋</string>
     <string name="crypt_pref_fingerprint_summary">使用指紋驗證加密</string>
     <string name="crypt_fingerprint_no_permission">指紋權限遺失</string>
     <string name="crypt_fingerprint_not_enrolled">沒有指紋登記</string>
     <string name="crypt_fingerprint_no_security">沒有找到鎖定畫面安全</string>
-    <string name="crypt_warning_key">當您改變安全模式時，請注意
-         系統設定，您將無法解密此內容。</string>
+    <string name="crypt_warning_key">當您改變安全模式時，請注意\n         系統設定，您將無法解密此內容。</string>
     <string name="warning_never_show">不再通知</string>
     <string name="warning_confirm">明白了！</string>
     <string name="crypt_encryption_fail">加密失敗</string>
@@ -508,7 +505,7 @@
     <string name="failed_cloud_api_key">認證雲端連線套件失敗</string>
 
     <string name="local_inet_addr_error">攞唔到你部機嘅 IP地址</string>
-    <string name="intent_save_as">儲存為&#8230;</string>
+    <string name="intent_save_as">儲存為&amp;#8230;</string>
     <string name="go">去</string>
     <string name="advanced">進階</string>
     <string name="typeable_paths_title">自訂路徑</string>
@@ -525,24 +522,22 @@
     <string name="channel_name_ftp">Amaze FTP伺服器</string>
     <string name="channel_description_ftp">來自 Amaze FTP伺服器嘅通知</string>
 
-    <string name="processing">處理中&#8230;</string>
+    <string name="processing">處理中&amp;#8230;</string>
     <string name="failed_no_connection">無法載入檔案。請檢查網絡連線。</string>
 
     <string name="update">更新</string>
 	<string name="scp_connection">SCP/SFTP 連線</string>
-    <string name="ftp_connection">FTP 连接</string>
-    <string name="ftps_connection">FTPS 连接</string>
+    <string name="ftp_connection">FTP 連接</string>
+    <string name="ftps_connection">FTPS 連接</string>
     <string name="scp_port">通訊埠</string>
-    <string name="ssh_host_key_verification_prompt">伺服器 \'%1$s\' 嘅身份未被確認。\n\n%2$s 公鑰嘅指紋係 %3$s。\n\n請㩒“是”確認，否則請㩒“否”。</string>
     <string name="ssh_host_key_verification_prompt_title">伺服器確認</string>
     <string name="ssh_select_pem_button">SSH私鑰</string>
     <string name="ssh_pem_key_parse_error">讀唔到你揀嘅 PEM：%s</string>
     <string name="password_unchanged">（無變）</string>
-    <string name="ssh_authentication_failure_password">登入失敗：無法使用你俾嘅用戶名稱同密碼登入。</string>
-    <string name="ssh_authentication_failure_key">登入失敗：無法使用你俾嘅用戶名稱同私鑰登入。</string>
+    <string name="ssh_authentication_failure_password">登入失敗：無法使用你俾嘅用户名稱同密碼登入。</string>
+    <string name="ssh_authentication_failure_key">登入失敗：無法使用你俾嘅用户名稱同私鑰登入。</string>
     <string name="ssh_connect_failed">駁唔到去 %1$s:%2$d：%3$s</string>
     <string name="ssh_connect_failed_host_key_changed_title">注意：伺服器身份變咗！</string>
-    <string name="ssh_connect_failed_host_key_changed_message">可能有人有不軌企圖！\n\n伺服器派出嚟公鑰嘅指紋同 Amaze記住嘅唔同。可能有人勾緊線（中間人攻擊）！不過都可能咁啱伺服器換咗條 key啫。\n\n請通知你嘅系統管理員，或者起過個新嘅連線設定駁去伺服器。</string>
     <string name="ssh_key_prompt_passphrase">請輸入私鑰密碼。</string>
     <string name="add_shortcut_not_supported_by_launcher">你個 launcher唔支援建立捷徑。</string>
     
@@ -564,29 +559,23 @@
     <string name="create_file_suggest_txt_extension">建議用“.txt”做檔案擴展名稱。</string>
     <string name="ssh_select_pem">選擇登入認證用嘅私鑰</string>
     <string name="ssh_key_invalid_passphrase">私鑰嘅密碼唔啱。</string>
+    <string name="ssh_key_no_decoder_decrypt">沒有有效的解碼器來解密 PEM。</string>
     <string name="encryption_fail_copy">更新唔到資料庫入面加密檔案嘅資料</string>
     <string name="extracted">已解壓</string>
     <string name="compressed">已壓縮</string>
     <string name="processed">已處理</string>
     <string name="no_obtainable_info">無呢個檔案嘅資料</string>
     <string name="reopen_from_source">唔得。麻煩用番頭先個 app開</string>
-    <string name="no_file_error">有啲唔妥。無嘢開嘅!?</string>
-    <string name="file_too_long">该文件太长而不能编辑，您仍可以查看前%d个字符</string>
+    <string name="no_file_error">有啲唔妥。無嘢開嘅!\?</string>
+    <string name="file_too_long">該文件太長而不能編輯，您仍可以查看前%d個字符</string>
     <string name="file_read_only">檔案以唯讀模式開啟。</string>
     <string name="got_it">明白了！</string>
-    <string name="encrypt_file_save_as">將加密檔案儲存為&#8230;</string>
-    <string name="encrypt_folder_save_as">將加密檔案夾儲存為&#8230;</string>
+    <string name="encrypt_file_save_as">將加密檔案儲存為&amp;#8230;</string>
+    <string name="encrypt_folder_save_as">將加密檔案夾儲存為&amp;#8230;</string>
     <string name="encrypt_option_use_aze">使用Amaze加密格式</string>
-    <string name="encrypt_option_use_aescrypt_desc"><![CDATA[
- <p>AESCrypt是一种开源的文件加密格式，并且它基于高级加密标准。它也是可移植的，可以使用其他平台上的AESCrypt程序进行解密</p>
- <p><a href=\"https://www.aescrypt.com\" target=\"_blank>AESCrypt网站</a></p>]]>
-</string>
-    <string name="encrypt_option_use_azecrypt_desc"><![CDATA[
-        <p>Amaze使用的加密格式也采用了高级加密标准。但是，与AES Crypt格式不同的是，它只能在此设备上解密；除此之外，您不能卸载此设备上的Amaze文件管理器，也不能更改锁屏方式，否则您将无法恢复加密文件。</p>
-    ]]></string>
     <string name="encrypt_file_must_end_with_aze">加密檔案一定要用“.aze”做檔案擴展名稱。</string>
-    <string name="encrypt_file_must_end_with_aes">加密文件必须以 aes 作为文件后缀名</string>
-    <string name="error_aescrypt_decrypt_failed">无法解密 \'%s\': \'%s\'</string>
+    <string name="encrypt_file_must_end_with_aes">加密文件必須以 aes 作為文件後綴名</string>
+    <string name="error_aescrypt_decrypt_failed">無法解密 \'%1$s\': \'%2$s\'</string>
     <string name="cannot_overwrite">覆寫唔到個檔案。</string>
     <string name="saved_single_file">檔案儲存為 \'%s\'.</string>
     <string name="saved_multi_files">儲存咗%d 個檔案。</string>
@@ -605,7 +594,6 @@
     <string name="close">關閉</string>
     <string name="bookmark_exists">條書籤已經喺度啦喎</string>
     <string name="hide_media">從媒體瀏覽器中隱藏</string>
-    <string name="ssh_connect_failed_host_key_changed_prompt">可能有人有不軌企圖！\n\n伺服器派出嚟公鑰嘅指紋同 Amaze記住嘅唔同。可能有人勾緊線（中間人攻擊）！不過都可能咁啱伺服器換咗條 key啫。\n\n你可以選擇更新伺服器公鑰嘅指紋，或者取消更新 SSH連線設定。</string>
     <string name="update_host_key">更新伺服器公鑰</string>
     <string name="cancel_recommended">取消（建議）</string>
     <string name="failed_install_apk">隻 app裝唔到</string>
@@ -634,7 +622,6 @@
     <string name="error_snackbar_action">報告</string>
     <string name="what_device_headline">資料：</string>
     <string name="what_happened_headline">發生乜事：</string>
-    <string name="info_labels">乜事：\\n做緊乜：\\nGMT 時間\\nApp ID：\\n版本\\nOS 版本\\n乜機：\\n型號：\\n代號：</string>
     <string name="your_comment">有乜想講（英文吖唔該）：</string>
     <string name="error_details_headline">詳情：</string>
     <string name="app_ui_crash">App/UI 死咗</string>
@@ -653,7 +640,7 @@
     <string name="ftp_readonly">唯讀模式</string>
     <string name="legacy_listing_title">喺 Root模式使用舊有方式列出文件</string>
     <string name="legacy_listing_summary">開啟呢個設定嘅話，Amaze會用番原有嘅方法列出文件</string>
-    <string name="error_unsupported_v5_rar">RAR 壓縮檔 \"%s\" 係未能支援嘅 RAR v5壓縮檔。</string>
+    <string name="error_unsupported_rar_version">RAR 壓縮檔 \"%s\" 係未能支援嘅 RAR壓縮檔。</string>
     <string name="ftp_prompt_restart_server">要使設定生效，請重新啟動 FTP伺服器</string>
     <string name="error_permission_denied">拒絕存取</string>
     <string name="error_archive_password_incorrect">壓縮檔嘅密碼錯咗。</string>
@@ -665,85 +652,103 @@
     <string name="choose_operation">選擇要進行嘅動作</string>
     <string name="remember">記住下次都係咁</string>
     <string name="ftp_prompt_accept_first_start_saf_access_title">俾 FTP伺服器用 SAF存取檔案系統</string>
-    <string name="ftp_prompt_accept_first_start_saf_access">呢次係你第一次開著個 FTP伺服器，咁啱你又用內部儲存空間來做共享檔案夾。請你容許 Amaze用 SAF存取儲存空間。\n\n
-
-你只需要做一次，直至下次你揀過另一個共享檔案夾。</string>
-    <string name="android_data_prompt_saf_access">从安卓10开始，系统限制了某些目录的访问，需要使用存储访问框架才能访问这些目录。
-
-请您点击“允许”，才能让Amaze通过系统文件管理器访问该目录。</string>
-    <string name="android_data_prompt_saf_access_title">获取“存储访问框架”权限</string>
+    <string name="android_data_prompt_saf_access_title">獲取“存儲訪問框架”權限</string>
     <string name="ftp_preference_saf_filesystem_title">使用傳統檔案系統</string>
-    <string name="ftp_preference_saf_filesystem">启用此功能，进而可以在新版本的安卓系统上使用外部存储</string>
-    <string name="ftp_server_fallback_path_reset_prompt">由于您正在切换回旧版的文件系统的实现方式，文件传输协议服务器的共享路径已经被重新设定为内部存储。请您根据自身需求，通过右上角的菜单选择新路径。</string>
-    <string name="ftp_server_reset_notify">FTP服务器的共享路径已被重置为内部存储</string>
-    <string name="ftp_server_root_unavailable">访问当前路径需要根权限。如果您的设备已获取根权限，请在设置中启用根权限浏览器功能</string>
-    <string name="ftp_server_root_filesystem_warning">您当前所选路径需要根权限。授权后，Amaze能够读取和写入您设备上的所有文件。这很危险——粗心大意可以使您的设备变砖！
-您确定要继续吗？</string>
-    <string name="compressed_explorer_fragment_error_open_uri">读取 URI \"%s\" 时发生错误。</string>
-    <string name="error_empty_archive">\"%s\" 是空的压缩文件。</string>
-    <string name="error_bad_archive_without_info">压缩文件 \"%s\" 已损坏。</string>
-    <string name="error_bad_archive_with_info">“%s”是一个已损坏的压缩文件。
-本通知来自于解压缩程序。“%s”</string>
+    <string name="ftp_preference_saf_filesystem">啓用此功能，進而可以在新版本的安卓系統上使用外部存儲</string>
+    <string name="ftp_server_fallback_path_reset_prompt">由於您正在切換回舊版的文件系統的實現方式，文件傳輸協議服務器的共享路徑已經被重新設定為內部存儲。請您根據自身需求，通過右上角的菜單選擇新路徑。</string>
+    <string name="ftp_server_reset_notify">FTP服務器的共享路徑已被重置為內部存儲</string>
+    <string name="ftp_server_root_unavailable">訪問當前路徑需要根權限。如果您的設備已獲取根權限，請在設置中啓用根權限瀏覽器功能</string>
+    <string name="compressed_explorer_fragment_error_open_uri">讀取 URI \"%s\" 時發生錯誤。</string>
+    <string name="error_empty_archive">\"%s\" 是空的壓縮文件。</string>
+    <string name="error_bad_archive_without_info">壓縮文件 \"%s\" 已損壞。</string>
     <string name="security_error">檔案不能以此 app開啟</string>
     <string name="cloud_drive_tooltip">建立到 Google雲端硬碟™的連線，以便在 Amaze檔案管理員內管理在雲端硬碟上的檔案。</string>
-    <string name="signin_with_google_title">登入以使用 Google雲端硬碟&#8482;</string>
+    <string name="signin_with_google_title">登入以使用 Google雲端硬碟&amp;#8482;</string>
     <string name="show_system_apps">顯示系統應用程式</string>
     <string name="system_apps">系統應用程式</string>
-    <string name="select_inverse">反选</string>
-    <string name="select_by_type">选择同类型</string>
-    <string name="select_by_date">选择同日期</string>
-    <string name="select_similar">选择相似项</string>
-    <string name="error_fetching_google_play_product_list">在谷歌应用商店获取产品列表时出现错误</string>
-    <string name="grant_all_files_permission"><html><body>依照谷歌要求，从安卓11开始，文件管理器应当先经过用户授权，才能管理该设备所有文件。详情<a href="https://developer.android.com/training/data-storage/manage-all-files" target="_blank">请点击此处</a>。
-Amaze文件管理器也需要该权限才能管理设备的所有文件。在此处按“授权”后，请在下一个界面上选择<b>“允许访问以管理所有文件”选项。</b>
-<font color='#ff6347'><i>取消此对话框将退出应用程序。</i></font></body></html></string>
-    <string name="user_apps">用户应用</string>
-    <string name="appearance">外观</string>
-    <string name="behavior">行为</string>
-    <string name="appearance_summary">定制文件管理器的主题、颜色和外观</string>
-    <string name="ui_summary">控制信息展示，定制侧边栏，以及个性化界面</string>
-    <string name="behavior_summary">修改诸如高级搜索或是否以新任务打开文件等行为</string>
-    <string name="security_summary">设置口令与加密</string>
-    <string name="quick_desc">最近通过 Amaze 访问的文件</string>
-    <string name="recent_desc">最近创建或修改的文件</string>
-    <string name="error_cannot_find_way_open">找不到打开文件的方式</string>
-    <string name="error_cant_decompress_that_file">您请求的压缩文件，无法处理</string>
-    <string name="analyse_storage">存储分析</string>
-    <string name="download">下载</string>
-    <string name="wifip2p">点对点式无线局域网</string>
-    <string name="amaze_utils_installed_alias">感谢您安装Amaze系列文件工具。正将您重定向到指定应用。</string>
-    <string name="image_viewer">Amaze图像查看器</string>
-    <string name="video_player">Amaze视频播放器</string>
-    <string name="amaze_audio_player">Amaze音乐播放器</string>
-    <string name="share_logs">分享日志</string>
-    <string name="share_logs_summary">使用邮件或电报来分享已抓取的日志</string>
-    <string name="open_with_amaze">使用Amaze打开</string>
-    <string name="confirmation">确认</string>
-    <string name="open_file_confirmation">您确定要打开以下文件吗？
-名称：
-%s
-位置：
-%s
-大小：
-%s
-第5版信息提炼算法：
-%s
-256位哈希安全算法：
-%s
+    <string name="select_inverse">反選</string>
+    <string name="select_by_type">選擇同類型</string>
+    <string name="select_by_date">選擇同日期</string>
+    <string name="select_similar">選擇相似項</string>
+    <string name="select_fill">選擇填充</string>
+    <string name="error_fetching_google_play_product_list">在谷歌應用商店獲取產品列表時出現錯誤</string>
+    <string name="user_apps">用户應用</string>
+    <string name="appearance">外觀</string>
+    <string name="behavior">行為</string>
+    <string name="appearance_summary">定製文件管理器的主題、顏色和外觀</string>
+    <string name="ui_summary">控制信息展示，定製側邊欄，以及個性化界面</string>
+    <string name="behavior_summary">修改諸如高級搜索或是否以新任務打開文件等行為</string>
+    <string name="security_summary">設置口令與加密</string>
+    <string name="backup_summary">導出 / 導入 Amaze 設置</string>
 
-</string>
-    <string name="error_google_play_cannot_update_myself">根据谷歌应用市场的强制要求，应用不可自行更新。请您从谷歌应用市场更新应用。</string>
-    <string name="error_cannot_get_package_info">无法从文件“%s”中获取安装包信息。该文件可能不是安卓应用安装包，或者该文件已损坏。</string>
-    <string name="preference_delete_confirmation">确认删除</string>
-    <string name="preference_delete_confirmation_summary">确认删除请求，强烈建议您不要关闭该功能</string>
-    <string name="protocol_ftps">安全型文件传输协议</string>
+
+    <string name="pref_export">導出</string>
+    <string name="pref_export_summary">到處是隋朝</string>
+    <string name="pref_import">導入</string>
+    <string name="pref_import_summary">導入設置</string>
+
+    <string name="quick_desc">最近通過 Amaze 訪問的文件</string>
+    <string name="recent_desc">最近創建或修改的文件</string>
+    <string name="error_cannot_find_way_open">找不到打開文件的方式</string>
+    <string name="error_cant_decompress_that_file">您請求的壓縮文件，無法處理</string>
+    <string name="analyse_storage">存儲分析</string>
+    <string name="download">下載</string>
+    <string name="wifip2p">點對點式無線局域網</string>
+    <string name="amaze_utils_installed_alias">感謝您安裝Amaze系列文件工具。正將您重定向到指定應用。</string>
+    <string name="image_viewer">Amaze圖像查看器</string>
+    <string name="video_player">Amaze視頻播放器</string>
+    <string name="amaze_audio_player">Amaze音樂播放器</string>
+    <string name="pdf_viewer">文檔瀏覽器-Amaze</string>
+    <string name="docx_viewer">文檔瀏覽器-Amaze</string>
+    <string name="share_logs">分享日誌</string>
+    <string name="share_logs_summary">使用郵件或電報來分享已抓取的日誌</string>
+    <string name="open_with_amaze">使用Amaze打開</string>
+    <string name="confirmation">確認</string>
+    <string name="error_google_play_cannot_update_myself">根據谷歌應用市場的強制要求，應用不可自行更新。請您從谷歌應用市場更新應用。</string>
+    <string name="error_cannot_get_package_info">無法從文件“%s”中獲取安裝包信息。該文件可能不是安卓應用安裝包，或者該文件已損壞。</string>
+    <string name="preference_delete_confirmation">確認刪除</string>
+    <string name="preference_delete_confirmation_summary">確認刪除請求，強烈建議您不要關閉該功能</string>
+    <string name="protocol_ftps">安全型文件傳輸協議</string>
     <string name="unavailable">不可用</string>
 
-    <string name="free_of">\"%s
-没有%s的%s</string>
-    <string name="cloud_error_fdroid">在F-Droid版本的Amaze文件管理器上，不支持云插件功能。请使用谷歌应用商店版本的Amaze文件管理器</string>
-    <string name="disable_player_intent_filters">禁止应用来响应与播放器关联的打开方式</string>
-    <string name="disable_player_intent_filters_summary">Amaze内置的媒体播放器，禁止它出现在文件打开方式中</string>
-    <string name="no_app_found_intent">未找到应用去处理此目标。您是否有安装安卓系统文件管理器？</string>
+    <string name="exporting_failed">導出失敗：無法寫入備份文件</string>
+    <string name="importing_failed">導入失敗：無法讀取備份文件</string>
+    <string name="importing_completed">導入完成</string>
+    <string name="invalid_backup_file">無效的備份文件</string>
+    <string name="import_failed_for">導入失敗：</string>
+    <string name="cloud_error_fdroid">在F-Droid版本的Amaze文件管理器上，不支持雲插件功能。請使用谷歌應用商店版本的Amaze文件管理器</string>
+    <string name="disable_player_intent_filters">禁止應用來響應與播放器關聯的打開方式</string>
+    <string name="disable_player_intent_filters_summary">Amaze內置的媒體播放器，禁止它出現在文件打開方式中</string>
+    <string name="no_app_found_intent">未找到應用去處理此目標。您是否有安裝安卓系統文件管理器？</string>
+    <string name="not_finding_what_you_re_looking_for">沒有找到？</string>
+    <string name="try_deep_search">嘗試深度（Deep）搜索！</string>
+    <string name="try_indexed_search">嘗試索引（Indexed）搜索！</string>
+    <string name="search_recent">最近的</string>
+    <string name="results">結果</string>
+    <string name="grant_notification_permission">Amaze 需要通知权限来显示文件操作进度，以及提供一个启动/停止 FTP 服务器的快捷面板。</string>
+    <string name="error_unsupported_or_null_uri">提供了无效的、不支持的 URI，或者未提供 URI</string>
+    <string name="complete_paste_warning">請首先完成粘貼操作</string>
+    <string name="same_dir_move_error">要移動的目標文件夾和源文件夾相同。</string>
+    <string name="checking_conflicts">衝突檢查</string>
+    <string name="not_found_enabled_webview">沒有可用的瀏覽器</string>
+    <string name="preference_language_title">APP 語言</string>
+    <string name="preference_language_dialog_title">選擇語言</string>
+    <string name="preference_language_system_default">系統默認</string>
+    <string name="error.listfile.smb.title">無法加載 SMB 文件列表</string>
+    <string name="error.listfile.smb">在 %s : %s 列出文件出錯</string>
+    <string name="error.listfile.smb.noipcshare">在 %s 列出文件列表失敗——SMB 服務器可能不允許匿名訪問 IPC$ 共享。您可以嘗試在連接設置中直接指定共享名稱。</string>
+    <string name="trash_bin">回收站</string>
+    <string name="delete_permanently_checkbox">永久刪除</string>
+    <string name="restore">恢復</string>
+    <string name="restore_files">恢復文件</string>
+    <string name="restoring">正在恢復……</string>
+    <string name="trash_bin_retention_num_of_files_title">按文件数量保留回收站文件</string>
+    <string name="trash_bin_retention_num_of_files_summary">回收站最多可以存儲</string>
+    <string name="trash_bin_retention_days_title">保留天數</string>
+    <string name="trash_bin_retention_days_summary">回收站可以存儲文件的最大天數</string>
+    <string name="trash_bin_retention_bytes_title">按天数保留回收站文件</string>
+    <string name="trash_bin_retention_bytes_summary">回收站可存儲的最大大小（MB）</string>
+    <string name="trash_bin_cleanup_interval_title">清潔間隔</string>
+    <string name="trash_bin_cleanup_interval_summary">觸發自動清潔間隔（小時）</string>
     </resources>
 

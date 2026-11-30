@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2022 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -332,6 +332,31 @@ class NetCopyConnectionInfoTest {
         ).run {
 //            assertEquals("ftp://127.0.0.1/a/bunch/of/slash/folders", this.toString())
             assertEquals("test.log", this.lastPathSegment())
+        }
+    }
+
+    /**
+     * Test parsing invalid port number.
+     */
+    @Test
+    fun testParseInvalidPortNumber() {
+        NetCopyConnectionInfo("ssh://user:pass@127.0.0.1:22/a/b/c/d/e").run {
+            assertEquals(22, this.port)
+        }
+        NetCopyConnectionInfo("ssh://user:pass@127.0.0.1:21097/a/b/c/d/e").run {
+            assertEquals(21097, this.port)
+        }
+        NetCopyConnectionInfo("ssh://user:pass@127.0.0.1:99999/a/b/c/d/e").run {
+            assertEquals(0, this.port)
+        }
+        NetCopyConnectionInfo("ssh://user:pass@127.0.0.1/a/b/c/d/e").run {
+            assertEquals(0, this.port)
+        }
+        NetCopyConnectionInfo("ssh://user:pass@127.0.0.1:2109775003564/a/b/c/d/e").run {
+            assertEquals(0, this.port)
+        }
+        NetCopyConnectionInfo("ssh://user:pass@127.0.0.1:${Long.MAX_VALUE}/a/b/c/d/e").run {
+            assertEquals(0, this.port)
         }
     }
 }

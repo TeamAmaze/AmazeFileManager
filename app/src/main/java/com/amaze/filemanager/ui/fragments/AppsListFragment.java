@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2024 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -142,20 +142,19 @@ public class AppsListFragment extends Fragment
 
   @Override
   public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-    switch (item.getItemId()) {
-      case R.id.sort:
-        showSortDialog(((MainActivity) requireActivity()).getAppTheme());
-        return true;
-      case R.id.exit:
-        requireActivity().finish();
-        return true;
-      case R.id.checkbox_system_apps:
-        item.setChecked(!item.isChecked());
-        adapter.setData(appDataParcelableList, item.isChecked());
-        showSystemApps = item.isChecked();
-        return true;
-      default:
-        return super.onOptionsItemSelected(item);
+    if (item.getItemId() == R.id.sort) {
+      showSortDialog(((MainActivity) requireActivity()).getAppTheme());
+      return true;
+    } else if (item.getItemId() == R.id.exit) {
+      requireActivity().finish();
+      return true;
+    } else if (item.getItemId() == R.id.checkbox_system_apps) {
+      item.setChecked(!item.isChecked());
+      adapter.setData(appDataParcelableList, item.isChecked());
+      showSystemApps = item.isChecked();
+      return true;
+    } else {
+      return super.onOptionsItemSelected(item);
     }
   }
 
@@ -263,7 +262,7 @@ public class AppsListFragment extends Fragment
         }
         adapterList.add(appDataParcelable);
       }
-      adapter = new AppsRecyclerAdapter(this, modelProvider, false, this, adapterList);
+      adapter = new AppsRecyclerAdapter(this, modelProvider, false, this, adapterList, null);
       getRecyclerView().setVisibility(View.VISIBLE);
       getRecyclerView().setAdapter(adapter);
     }

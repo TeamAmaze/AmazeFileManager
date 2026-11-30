@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2022 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -100,7 +100,10 @@ object NetworkUtil {
      * Caveat: doesn't handle IPv6 addresses well. Forcing return IPv4 if possible.
      */
     @JvmStatic
-    fun getLocalInetAddress(context: Context): InetAddress? {
+    fun getLocalInetAddress(
+        context: Context,
+        requestMulticast: Boolean = false,
+    ): InetAddress? {
         if (!isConnectedToLocalNetwork(context)) {
             return null
         }
@@ -112,14 +115,25 @@ object NetworkUtil {
             return if (ipAddress == 0) null else intToInet(ipAddress)
         }
         runCatching {
-            NetworkInterface.getNetworkInterfaces().iterator().forEach { netinterface ->
-                netinterface.inetAddresses.iterator().forEach { address ->
+            NetworkInterface.getNetworkInterfaces().iterator().forEach { networkInterface ->
+                networkInterface.inetAddresses.iterator().forEach { address ->
                     // this is the condition that sometimes gives problems
                     if (!address.isLoopbackAddress &&
                         !address.isLinkLocalAddress &&
                         address is Inet4Address
                     ) {
-                        return address
+                        if (requestMulticast) {
+                            if (networkInterface.supportsMulticast()) {
+                                return address
+                            } else {
+                                log.warn(
+                                    "network interface {} does not support multicast",
+                                    networkInterface.displayName,
+                                )
+                            }
+                        } else {
+                            return address
+                        }
                     }
                 }
             }

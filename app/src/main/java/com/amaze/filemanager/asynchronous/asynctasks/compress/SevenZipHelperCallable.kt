@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2021 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -58,7 +58,7 @@ class SevenZipHelperCallable(
             entries.addAll(
                 consolidate(
                     entriesMap.keys.filter {
-                        it.startsWith(relativePath)
+                        CompressedHelper.isEntryPathValid(it) && it.startsWith(relativePath)
                     },
                     if (relativePath == "") {
                         0
@@ -101,7 +101,7 @@ class SevenZipHelperCallable(
         } catch (e: PasswordRequiredException) {
             // this is so that the caller can use onError to ask the user for the password
             throw e
-        } catch (e: IOException) {
+        } catch (_: IOException) {
             throw ArchiveException(String.format("7zip archive %s is corrupt", filePath))
         }
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2022 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -21,7 +21,7 @@
 package com.amaze.filemanager.database
 
 import android.os.Build
-import android.os.Build.VERSION_CODES.KITKAT
+import android.os.Build.VERSION_CODES.M
 import android.os.Build.VERSION_CODES.P
 import android.util.Base64
 import androidx.room.Room
@@ -52,7 +52,7 @@ import org.robolectric.annotation.Config
 @RunWith(AndroidJUnit4::class)
 @Config(
     shadows = [ShadowMultiDex::class, ShadowPasswordUtil::class],
-    sdk = [KITKAT, P, Build.VERSION_CODES.R],
+    sdk = [M, P, Build.VERSION_CODES.R],
 )
 class UtilitiesDatabaseMigrationTest {
     companion object {
@@ -89,6 +89,7 @@ class UtilitiesDatabaseMigrationTest {
                     UtilitiesDatabase.MIGRATION_3_4,
                     UtilitiesDatabase.MIGRATION_4_5,
                     UtilitiesDatabase.MIGRATION_5_6,
+                    UtilitiesDatabase.MIGRATION_6_7,
                 )
                 .build()
         utilitiesDatabase.openHelper.writableDatabase
@@ -100,7 +101,7 @@ class UtilitiesDatabaseMigrationTest {
      */
     @Test
     @Suppress("ComplexMethod", "LongMethod", "StringLiteralDuplication")
-    fun testMigrationFrom5To6() {
+    fun testMigrationFrom5To7() {
         val db: SupportSQLiteDatabase =
             helper.createDatabase(TEST_DB, 5)
         val password1 =
@@ -141,7 +142,7 @@ class UtilitiesDatabaseMigrationTest {
                 UtilitiesDatabase::class.java,
                 TEST_DB,
             )
-                .addMigrations(UtilitiesDatabase.MIGRATION_5_6)
+                .addMigrations(UtilitiesDatabase.MIGRATION_5_6, UtilitiesDatabase.MIGRATION_6_7)
                 .allowMainThreadQueries()
                 .build()
         utilitiesDatabase.openHelper.writableDatabase

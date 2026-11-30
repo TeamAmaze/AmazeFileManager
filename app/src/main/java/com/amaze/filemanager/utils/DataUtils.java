@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2024 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -28,9 +28,11 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.amaze.filemanager.R;
 import com.amaze.filemanager.adapters.data.LayoutElementParcelable;
 import com.amaze.filemanager.application.AppConfig;
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode;
+import com.amaze.filemanager.models.LanguageModel;
 import com.cloudrail.si.interfaces.CloudStorage;
 import com.cloudrail.si.services.Box;
 import com.cloudrail.si.services.Dropbox;
@@ -42,6 +44,7 @@ import com.googlecode.concurrenttrees.radix.node.concrete.voidvalue.VoidValue;
 import com.googlecode.concurrenttrees.radixinverted.ConcurrentInvertedRadixTree;
 import com.googlecode.concurrenttrees.radixinverted.InvertedRadixTree;
 
+import android.content.Context;
 import android.text.TextUtils;
 import android.view.MenuItem;
 
@@ -82,6 +85,126 @@ public class DataUtils {
 
   private static class DataUtilsHolder {
     private static final DataUtils INSTANCE = new DataUtils();
+  }
+
+  public static List<LanguageModel> getLanguages(Context context) {
+
+    var data = new ArrayList<LanguageModel>();
+
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.german_translation_title),
+            context.getString(R.string.german_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.italian_translation_title),
+            context.getString(R.string.italian_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.french_translation_title),
+            context.getString(R.string.french_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.russian_translation_title),
+            context.getString(R.string.russian_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.spanish_translation_title),
+            context.getString(R.string.spanish_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.basque_translation_title),
+            context.getString(R.string.basque_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.chinese_translation_title),
+            context.getString(R.string.chinese_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.serbian_translation_title),
+            context.getString(R.string.serbian_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.turkish_translation_title),
+            context.getString(R.string.turkish_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.ukrainian_translation_title),
+            context.getString(R.string.ukrainian_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.portuguese_translation_title),
+            context.getString(R.string.portuguese_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.polish_translation_title),
+            context.getString(R.string.polish_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.korean_translation_title),
+            context.getString(R.string.korean_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.greek_translation_title),
+            context.getString(R.string.greek_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.dutch_translation_title),
+            context.getString(R.string.dutch_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.romanian_translation_title),
+            context.getString(R.string.romanian_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.vietnamese_translation_title),
+            context.getString(R.string.vietnamese_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.japanese_translation_title),
+            context.getString(R.string.japanese_translation_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.tamil_translation_title),
+            context.getString(R.string.tamil_translation_summary)));
+
+    return data;
+  }
+
+  public static List<LanguageModel> getContributors(Context context) {
+
+    var data = new ArrayList<LanguageModel>();
+
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.contributor_1_title),
+            context.getString(R.string.contributors_1_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.contributor_2_title),
+            context.getString(R.string.contributors_2_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.contributor_3_title),
+            context.getString(R.string.contributors_3_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.contributor_4_title),
+            context.getString(R.string.contributors_4_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.contributor_5_title),
+            context.getString(R.string.contributors_5_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.contributor_6_title),
+            context.getString(R.string.contributors_6_summary)));
+    data.add(
+        new LanguageModel(
+            context.getString(R.string.contributor_7_title),
+            context.getString(R.string.contributors_7_summary)));
+
+    return data;
   }
 
   public static DataUtils getInstance() {
@@ -161,20 +284,25 @@ public class DataUtils {
     clear();
   }
 
-  int contains(String a, ArrayList<String[]> b) {
+  /**
+   * Searches pair list of {@code {name, path}} pairs for an entry that matches the given pair by
+   * <em>either</em> name or path. An entry is considered pair match when its name (index 0) equals
+   * {@code pair[0]} or its path (index 1) equals {@code pair[1]}.
+   *
+   * <p>Both should be unique since we cannot have two items with the same name. But this prevents
+   * two bookmarks / servers pointing to the same path with different names.
+   *
+   * @param pair the {@code {name, path}} pair to search for
+   * @param list the list to search; each element is expected to be pair two-element {@code {name,
+   *     path}} array. May be {@code null}.
+   * @return the index of the first matching entry, or {@code -1} if {@code list} is {@code null} or
+   *     no entry matches
+   */
+  int contains(String[] pair, ArrayList<String[]> list) {
+    if (list == null) return -1;
     int i = 0;
-    for (String[] x : b) {
-      if (x[1].equals(a)) return i;
-      i++;
-    }
-    return -1;
-  }
-
-  int contains(String[] a, ArrayList<String[]> b) {
-    if (b == null) return -1;
-    int i = 0;
-    for (String[] x : b) {
-      if (x[0].equals(a[0]) && x[1].equals(a[1])) return i;
+    for (String[] item : list) {
+      if (item[0].equals(pair[0]) || item[1].equals(pair[1])) return i;
       i++;
     }
     return -1;
