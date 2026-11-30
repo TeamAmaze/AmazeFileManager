@@ -40,7 +40,7 @@ object MoveFileCommand : IRootCommand() {
         val command =
             "mv \"${RootHelper.getCommandLineString(path)}\"" +
                 " \"${RootHelper.getCommandLineString(destination)}\""
-        runShellCommand(command)
+        runShellCommandToList(command)
         mountPoint?.let { MountPathCommand.mountPath(it, MountPathCommand.READ_ONLY) }
     }
 }

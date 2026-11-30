@@ -22,46 +22,41 @@ package com.amaze.filemanager.filesystem.root.base
 
 import com.amaze.filemanager.exceptions.ShellCommandInvalidException
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
-import com.amaze.filemanager.ui.activities.MainActivity
-import com.topjohnwu.superuser.Shell
+import com.topjohnwu.superuser.Shell.Result
 
 open class IRootCommand {
     /**
-     * Runs the command and stores output in a list. The listener is set on the handler thread [ ]
-     * [MainActivity.handlerThread] thus any code run in callback must be thread safe. Command is run
-     * from the root context (u:r:SuperSU0)
+     * Runs the command and stores output in a list using the selected root command backend.
      *
      * @param cmd the command
-     * @return a list of results. Null only if the command passed is a blocking call or no output is
-     * there for the command passed
+     * @return output lines from the command
      */
     @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
-    fun runShellCommandToList(cmd: String): List<String> {
-        var interrupt = false
-        var errorCode: Int = -1
+    fun runShellCommandToList(
+        cmd: String,
+        requiresRoot: Boolean = false,
+    ): List<String> {
         // callback being called on a background handler thread
-        val commandResult = runShellCommand(cmd)
-        if (commandResult.code in 1..127) {
-            interrupt = true
-            errorCode = commandResult.code
+        val selectedBackend = RootCommandExecutor.selectedBackend()
+        val commandResult = RootCommandExecutor.run(cmd, requiresRoot, selectedBackend)
+        if (hasRootCommandFailure(selectedBackend, commandResult.code)) {
+            throw ShellCommandInvalidException(
+                "$cmd , error code - ${commandResult.code}",
+                commandResult.code,
+            )
         }
-        val result = commandResult.out
-        if (interrupt) {
-            throw ShellCommandInvalidException("$cmd , error code - $errorCode")
-        }
-        return result
+        return commandResult.out
     }
 
     /**
-     * Command is run from the root context (u:r:SuperSU0)
+     * Runs a command using the selected libsu or Shizuku backend.
      *
      * @param cmd the command
+     * @param requiresRoot whether this operation requires UID 0 when using Shizuku
      */
     @Throws(ShellNotRunningException::class)
-    fun runShellCommand(cmd: String): Shell.Result {
-        if (!Shell.getShell().isRoot) {
-            throw ShellNotRunningException()
-        }
-        return Shell.su(cmd).exec()
-    }
+    fun runShellCommand(
+        cmd: String,
+        requiresRoot: Boolean = false,
+    ): Result = RootCommandExecutor.run(cmd, requiresRoot)
 }
