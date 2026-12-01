@@ -1,0 +1,2 @@
+* Fix back button bug
+* Improve DB viewer security
