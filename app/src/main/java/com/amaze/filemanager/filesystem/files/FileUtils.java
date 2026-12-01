@@ -493,7 +493,9 @@ public class FileUtils {
     getShareableUriAsync(activity, f)
         .subscribe(
             uri -> {
-              if (!activity.isFinishing()) openWith(uri, activity, useNewStack);
+              if (!activity.isFinishing()) {
+                openWith(uri, Uri.fromFile(f), activity, useNewStack);
+              }
             },
             e -> onShareCopyFailed(activity, e),
             () -> {
@@ -505,11 +507,19 @@ public class FileUtils {
 
   public static void openWith(
       final DocumentFile f, final PreferenceActivity activity, final boolean useNewStack) {
-    openWith(f.getUri(), activity, useNewStack);
+    openWith(f.getUri(), f.getUri(), activity, useNewStack);
   }
 
   public static void openWith(
       final Uri uri, final PreferenceActivity activity, final boolean useNewStack) {
+    openWith(uri, null, activity, useNewStack);
+  }
+
+  public static void openWith(
+      final Uri uri,
+      @Nullable final Uri sourceUri,
+      final PreferenceActivity activity,
+      final boolean useNewStack) {
     MaterialDialog.Builder a = new MaterialDialog.Builder(activity);
     a.title(activity.getString(R.string.open_as));
     String[] items =
@@ -562,11 +572,11 @@ public class FileUtils {
                   activity.startActivity(intent);
                 } else {
                   OpenFileDialogFragment.Companion.openFileOrShow(
-                      uri, mimeType, useNewStack, activity, true);
+                      uri, sourceUri, mimeType, useNewStack, activity, true);
                 }
               } catch (Exception e) {
                 Toast.makeText(activity, R.string.no_app_found, Toast.LENGTH_SHORT).show();
-                openWith(uri, activity, useNewStack);
+                openWith(uri, sourceUri, activity, useNewStack);
               }
             });
 

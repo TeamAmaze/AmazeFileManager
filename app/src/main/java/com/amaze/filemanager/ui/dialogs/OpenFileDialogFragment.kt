@@ -172,8 +172,11 @@ class OpenFileDialogFragment : BaseBottomSheetFragment(), AdjustListViewForTv<Ap
             packageName: String?,
         ) = buildIntent(context, uri, null, mimeType, useNewStack, className, packageName)
 
+        /**
+         * Creates the ACTION_VIEW intent to open file with URI
+         */
         @Suppress("LongParameterList")
-        private fun buildIntent(
+        fun buildIntent(
             context: Context,
             uri: Uri,
             sourceUri: Uri?,
@@ -421,7 +424,12 @@ class OpenFileDialogFragment : BaseBottomSheetFragment(), AdjustListViewForTv<Ap
                     requireContext().startActivityCatchingSecurityException(lastAppIntent)
                 }
                 openAsButton.setOnClickListener {
-                    FileUtils.openWith(uri, activity as PreferenceActivity, useNewStack!!)
+                    FileUtils.openWith(
+                        uri,
+                        sourceUri,
+                        activity as PreferenceActivity,
+                        useNewStack!!,
+                    )
                     dismiss()
                 }
                 ThemedTextView.setTextViewColor(lastAppTitle, requireContext())
@@ -437,6 +445,7 @@ class OpenFileDialogFragment : BaseBottomSheetFragment(), AdjustListViewForTv<Ap
             val openFileParcelable =
                 OpenFileParcelable(
                     uri,
+                    sourceUri,
                     mimeType,
                     useNewStack,
                     it.activityInfo.name,

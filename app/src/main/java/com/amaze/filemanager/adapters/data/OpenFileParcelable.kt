@@ -27,6 +27,7 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 class OpenFileParcelable(
     var uri: Uri?,
+    var sourceUri: Uri?,
     var mimeType: String?,
     var useNewStack: Boolean?,
     var className: String?,

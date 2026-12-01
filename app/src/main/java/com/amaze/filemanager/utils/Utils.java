@@ -75,6 +75,8 @@ import androidx.core.content.pm.ShortcutManagerCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.graphics.drawable.IconCompat;
 
+import io.reactivex.Maybe;
+
 /**
  * Contains useful functions and methods (NOTHING HERE DEALS WITH FILES)
  *
@@ -429,6 +431,25 @@ public class Utils {
    * @return intent
    */
   public static Intent buildEmailIntent(Context context, String text, String supportMail) {
+    Uri logUri = FileUtils.getShareableUri(context, new File(context.getCacheDir(), "logs.txt"));
+    return buildEmailIntent(text, supportMail, logUri);
+  }
+
+  /**
+   * Builds a feedback email intent without blocking the caller while preparing the log attachment.
+   *
+   * @param text email content
+   * @param supportMail support mail for given intent
+   * @return an email intent delivered on the main thread
+   */
+  public static Maybe<Intent> buildEmailIntentAsync(
+      Context context, String text, String supportMail) {
+    return FileUtils.getShareableUriAsync(context, new File(context.getCacheDir(), "logs.txt"))
+        .map(logUri -> buildEmailIntent(text, supportMail, logUri))
+        .switchIfEmpty(Maybe.fromCallable(() -> buildEmailIntent(text, supportMail, null)));
+  }
+
+  private static Intent buildEmailIntent(String text, String supportMail, Uri logUri) {
     Intent emailIntent = new Intent(Intent.ACTION_SEND);
     String[] aEmailList = {supportMail};
     String[] aEmailCCList = {EMAIL_VISHAL, EMAIL_EMMANUEL, EMAIL_RAYMOND, EMAIL_VISHNU};
@@ -436,7 +457,6 @@ public class Utils {
     emailIntent.putExtra(Intent.EXTRA_CC, aEmailCCList);
     emailIntent.putExtra(
         Intent.EXTRA_SUBJECT, "Feedback : Amaze File Manager for " + BuildConfig.VERSION_NAME);
-    Uri logUri = FileUtils.getShareableUri(context, new File(context.getCacheDir(), "logs.txt"));
     if (logUri != null) {
       emailIntent.putExtra(Intent.EXTRA_STREAM, logUri);
     } else {

@@ -28,8 +28,12 @@ import androidx.preference.Preference
 import com.amaze.filemanager.R
 import com.amaze.filemanager.ui.activities.AboutActivity
 import com.amaze.filemanager.utils.Utils
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
 
 class PrefsFragment : BasePrefsFragment() {
+    private val log: Logger = LoggerFactory.getLogger(PrefsFragment::class.java)
+
     override val title = R.string.setting
 
     override fun onCreatePreferences(
@@ -77,29 +81,41 @@ class PrefsFragment : BasePrefsFragment() {
         findPreference<Preference>("feedback")
             ?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
-                val emailIntent = Utils.buildEmailIntent(requireContext(), null, Utils.EMAIL_SUPPORT)
+                Utils.buildEmailIntentAsync(requireContext(), null, Utils.EMAIL_SUPPORT)
+                    .subscribe(
+                        { emailIntent ->
+                            val activities =
+                                activity.packageManager.queryIntentActivities(
+                                    emailIntent,
+                                    PackageManager.MATCH_DEFAULT_ONLY,
+                                )
 
-                val activities =
-                    activity.packageManager.queryIntentActivities(
-                        emailIntent,
-                        PackageManager.MATCH_DEFAULT_ONLY,
+                            if (activities.isNotEmpty()) {
+                                startActivity(
+                                    Intent.createChooser(
+                                        emailIntent,
+                                        resources.getString(R.string.feedback),
+                                    ),
+                                )
+                            } else {
+                                Toast.makeText(
+                                    getActivity(),
+                                    resources.getString(R.string.send_email_to) + " " + Utils.EMAIL_SUPPORT,
+                                    Toast.LENGTH_LONG,
+                                )
+                                    .show()
+                            }
+                        },
+                        { throwable ->
+                            log.warn("failed to prepare feedback email", throwable)
+                            Toast.makeText(
+                                requireContext(),
+                                getString(R.string.copy_error, getString(R.string.copied)),
+                                Toast.LENGTH_LONG,
+                            )
+                                .show()
+                        },
                     )
-
-                if (activities.isNotEmpty()) {
-                    startActivity(
-                        Intent.createChooser(
-                            emailIntent,
-                            resources.getString(R.string.feedback),
-                        ),
-                    )
-                } else {
-                    Toast.makeText(
-                        getActivity(),
-                        resources.getString(R.string.send_email_to) + " " + Utils.EMAIL_SUPPORT,
-                        Toast.LENGTH_LONG,
-                    )
-                        .show()
-                }
 
                 false
             }
