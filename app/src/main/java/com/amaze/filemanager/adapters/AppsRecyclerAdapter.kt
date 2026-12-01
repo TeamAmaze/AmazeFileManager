@@ -262,6 +262,7 @@ class AppsRecyclerAdapter(
                             buildIntent(
                                 fragment.requireContext(),
                                 uri,
+                                openFileParcelable.sourceUri,
                                 mimeType,
                                 useNewStack,
                                 openFileParcelable.className,

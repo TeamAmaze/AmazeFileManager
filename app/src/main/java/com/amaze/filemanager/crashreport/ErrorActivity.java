@@ -276,10 +276,14 @@ public class ErrorActivity extends ThemedActivity {
   }
 
   private void sendReportEmail() {
-    final Intent i = Utils.buildEmailIntent(this, buildMarkdown(), Utils.EMAIL_NOREPLY_REPORTS);
-    if (i.resolveActivity(getPackageManager()) != null) {
-      startActivity(i);
-    }
+    Utils.buildEmailIntentAsync(this, buildMarkdown(), Utils.EMAIL_NOREPLY_REPORTS)
+        .subscribe(
+            i -> {
+              if (i.resolveActivity(getPackageManager()) != null) {
+                startActivity(i);
+              }
+            },
+            e -> LOG.warn("failed to prepare crash report email", e));
   }
 
   private String formErrorText(final String[] el) {
