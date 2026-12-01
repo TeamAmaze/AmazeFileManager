@@ -71,6 +71,7 @@
     <string name="about">Về</string>
     <string name="extract">Giải nén</string>
     <string name="compress">Nén</string>
+    <string name="open_in_terminal">Mở trong Terminal</string>
     <string name="yes">Có</string>
     <string name="no">Không</string>
     <string name="dialog_delete_category_directories">Thư mục</string>
