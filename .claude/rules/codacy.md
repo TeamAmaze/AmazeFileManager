@@ -1,3 +1,7 @@
+---
+title: Pass Codacy Static Analysis
+---
+
 # Pass Codacy Static Analysis
 
 Every PR runs the "Codacy Static Code Analysis" check, and it fails on
