@@ -71,6 +71,7 @@
     <string name="about">Honi buruz</string>
     <string name="extract">Erauzi</string>
     <string name="compress">Konprimitu</string>
+    <string name="open_in_terminal">Ireki terminalean</string>
     <string name="yes">Bai</string>
     <string name="no">Ez</string>
     <string name="dialog_delete_category_directories">Direktorioak</string>
@@ -283,6 +284,7 @@
     <string name="creatingfile">Fitxategia sortzen</string>
     <string name="creatingfolder">Karpeta sortzen</string>
     <string name="renaming">Berrizendatzen</string>
+    <string name="no_changes_while_rename">Ez da aldaketarik egin izen berria izen zaharrarekin bat datorrelako.</string>
     <string name="cant_be_empty">%s(e)k ezin du hutsik egon</string>
     <string name="ip">Helbidea</string>
     <string name="connection_name">Konexioaren izena</string>
@@ -329,75 +331,75 @@
     <string name="bookmark_lost">Ez da laster-marka aurkitu, birsortzen&amp;#8230;</string>
 
     <string name="smb_instructions"><![CDATA[
-        <html>
-            <body>
-                <h1>Partekatutako Windows karpeta android-en atzitzeko (SMB)</h1>
-                <br/>
-                <br/>
-                <ul>
-                    <li>
-                        <b>Gaitu fitxategiak partekatzea</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Ireki Kontrol-panela, klikatu Sarea eta Internet ataleko Aukeratu etxeko
-                        taldea eta partekatzeko aukerak eta klikatu Aldatu partekatzeko aukera
-                        aurreratuak. Gaitu fitxategiak eta inprimagailua partekatzeko ezaugarria.
-                        <br/>
-                        <br/>
-                    </p>
+<html>
+<body>
+<h1>Partekatutako Windows karpeta android-en atzitzeko (SMB)</h1>
+<br/>
+<br/>
+<ul>
+<li>
+<b>Gaitu fitxategiak partekatzea</b>
+<br/>
+</li>
+<p style=&quot;margin-left: 40px&quot;>
+Ireki Kontrol-panela, klikatu Sarea eta Internet ataleko Aukeratu etxeko
+taldea eta partekatzeko aukerak eta klikatu Aldatu partekatzeko aukera
+aurreratuak. Gaitu fitxategiak eta inprimagailua partekatzeko ezaugarria.
+<br/>
+<br/>
+</p>
 
-                    <li>
-                        <b>Fitxategiak partekatzeko aukera gehigarriak</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Partekatzeko ezarpen aurreratu gehiago konfigura ditzakezu.
-                        <br/>
-                        Adibidez, zure sare lokaleko gailu guztietaz fidatzen bazara fitxategiak
-                        pasahitzik gabe atzitzea gaitu dezakezu. Fitxategiak eta inprimagailuak
-                        partekatzea gaituta badaude, fitxategi-arakatzailea edo Windows
-                        arakatzailea ireki dezakezu, eskuin klik egin partekatu nahi duzun
-                        karpetan eta hautatu Propietateak.
-                        <br/>
-                        Klikatu Partekatu botoia eta karpetan sarean eskuragarri jarri.
-                        <br/>
-                        <br/>
-                        </p>
+<li>
+<b>Fitxategiak partekatzeko aukera gehigarriak</b>
+<br/>
+</li>
+<p style=&quot;margin-left: 40px&quot;>
+Partekatzeko ezarpen aurreratu gehiago konfigura ditzakezu.
+<br/>
+Adibidez, zure sare lokaleko gailu guztietaz fidatzen bazara fitxategiak
+pasahitzik gabe atzitzea gaitu dezakezu. Fitxategiak eta inprimagailuak
+partekatzea gaituta badaude, fitxategi-arakatzailea edo Windows
+arakatzailea ireki dezakezu, eskuin klik egin partekatu nahi duzun
+karpetan eta hautatu Propietateak.
+<br/>
+Klikatu Partekatu botoia eta karpetan sarean eskuragarri jarri.
+<br/>
+<br/>
+</p>
 
-                    <li>
-                        <b>Ziurtatu bi gailuak Wifi berean daudela</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Ezaugarri honek fitxategiak sare lokalean eskuragarri jartzen ditu,
-                        horretarako zure PCak eta gailu mugikorrek sare lokal berean egon behar
-                        dute. Ezin duzu partekatutako Windows karpeta bat Internet-en zehar atzitu
-                        edo zure mugikorra datu mugikorretara konektatuta dagoenean — Wi-Fira
-                        konektatuta egon behar du.
-                        <br/>
-                        <br/>
-                    </p>
+<li>
+<b>Ziurtatu bi gailuak Wifi berean daudela</b>
+<br/>
+</li>
+<p style=&quot;margin-left: 40px&quot;>
+Ezaugarri honek fitxategiak sare lokalean eskuragarri jartzen ditu,
+horretarako zure PCak eta gailu mugikorrek sare lokal berean egon behar
+dute. Ezin duzu partekatutako Windows karpeta bat Internet-en zehar atzitu
+edo zure mugikorra datu mugikorretara konektatuta dagoenean — Wi-Fira
+konektatuta egon behar du.
+<br/>
+<br/>
+</p>
 
-                    <li>
-                        <b>Bilatu IP helbidea</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Ireki komando-gonbita. Idatzi &quot;ipconfig&quot; eta sakatu Enter. Ikusi
-                        zein den Default Gateway zure sare-moldagailuaren azpian zure
-                        bideratzailearen IP helbidea jakiteko. Begiratu &quot;IPv4 Address&quot;
-                        moldagailu beraren azpian zure ordenagailuaren IP helbidea jakiteko.
-                        <br/>
-                        <br/>
-                    </p>
+<li>
+<b>Bilatu IP helbidea</b>
+<br/>
+</li>
+<p style=&quot;margin-left: 40px&quot;>
+Ireki komando-gonbita. Idatzi &quot;ipconfig&quot; eta sakatu Enter. Ikusi
+zein den Default Gateway zure sare-moldagailuaren azpian zure
+bideratzailearen IP helbidea jakiteko. Begiratu &quot;IPv4 Address&quot;
+moldagailu beraren azpian zure ordenagailuaren IP helbidea jakiteko.
+<br/>
+<br/>
+</p>
 
-                    <b>Sartu datuak smb elkarrizketa-koadroan</b>
-                    <br/>
-                </ul>
-            </body>
-        </html>
-    ]]></string>
+<b>Sartu datuak smb elkarrizketa-koadroan</b>
+<br/>
+</ul>
+</body>
+</html>
+]]></string>
     <string name="share_limit">Ezin dira 100 fitxategi baino gehiago partekatu</string>
     <string name="otg_access">Hautatu OTG gailuaren erroa</string>
     <string name="information">Informazioa</string>
@@ -654,7 +656,7 @@
     <string name="encrypt_option_use_aze">Erabili Amaze zifratze-formatua</string>
     <string name="encrypt_option_use_aescrypt_desc"><![CDATA[
         <p>Aescrypt-ek iturburu irekiko fitxategien zifratze formatua da AES zifratzean oinarrituta. Gainera, eramangarria da, beste plataformetan AESCRIPT programekin deszifratu daiteke.</p>
-        <p><a href=\"https://www.aescrypt.com\" target=\"_blank>AESCrypt webgunea</a></p>]]>\n    </string>
+        <p><a href=&quot;https://www.aescrypt.com&quot; target=&quot;_blank&quot;>AESCrypt webgunea</a></p>]]>\n    </string>
     <string name="encrypt_option_use_azecrypt_desc"><![CDATA[
         <p>Amazen zifratze formatua AES zifratzean oinarrituta dago; baina AESCrypt formatuaren aldean, bakarrik deszifratu daiteke gailu honekin; gainera, ez duzu Amaze fitxategi kudeatzailea desinstalatu behar gailu honetatik, ezta aldatu pantaila blokeatzeko modua, bestela ez duzu izango zifratutako fitxategia berreskuratzeko modurik.</p>.
 ]]></string>
@@ -666,6 +668,7 @@
     <string name="saved_multi_files">%d fitxategi gorde dira.</string>
     <string name="create_hidden_file_warn">Sortutako fitxategia ezkutuan egongo da fitxategi zerrendan.</string>
     <string name="grant_apkinstall_permission">Aplikazioak instalatzeko baimena behar du aplikazioak aurrera jarraitzeko.</string>
+    <string name="grant_terminal_permission">Aplikazioak baimena behar du hautatutako Terminal aplikazioarekin komandoak exekutatzeko.</string>
     <string name="time_remaining">Gelditzen den denbora</string>
     <string name="transfer_rate">Transferentzia-abiadura</string>
     <string name="unknown">ezezaguna</string>
@@ -727,7 +730,7 @@
     <string name="ftp_readonly">Irakurtzeko soilik sarbidea</string>
     <string name="legacy_listing_title">Erabili zerrendatze zaharra root-entzat</string>
     <string name="legacy_listing_summary">Gaituta badago, metodo zaharra erabiltzen du fitxategiak zerrendatzeko</string>
-    <string name="error_unsupported_v5_rar">\"%s\" RAR artxiboa ez da onartzen RAR v5 bertsioan.</string>
+    <string name="error_unsupported_rar_version">\"%s\" RAR artxiboa onartzen ez den RAR artxibo bat da.</string>
     <string name="ftp_prompt_restart_server">FTP zerbitzaria berrabiarazi beharko duzu aldaketak indarrean jartzeko.</string>
     <string name="error_permission_denied">Baimena ukatua</string>
     <string name="error_archive_password_incorrect">Artxiboko pasahitz okerra</string>
@@ -748,6 +751,9 @@
     <string name="ftp_server_reset_notify">FTP zerbitzariak partekatutako bide-izena barne-biltegiratzean berrezarri da</string>
     <string name="ftp_server_root_unavailable">Root sarbidea behar duen bide-izena aukeratu duzu. Mesedez gaitu root arakatzea ezarpenetan zure gailua rooteatuta badago.</string>
     <string name="ftp_server_root_filesystem_warning">Root sarbidea behar duen bide-izena aukeratu duzu. Honek zure gailuan fitxategi sistema osoa irakurri/idazteko aukera ematen du eta arriskutsua da - akats axolagabeek zure gailua bistara dezakete!\n\nZiur zaude\?</string>
+    <string name="ftp_server_ssl_cert_info_title">FTP SSL egiaztagiriaren informazioa</string>
+    <string name="ftp_server_ssl_cert_info">Gaia: %s\nBidaltzailea: %s\nHonen aurretik ez du balio: %s\nHonen ondoren ez du balio: %s\n\nSHA-256 hatz-marka: %s</string>
+    <string name="ftp_server_ssl_cert_info_copied_to_clipboard">FTP SSL egiaztagiriaren informazioa arbelean kopiatu da</string>
     <string name="compressed_explorer_fragment_error_open_uri">Errorea \"%s\" URLa irakurtzeko irekitzean.</string>
     <string name="error_empty_archive">\"%s\" hutsa dagoen artxiboa da.</string>
     <string name="error_bad_archive_without_info">\"%s\" hondatutako artxiboa da.</string>
@@ -859,5 +865,8 @@ Android 11 geroztik, Google-k Fitxategi kudeatzaileari gailuaren fitxategi guzti
     <string name="trash_bin_cleanup_interval_title">Garbiketa maiztasuna</string>
     <string name="trash_bin_cleanup_interval_summary">Automatikoki garbitzeko maiztasuna (orduak)</string>
     <string name="file_deletion">Fitxategia ezabatzea</string>
-    </resources>
+    <string name="error_mediastore_query_uri">Errore bat gertatu da hautatutako multimedia-fitxategiaren edukiaren URIa kontsultatzean. Freskatu MediaStore eta saiatu berriro.</string>
+    <string name="no_terminal_apps">Ez dago Terminal aplikaziorik instalatua</string>
+    <string name="no_terminal_apps_message"><![CDATA[<p>Ez da aurkitu terminal-aplikaziorik gailu honetan.</p><p> Mesedez, instalatu lehenik terminal-aplikazio hauetako bat eginbide hau erabiltzeko: <ul><li><a href=\"https://termoneplus.com/\">Termone Plus</a></li><li><a href=\"https://termux.dev\">Termux</a> (baliteke <a href=\"https://github.com/termux/termux-tasker#allow-external-apps-property-optional\">konfigurazio gehigarria</a> ere behar izatea) </li><li><a href=\"https://github.com/jackpal/Android-Terminal-Emulator\">Jack Palovich-en Android Terminal-emuladorea</a> (jada ez da garatzen)</li></ul></p>]]></string>
+</resources>
 

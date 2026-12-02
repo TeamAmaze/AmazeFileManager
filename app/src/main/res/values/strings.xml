@@ -71,6 +71,7 @@
     <string name="about">About</string>
     <string name="extract">Extract</string>
     <string name="compress">Compress</string>
+    <string name="open_in_terminal">Open in Terminal</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="info_glyph" translatable="false">&#9432;</string>
@@ -327,6 +328,7 @@
     <string name="translate_title">Translate</string>
     <string name="translate_summary">Translate Amaze in your language</string>
     <string name="paypal_copy_message">PayPal ID copied to clipboard</string>
+    <string name="smb_search_network_required">Device search needs a local network connection. You can enter a host address manually.</string>
     <string name="searching_devices">Searching for devices</string>
     <string name="smb_manual_enter_host">Enter Hostname Manually</string>
     <string name="bookmark_lost">Bookmark not found, recreating&#8230;</string>
@@ -673,6 +675,7 @@
     <string name="saved_multi_files">%d files saved.</string>
     <string name="create_hidden_file_warn">The created file will be hidden in the file list.</string>
     <string name="grant_apkinstall_permission">App needs permission to install apps continue.</string>
+    <string name="grant_terminal_permission">App needs permission to execute commands with the selected Terminal app.</string>
     <string name="time_remaining">Time remaining</string>
     <string name="transfer_rate">Transfer rate</string>
     <string name="unknown">unknown</string>
@@ -739,7 +742,7 @@
     <string name="ftp_readonly">Read-only access</string>
     <string name="legacy_listing_title">Use legacy listing for root</string>
     <string name="legacy_listing_summary">If enabled, uses legacy method to list files</string>
-    <string name="error_unsupported_v5_rar">RAR archive \"%s\" is unsupported RAR v5 archive.</string>
+    <string name="error_unsupported_rar_version">RAR archive \"%s\" is an unsupported RAR archive.</string>
     <string name="ftp_prompt_restart_server">You will need to restart the FTP server for changes to take effect.</string>
     <string name="error_permission_denied">Permission denied</string>
     <string name="error_archive_password_incorrect">Wrong archive password.</string>
@@ -762,6 +765,9 @@ You only need to do this once, until the next time you select a new location for
     <string name="ftp_server_reset_notify">FTP server shared path had been reset to internal storage</string>
     <string name="ftp_server_root_unavailable">You are choosing a path which requires root access. Please enable root explorer in settings if your device is rooted.</string>
     <string name="ftp_server_root_filesystem_warning">You are choosing a path which requires root access, which enables read/write operations in the whole filesystem on your device, and it is dangerous - careless mistakes could brick your device!\n\nAre you sure?</string>
+    <string name="ftp_server_ssl_cert_info_title">FTP SSL Certificate Information</string>
+    <string name="ftp_server_ssl_cert_info">Subject: %s\nIssuer: %s\nNot Valid Before: %s\nNot Valid After: %s\n\nSHA-256 Fingerprint: %s</string>
+    <string name="ftp_server_ssl_cert_info_copied_to_clipboard">FTP SSL Certificate information copied to clipboard</string>
     <string name="compressed_explorer_fragment_error_open_uri">Error opening URI \"%s\" for reading.</string>
     <string name="error_empty_archive">\"%s\" is an empty archive.</string>
     <string name="error_bad_archive_without_info">\"%s\" is a corrupted archive.</string>
@@ -877,5 +883,7 @@ You only need to do this once, until the next time you select a new location for
     <string name="trash_bin_cleanup_interval_summary">Trigger auto-cleanup interval (hours)</string>
     <string name="file_deletion">File Deletion</string>
     <string name="error_mediastore_query_uri">Error querying content URI of selected media file. Refresh the MediaStore and try again.</string>
+    <string name="no_terminal_apps">No Terminal Apps installed</string>
+    <string name="no_terminal_apps_message"><![CDATA[<p>No terminal apps can be found on this device.</p><p>Please install one of the following terminal app first to use this feature:<ul><li><a href=\"https://termoneplus.com/\">Termone Plus</a></li><li><a href=\"https://termux.dev\">Termux</a> (You may need <a href=\"https://github.com/termux/termux-tasker#allow-external-apps-property-optional\">additional configuration</a> too)</li><li><a href=\"https://github.com/jackpal/Android-Terminal-Emulator\">Jack Palovich\'s Android Terminal Emulator</a> (no longer in development)</li></ul></p>]]></string>
 </resources>
 

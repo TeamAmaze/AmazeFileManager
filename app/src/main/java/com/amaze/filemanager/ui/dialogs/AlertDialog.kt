@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2022 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
  * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
  *
  * This file is part of Amaze File Manager.
@@ -49,11 +49,7 @@ object AlertDialog {
             MaterialDialog.Builder(activity)
                 .content(content, contentIsHtml)
                 .widgetColor(accentColor)
-                .theme(
-                    activity
-                        .appTheme
-                        .getMaterialDialogTheme(),
-                )
+                .theme(activity.appTheme.materialDialogTheme)
                 .title(title)
                 .positiveText(positiveButtonText)
                 .positiveColor(accentColor)
