@@ -666,11 +666,7 @@ public class MainFragment extends Fragment
       return;
     }
 
-    if (getMainActivity() != null
-        && getMainActivity().getActionModeHelper() != null
-        && getMainActivity().getActionModeHelper().getActionMode() != null) {
-      getMainActivity().getActionModeHelper().getActionMode().finish();
-    }
+    stopActionMode();
 
     mSwipeRefreshLayout.setRefreshing(true);
 
@@ -679,20 +675,33 @@ public class MainFragment extends Fragment
       loadFilesDisposable.dispose();
     }
 
-    OpenMode openMode = providedOpenMode;
     String actualPath = FileProperties.remapPathForApi30OrAbove(providedPath, false);
+    OpenMode openMode = resolvePathOpenMode(actualPath, providedPath, providedOpenMode);
 
+    startLoadFiles(openMode, forceReload, actualPath, providedPath, back);
+  }
+
+  private void stopActionMode() {
+    if (getMainActivity() != null
+        && getMainActivity().getActionModeHelper() != null
+        && getMainActivity().getActionModeHelper().getActionMode() != null) {
+      getMainActivity().getActionModeHelper().getActionMode().finish();
+    }
+  }
+
+  private OpenMode resolvePathOpenMode(
+      String actualPath, String providedPath, OpenMode providedOpenMode) {
     if (SDK_INT >= Q && ArraysKt.any(ANDROID_DATA_DIRS, providedPath::contains)) {
-      openMode = loadPathInQ(actualPath, providedPath, providedOpenMode);
+      return loadPathInQ(actualPath, providedPath, providedOpenMode);
     }
     // Monkeypatch :( to fix problems with unexpected non content URI path while openMode is still
     // OpenMode.DOCUMENT_FILE
-    else if (actualPath.startsWith("/")
-        && (OpenMode.DOCUMENT_FILE.equals(openMode) || OpenMode.ANDROID_DATA.equals(openMode))) {
-      openMode = OpenMode.FILE;
+    if (actualPath.startsWith("/")
+        && (OpenMode.DOCUMENT_FILE.equals(providedOpenMode)
+            || OpenMode.ANDROID_DATA.equals(providedOpenMode))) {
+      return OpenMode.FILE;
     }
-
-    startLoadFiles(openMode, forceReload, actualPath, providedPath, back);
+    return providedOpenMode;
   }
 
   private void startLoadFiles(
