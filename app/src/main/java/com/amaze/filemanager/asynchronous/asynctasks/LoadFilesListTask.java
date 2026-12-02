@@ -26,6 +26,7 @@ import static android.os.Build.VERSION_CODES.Q;
 import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -88,100 +89,11 @@ import jcifs.smb.SmbFile;
 import kotlin.collections.CollectionsKt;
 
 public class LoadFilesListTask {
+  private static final String[] POST_PROCESS_EXCLUDED_PATHS = {"5", "6", "7"};
+  private static final int RECENT_FILES_LIMIT = 20;
+  private static final int RECENT_FILES_DAYS = 2;
 
   private static final Logger LOG = LoggerFactory.getLogger(LoadFilesListTask.class);
-
-  public Pair<OpenMode, List<LayoutElementParcelable>> load() throws Exception {
-
-    final MainFragment mainFragment = this.mainFragmentReference.get();
-    final Context context = this.context.get();
-
-    if (mainFragment == null
-        || context == null
-        || mainFragment.getMainFragmentViewModel() == null
-        || mainFragment.getMainActivityViewModel() == null
-        || path == null) {
-
-      throw new CancellationException();
-    }
-
-    HybridFile hFile = null;
-
-    MainFragmentViewModel mainFragmentViewModel = mainFragment.getMainFragmentViewModel();
-
-    MainActivityViewModel mainActivityViewModel = mainFragment.getMainActivityViewModel();
-
-    if (OpenMode.UNKNOWN.equals(openmode)
-        || OpenMode.CUSTOM.equals(openmode)
-        || OpenMode.TRASH_BIN.equals(openmode)) {
-
-      hFile = new HybridFile(openmode, path);
-
-      hFile.generateMode(mainFragment.getActivity());
-
-      openmode = hFile.getMode();
-
-      if (hFile.isSmb()) {
-        mainFragmentViewModel.setSmbPath(path);
-      }
-    }
-
-    mainFragmentViewModel.setFolderCount(0);
-    mainFragmentViewModel.setFileCount(0);
-
-    final List<LayoutElementParcelable> list;
-
-    switch (openmode) {
-      case SMB:
-        list = listSmb(hFile, mainActivityViewModel, mainFragment);
-        break;
-
-      case FTP:
-      case SFTP:
-        list = listSftp(mainActivityViewModel);
-        break;
-
-      case CUSTOM:
-      case TRASH_BIN:
-        list = getCachedMediaList(mainActivityViewModel);
-        break;
-
-      case OTG:
-        list = listOtg();
-        openmode = OpenMode.OTG;
-        break;
-
-      case DOCUMENT_FILE:
-        list = listDocumentFiles(mainActivityViewModel);
-        openmode = OpenMode.DOCUMENT_FILE;
-        break;
-
-      case DROPBOX:
-      case BOX:
-      case GDRIVE:
-      case ONEDRIVE:
-        list = listCloud(mainActivityViewModel);
-        break;
-
-      case ANDROID_DATA:
-        list = listAppDataDirectories(path);
-        break;
-
-      default:
-        list = listDefault(mainActivityViewModel, mainFragment);
-        break;
-    }
-
-    if (list != null
-        && !(openmode == OpenMode.CUSTOM
-            && ("5".equals(path) || "6".equals(path) || "7".equals(path)))) {
-
-      postListCustomPathProcess(list, mainFragmentViewModel);
-    }
-
-    return new Pair<>(openmode, list);
-  }
-
   private String path;
   private WeakReference<MainFragment> mainFragmentReference;
   private WeakReference<Context> context;
@@ -189,6 +101,100 @@ public class LoadFilesListTask {
   private boolean showHiddenFiles, showThumbs;
   private DataUtils dataUtils = DataUtils.getInstance();
   private boolean forceReload;
+
+  public Pair<OpenMode, List<LayoutElementParcelable>> load() throws Exception {
+
+    final MainFragment mainFragment = this.mainFragmentReference.get();
+    final Context context = this.context.get();
+    if (hasMissingLoadRequirements(mainFragment, context)) {
+      throw new CancellationException();
+    }
+    MainFragmentViewModel mainFragmentViewModel = mainFragment.getMainFragmentViewModel();
+    MainActivityViewModel mainActivityViewModel = mainFragment.getMainActivityViewModel();
+    HybridFile hFile = resolveOpenMode(mainFragment, mainFragmentViewModel);
+
+    mainFragmentViewModel.setFolderCount(0);
+    mainFragmentViewModel.setFileCount(0);
+    final List<LayoutElementParcelable> list =
+        loadOpenModeElements(hFile, mainActivityViewModel, mainFragment);
+    if (isPostProcessingRequired(list)) {
+      postListCustomPathProcess(list, mainFragmentViewModel);
+    }
+    return new Pair<>(openmode, list);
+  }
+
+  private boolean hasMissingLoadRequirements(
+      @Nullable MainFragment mainFragment, @Nullable Context context) {
+    return mainFragment == null
+        || context == null
+        || mainFragment.getMainFragmentViewModel() == null
+        || mainFragment.getMainActivityViewModel() == null
+        || path == null;
+  }
+
+  private @Nullable HybridFile resolveOpenMode(
+      @NonNull MainFragment mainFragment, @NonNull MainFragmentViewModel mainFragmentViewModel) {
+    if (!(OpenMode.UNKNOWN.equals(openmode)
+        || OpenMode.CUSTOM.equals(openmode)
+        || OpenMode.TRASH_BIN.equals(openmode))) {
+      return null;
+    }
+    HybridFile hFile = new HybridFile(openmode, path);
+    hFile.generateMode(mainFragment.getActivity());
+    openmode = hFile.getMode();
+    if (hFile.isSmb()) {
+      mainFragmentViewModel.setSmbPath(path);
+    }
+    return hFile;
+  }
+
+  private boolean isPostProcessingRequired(@Nullable List<LayoutElementParcelable> list) {
+    return list != null
+        && !(openmode == OpenMode.CUSTOM
+            && Arrays.asList(POST_PROCESS_EXCLUDED_PATHS).contains(path));
+  }
+
+  private @Nullable List<LayoutElementParcelable> loadOpenModeElements(
+      @Nullable HybridFile hFile,
+      @NonNull MainActivityViewModel mainActivityViewModel,
+      @NonNull MainFragment mainFragment)
+      throws CloudPluginException {
+    final List<LayoutElementParcelable> list;
+    switch (openmode) {
+      case SMB:
+        list = listSmb(hFile, mainActivityViewModel, mainFragment);
+        break;
+      case FTP:
+      case SFTP:
+        list = listSftp(mainActivityViewModel);
+        break;
+      case CUSTOM:
+      case TRASH_BIN:
+        list = getCachedMediaList(mainActivityViewModel);
+        break;
+      case OTG:
+        list = listOtg();
+        openmode = OpenMode.OTG;
+        break;
+      case DOCUMENT_FILE:
+        list = listDocumentFiles(mainActivityViewModel);
+        openmode = OpenMode.DOCUMENT_FILE;
+        break;
+      case DROPBOX:
+      case BOX:
+      case GDRIVE:
+      case ONEDRIVE:
+        list = listCloud(mainActivityViewModel);
+        break;
+      case ANDROID_DATA:
+        list = listAppDataDirectories(path);
+        break;
+      default:
+        list = listDefault(mainActivityViewModel, mainFragment);
+        break;
+    }
+    return list;
+  }
 
   public LoadFilesListTask(
       Context context,
@@ -552,20 +558,20 @@ public class LoadFilesListTask {
       throw new CancellationException();
     }
 
-    List<LayoutElementParcelable> recentFiles = new ArrayList<>(20);
+    List<LayoutElementParcelable> recentFiles = new ArrayList<>(RECENT_FILES_LIMIT);
     final String[] projection = {
       MediaStore.Files.FileColumns.DATA, MediaStore.Files.FileColumns.DATE_MODIFIED
     };
     final String selection = MediaStore.Files.FileColumns.DATA + " NOT LIKE ?";
     final String[] selectionArgs = new String[] {AppConfig.getTrashBinBasePath() + "%"};
     Calendar c = Calendar.getInstance();
-    c.set(Calendar.DAY_OF_YEAR, c.get(Calendar.DAY_OF_YEAR) - 2);
+    c.set(Calendar.DAY_OF_YEAR, c.get(Calendar.DAY_OF_YEAR) - RECENT_FILES_DAYS);
     Date d = c.getTime();
     Cursor cursor;
     try {
       if (SDK_INT >= Q) {
         Bundle queryArgs = new Bundle();
-        queryArgs.putInt(ContentResolver.QUERY_ARG_LIMIT, 20);
+        queryArgs.putInt(ContentResolver.QUERY_ARG_LIMIT, RECENT_FILES_LIMIT);
         queryArgs.putStringArray(
             ContentResolver.QUERY_ARG_SORT_COLUMNS,
             new String[] {MediaStore.Files.FileColumns.DATE_MODIFIED});
@@ -587,7 +593,9 @@ public class LoadFilesListTask {
                     projection,
                     selection,
                     selectionArgs,
-                    MediaStore.Files.FileColumns.DATE_MODIFIED + " DESC LIMIT 20");
+                    MediaStore.Files.FileColumns.DATE_MODIFIED
+                        + " DESC LIMIT "
+                        + RECENT_FILES_LIMIT);
       }
     } catch (SecurityException e) {
       // Storage permission denied; treat as no recent files instead of crashing.
