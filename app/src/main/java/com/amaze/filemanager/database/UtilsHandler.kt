@@ -441,6 +441,33 @@ class UtilsHandler(
     }
 
     /**
+     * Update hidden entries after renaming a file or directory.
+     */
+    fun renameHiddenFiles(
+        oldPath: String,
+        newPath: String,
+    ): Completable {
+        return utilitiesDatabase
+            .hiddenEntryDao()
+            .list()
+            .subscribeOn(Schedulers.io())
+            .flatMapCompletable { hiddenEntries ->
+                val renamedEntries =
+                    hiddenEntries.mapNotNull { hidden ->
+                        renameHiddenPath(hidden.path, oldPath, newPath)?.let { renamedPath ->
+                            hidden.path = renamedPath
+                            hidden
+                        }
+                    }
+                if (renamedEntries.isEmpty()) {
+                    Completable.complete()
+                } else {
+                    utilitiesDatabase.hiddenEntryDao().update(renamedEntries)
+                }
+            }
+    }
+
+    /**
      * Update [Bookmark].
      */
     fun renameBookmark(
@@ -501,6 +528,24 @@ class UtilsHandler(
                 utilitiesDatabase.historyEntryDao().clear()
                     .subscribeOn(Schedulers.io()).subscribe()
             else -> {}
+        }
+    }
+
+    companion object {
+        /**
+         * Return the renamed path if [path] is [oldPath] or a descendant of it.
+         */
+        @JvmStatic
+        fun renameHiddenPath(
+            path: String,
+            oldPath: String,
+            newPath: String,
+        ): String? {
+            return when {
+                path == oldPath -> newPath
+                path.startsWith("$oldPath/") -> newPath + path.substring(oldPath.length)
+                else -> null
+            }
         }
     }
 }
