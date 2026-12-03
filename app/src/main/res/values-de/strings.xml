@@ -732,6 +732,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="compressed_explorer_fragment_error_open_uri">Fehler beim Öffnen der URI \"%s\", um diese zu lesen.</string>
     <string name="error_empty_archive">\"%s\" ist ein leeres Archiv.</string>
     <string name="error_bad_archive_without_info">\"%s\" ist ein defektes Archiv.</string>
+    <string name="error_bad_archive_with_info">„%s“ ist ein beschädigtes Archiv.\nMeldung des Extraktors: „%s“</string>
     <string name="security_error">Datei konnte mit dieser App nicht geöffnet werden </string>
     <string name="cloud_drive_tooltip">Eine Verbindung mit Google Drive™ erstellen, um Dateien innerhalb Amaze File Manager zu verwalten.</string>
     <string name="signin_with_google_title">Authentifizieren um Google Drive™ zu nutzen</string>
