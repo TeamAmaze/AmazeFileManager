@@ -331,3 +331,6 @@ captures
 
 # sign config
 signing.properties
+
+# kotlin sessions
+.kotlin/
