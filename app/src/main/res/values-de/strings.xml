@@ -331,6 +331,63 @@
     <string name="smb_manual_enter_host">Hostname manuell eingeben</string>
     <string name="bookmark_lost">Lesezeichen nicht gefunden, wird neu erstellt …</string>
 
+    <string name="smb_instructions"><![CDATA[
+
+
+Zugriff auf einen freigegebenen Windows-Ordner unter Android (SMB)
+
+
+
+
+Dateifreigabe unter Windows aktivieren
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Die Systemsteuerung öffnen, unter „Netzwerk und Internet“ auf „Heimnetzgruppe- und Freigabeoptionen auswählen“ klicken, „Erweiterte Freigabeeinstellungen ändern“ auswählen und die Funktion „Datei- und Druckerfreigabe“ aktivieren.
+
+
+
+
+
+Weitere Einstellungen für die Dateifreigabe
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Hier lassen sich bei Bedarf auch die übrigen erweiterten Freigabeeinstellungen anpassen.
+
+Beispielsweise kann der Zugriff auf Dateien ohne Passwort aktiviert werden, wenn allen Geräten im lokalen Netzwerk vertraut wird. Sobald die Datei- und Druckerfreigabe aktiviert ist, den Datei-Explorer bzw. Windows-Explorer öffnen, mit der rechten Maustaste auf den freizugebenden Ordner klicken und „Eigenschaften“ auswählen.
+
+Auf die Schaltfläche „Freigabe“ klicken und den Ordner im Netzwerk verfügbar machen.
+
+
+
+
+
+Sicherstellen, dass beide Geräte mit demselben WLAN verbunden sind
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Diese Funktion stellt Dateien im lokalen Netzwerk bereit; PC und Mobilgerät müssen sich daher im selben lokalen Netzwerk befinden. Auf einen freigegebenen Windows-Ordner kann nicht über das Internet oder über eine mobile Datenverbindung zugegriffen werden – das Smartphone muss mit dem WLAN verbunden sein.
+
+
+
+
+
+IP-Adresse ermitteln
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Die Eingabeaufforderung öffnen, „ipconfig“ eingeben und die Eingabetaste drücken. Unter dem jeweiligen Netzwerkadapter gibt „Standardgateway“ die IP-Adresse des Routers an und „IPv4-Adresse“ die IP-Adresse des Computers.
+
+
+
+
+Details im SMB-Dialogfeld eingeben
+
+
+
+
+]]></string>
     <string name="share_limit">Es können nicht mehr als 100 Dateien geteilt werden</string>
     <string name="otg_access">Stammverzeichnis des OTG-Geräts wählen</string>
     <string name="information">Informationen</string>
