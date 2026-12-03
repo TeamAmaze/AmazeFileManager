@@ -729,6 +729,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="ftp_server_root_unavailable">Sie wählen einen Pfad aus, der Root-Zugriff erfordert. Bitte aktivieren Sie in den Einstellungen den Root-Explorer, wenn Ihr Gerät gerootet ist.</string>
     <string name="ftp_server_ssl_cert_info_title">Informationen zum FTP-SSL-Zertifikat</string>
     <string name="ftp_server_ssl_cert_info">Inhaber: %s\nAussteller: %s\nNicht gültig vor: %s\nNicht gültig nach: %s\n\nSHA-256-Fingerabdruck: %s</string>
+    <string name="ftp_server_ssl_cert_info_copied_to_clipboard">Informationen zum FTP-SSL-Zertifikat in die Zwischenablage kopiert</string>
     <string name="compressed_explorer_fragment_error_open_uri">Fehler beim Öffnen der URI \"%s\", um diese zu lesen.</string>
     <string name="error_empty_archive">\"%s\" ist ein leeres Archiv.</string>
     <string name="error_bad_archive_without_info">\"%s\" ist ein defektes Archiv.</string>
@@ -780,6 +781,8 @@ Details im SMB-Dialogfeld eingeben
     <string name="error_cannot_get_package_info">Die Package-Info aus der Datei \"%s\" zu erhalten war nicht möglich. Entweder ist diese Datei kein APK oder sie ist defekt.</string>
     <string name="preference_delete_confirmation">Löschen bestätigen</string>
     <string name="preference_delete_confirmation_summary">Sicherheitsabfrage vor dem Löschen von Dateien. Dies sollte möglichst nicht deaktiviert werden. </string>
+    <string name="preference_delete_permanently_without_confirmation">Endgültig löschen (Papierkorb deaktivieren)</string>
+    <string name="preference_delete_permanently_without_confirmation_summary">Dateien endgültig löschen, ohne sie in den Papierkorb zu verschieben. Vom Aktivieren dieser Option wird dringend abgeraten!</string>
     <string name="protocol_ftps">Secure FTP</string>
     <string name="unavailable">Nicht verfügbar</string>
 
@@ -788,6 +791,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="importing_completed">Importieren abgeschlossen</string>
     <string name="invalid_backup_file">Ungültige Sicherungsdatei</string>
     <string name="import_failed_for">Importieren fehlgeschlagen, für:</string>
+    <string name="free_of">%s\n %s frei von %s</string>
     <string name="cloud_error_fdroid">Das Amaze Cloud-Plug-In wird von der F-Droid-Version nicht unterstützt. Bitte verwenden Sie die Play Store-Version von Amaze.</string>
     <string name="disable_player_intent_filters">Aktionsfilter für Player deaktivieren</string>
     <string name="disable_player_intent_filters_summary">In Amaze integrierten Mediaplayer für Dateiauswahl deaktivieren</string>
@@ -825,5 +829,6 @@ Details im SMB-Dialogfeld eingeben
     <string name="trash_bin_retention_bytes_summary">Maximale Datenmenge (in MB), die der Papierkorb speichern kann</string>
     <string name="trash_bin_cleanup_interval_title">Reinigungsintervall</string>
     <string name="trash_bin_cleanup_interval_summary">Intervall für automatische Bereinigung auslösen (Stunden)</string>
+    <string name="file_deletion">Dateilöschung</string>
     </resources>
 
