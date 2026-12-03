@@ -42,7 +42,7 @@
     <string name="enterpath">Pfad eingeben</string>
     <string name="cancel">Abbrechen</string>
     <string name="create">Erstellen</string>
-    <string name="loading">Lade&amp;#8230;</string>
+    <string name="loading">Wird geladen …</string>
     <string name="file_empty">Datei ist leer</string>
     <string name="error">Fehler</string>
     <string name="search_results">Suchergebnisse für %s</string>
@@ -71,6 +71,7 @@
     <string name="about">Über</string>
     <string name="extract">Extrahieren</string>
     <string name="compress">Komprimieren</string>
+    <string name="open_in_terminal">Im Terminal öffnen</string>
     <string name="yes">Ja</string>
     <string name="no">Nein</string>
     <string name="dialog_delete_category_directories">VERZEICHNISSE</string>
@@ -289,7 +290,7 @@
     <string name="cut">Ausschneiden</string>
     <string name="search">Suchen</string>
     <string name="invalid_name">Ungültiger Name</string>
-    <string name="search_hint">Eingeben zum Suchen&amp;#8230;</string>
+    <string name="search_hint">Suchbegriff eingeben …</string>
     <string name="advanced_search">Erweiterte Suche</string>
     <string name="regular_expression">Reguläre Ausdrücke</string>
     <string name="regular_expression_summary">Suche mithilfe eines Regulären Ausdrucks im Stile von BASH </string>
@@ -322,7 +323,7 @@
     <string name="translate_summary">Amaze in Ihre Sprache übersetzen</string>
     <string name="paypal_copy_message">PayPal-ID in die Zwischenablage kopiert</string>
     <string name="searching_devices">Suche nach Geräten</string>
-    <string name="bookmark_lost">Lesezeichen nicht gefunden, erstelle erneut&amp;#8230;</string>
+    <string name="bookmark_lost">Lesezeichen nicht gefunden, wird neu erstellt …</string>
 
     <string name="share_limit">Es können nicht mehr als 100 Dateien geteilt werden</string>
     <string name="otg_access">Stammverzeichnis des OTG-Geräts wählen</string>
@@ -507,7 +508,7 @@
     <string name="failed_cloud_api_key">Authentifizierung für Cloud-Plugin fehlgeschlagen</string>
 
     <string name="local_inet_addr_error">Lokale Internetadresse konnte nicht ermittelt werden</string>
-    <string name="intent_save_as">Speichern unter&amp;#8230;</string>
+    <string name="intent_save_as">Speichern unter …</string>
     <string name="go">Los</string>
     <string name="advanced">Fortgeschritten</string>
     <string name="typeable_paths_title">Benutzerdefinierte Pfade</string>
@@ -524,7 +525,7 @@
     <string name="channel_name_ftp">Amaze FTP-Server</string>
     <string name="channel_description_ftp">Benachrichtigungen für den Amaze Dateimanager FTP-Server</string>
 
-    <string name="processing">Bearbeite&amp;#8230;</string>
+    <string name="processing">Wird verarbeitet …</string>
     <string name="failed_no_connection">Dateien konnten nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung.</string>
 
     <string name="update">AKTUALISIERUNG</string>
@@ -572,8 +573,8 @@
     <string name="file_too_long">Die Datei ist zu lang und kann nicht bearbeitet werden. Sie können jedoch die ersten %d Zeichen lesen</string>
     <string name="file_read_only">Die Datei wurde als nur lesend geöffnet.</string>
     <string name="got_it">Alles klar!</string>
-    <string name="encrypt_file_save_as">Verschlüsselte Datei speichern als&amp;#8230;</string>
-    <string name="encrypt_folder_save_as">Verschlüsselten Ordner speichern als&amp;#8230;</string>
+    <string name="encrypt_file_save_as">Verschlüsselte Datei speichern unter …</string>
+    <string name="encrypt_folder_save_as">Verschlüsselten Ordner speichern unter …</string>
     <string name="encrypt_option_use_aze">Amaze-Verschlüsselungsformat verwenden</string>
     <string name="encrypt_file_must_end_with_aze">Verschlüsselte Dateien müssen \".aze\" als Dateierweiterung verwenden.</string>
     <string name="encrypt_file_must_end_with_aes">Verschlüsselte Dateien müssen \".aes\" als Dateierweiterung verwenden.</string>
