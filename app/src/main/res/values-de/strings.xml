@@ -597,6 +597,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="ftps_connection">FTP per SSL-Verbindung</string>
     <string name="ftps_enable_explicit_tls">Explizites TLS</string>
     <string name="scp_port">Port</string>
+    <string name="ssh_host_key_verification_prompt">Die Authentizität von Host „%1$s“ kann nicht festgestellt werden.\n\nDer Fingerabdruck des %2$s-Schlüssels lautet %3$s.\n\nBitte auf „Ja“ tippen, um die Identität zu bestätigen; andernfalls auf „Nein“ tippen.</string>
     <string name="ssh_host_key_verification_prompt_title">Gerät verifizieren</string>
     <string name="ssh_select_pem_button">Privater SSH-Schlüssel</string>
     <string name="ssh_pem_key_parse_error">Lesefehler für ausgewähltes PEM: %s</string>
@@ -648,6 +649,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="saved_multi_files">%d Dateien gespeichert.</string>
     <string name="create_hidden_file_warn">Die erstellte Datei wird in der Dateiliste ausgeblendet.</string>
     <string name="grant_apkinstall_permission">App benötigt die Berechtigung zum Installieren von Apps um fortzufahren.</string>
+    <string name="grant_terminal_permission">Die App benötigt die Berechtigung, um Befehle mit der ausgewählten Terminal-App auszuführen.</string>
     <string name="time_remaining">Zeit verbleibend</string>
     <string name="transfer_rate">Transferrate</string>
     <string name="unknown">unbekannt</string>
