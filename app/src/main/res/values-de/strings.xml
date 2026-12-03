@@ -284,6 +284,7 @@
     <string name="creatingfile">Erstelle Datei</string>
     <string name="creatingfolder">Erstelle Verzeichnis</string>
     <string name="renaming">Umbenennen</string>
+    <string name="no_changes_while_rename">Keine Änderungen vorgenommen, da neuer und alter Name identisch sind.</string>
     <string name="cant_be_empty">%s darf nicht leer sein</string>
     <string name="ip">Adresse</string>
     <string name="connection_name">Verbindungsname</string>
@@ -325,7 +326,9 @@
     <string name="translate_title">Übersetzen</string>
     <string name="translate_summary">Amaze in Ihre Sprache übersetzen</string>
     <string name="paypal_copy_message">PayPal-ID in die Zwischenablage kopiert</string>
+    <string name="smb_search_network_required">Für die Gerätesuche ist eine Verbindung mit einem lokalen Netzwerk erforderlich. Eine Hostadresse kann manuell eingegeben werden.</string>
     <string name="searching_devices">Suche nach Geräten</string>
+    <string name="smb_manual_enter_host">Hostname manuell eingeben</string>
     <string name="bookmark_lost">Lesezeichen nicht gefunden, wird neu erstellt …</string>
 
     <string name="share_limit">Es können nicht mehr als 100 Dateien geteilt werden</string>
