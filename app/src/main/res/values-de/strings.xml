@@ -332,62 +332,62 @@
     <string name="bookmark_lost">Lesezeichen nicht gefunden, wird neu erstellt …</string>
 
     <string name="smb_instructions"><![CDATA[
-        
-            
-                Zugriff auf einen freigegebenen Windows-Ordner unter Android (SMB)
-                
-                
+        <html>
+            <body>
+                <h1>Zugriff auf einen freigegebenen Windows-Ordner unter Android (SMB)</h1>
+                <br/>
+                <br/>
+                <ul>
+                    <li>
+                        <b>Dateifreigabe unter Windows aktivieren</b>
+                        <br/>
+                    </li>
+                    <p style=&quot;margin-left: 40px&quot;>
+                        Die Systemsteuerung öffnen, unter „Netzwerk und Internet“ auf „Heimnetzgruppe- und Freigabeoptionen auswählen“ klicken, „Erweiterte Freigabeeinstellungen ändern“ auswählen und die Funktion „Datei- und Druckerfreigabe“ aktivieren.
+                        <br/>
+                        <br/>
+                    </p>
 
+                    <li>
+                        <b>Weitere Einstellungen für die Dateifreigabe</b>
+                        <br/>
+                    </li>
+                    <p style=&quot;margin-left: 40px&quot;>
+                        Hier lassen sich bei Bedarf auch die übrigen erweiterten Freigabeeinstellungen anpassen.
+                        <br/>
+                        Beispielsweise kann der Zugriff auf Dateien ohne Passwort aktiviert werden, wenn allen Geräten im lokalen Netzwerk vertraut wird. Sobald die Datei- und Druckerfreigabe aktiviert ist, den Datei-Explorer bzw. Windows-Explorer öffnen, mit der rechten Maustaste auf den freizugebenden Ordner klicken und „Eigenschaften“ auswählen.
+                        <br/>
+                        Auf die Schaltfläche „Freigabe“ klicken und den Ordner im Netzwerk verfügbar machen.
+                        <br/>
+                        <br/>
+                        </p>
 
-                        Dateifreigabe unter Windows aktivieren
+                    <li>
+                        <b>Sicherstellen, dass beide Geräte mit demselben WLAN verbunden sind</b>
+                        <br/>
+                    </li>
+                    <p style=&quot;margin-left: 40px&quot;>
+                        Diese Funktion stellt Dateien im lokalen Netzwerk bereit; PC und Mobilgerät müssen sich daher im selben lokalen Netzwerk befinden. Auf einen freigegebenen Windows-Ordner kann nicht über das Internet oder über eine mobile Datenverbindung zugegriffen werden – das Smartphone muss mit dem WLAN verbunden sein.
+                        <br/>
+                        <br/>
+                    </p>
 
+                    <li>
+                        <b>IP-Adresse ermitteln</b>
+                        <br/>
+                    </li>
+                    <p style=&quot;margin-left: 40px&quot;>
+                        Die Eingabeaufforderung öffnen, „ipconfig“ eingeben und die Eingabetaste drücken. Unter dem jeweiligen Netzwerkadapter gibt „Standardgateway“ die IP-Adresse des Routers an und „IPv4-Adresse“ die IP-Adresse des Computers.
+                        <br/>
+                        <br/>
+                    </p>
 
-<p style=&quot;margin-left: 40px&quot;>
-Die Systemsteuerung öffnen, unter „Netzwerk und Internet“ auf „Heimnetzgruppe- und Freigabeoptionen auswählen“ klicken, „Erweiterte Freigabeeinstellungen ändern“ auswählen und die Funktion „Datei- und Druckerfreigabe“ aktivieren.
-
-
-
-
-
-Weitere Einstellungen für die Dateifreigabe
-
-
-<p style=&quot;margin-left: 40px&quot;>
-Hier lassen sich bei Bedarf auch die übrigen erweiterten Freigabeeinstellungen anpassen.
-
-Beispielsweise kann der Zugriff auf Dateien ohne Passwort aktiviert werden, wenn allen Geräten im lokalen Netzwerk vertraut wird. Sobald die Datei- und Druckerfreigabe aktiviert ist, den Datei-Explorer bzw. Windows-Explorer öffnen, mit der rechten Maustaste auf den freizugebenden Ordner klicken und „Eigenschaften“ auswählen.
-
-Auf die Schaltfläche „Freigabe“ klicken und den Ordner im Netzwerk verfügbar machen.
-
-
-
-
-
-Sicherstellen, dass beide Geräte mit demselben WLAN verbunden sind
-
-
-<p style=&quot;margin-left: 40px&quot;>
-Diese Funktion stellt Dateien im lokalen Netzwerk bereit; PC und Mobilgerät müssen sich daher im selben lokalen Netzwerk befinden. Auf einen freigegebenen Windows-Ordner kann nicht über das Internet oder über eine mobile Datenverbindung zugegriffen werden – das Smartphone muss mit dem WLAN verbunden sein.
-
-
-
-
-
-IP-Adresse ermitteln
-
-
-<p style=&quot;margin-left: 40px&quot;>
-Die Eingabeaufforderung öffnen, „ipconfig“ eingeben und die Eingabetaste drücken. Unter dem jeweiligen Netzwerkadapter gibt „Standardgateway“ die IP-Adresse des Routers an und „IPv4-Adresse“ die IP-Adresse des Computers.
-
-
-
-
-Details im SMB-Dialogfeld eingeben
-
-
-
-
-]]></string>
+                    <b>Details im SMB-Dialogfeld eingeben</b>
+                    <br/>
+                </ul>
+            </body>
+        </html>
+    ]]></string>
     <string name="share_limit">Es können nicht mehr als 100 Dateien geteilt werden</string>
     <string name="otg_access">Stammverzeichnis des OTG-Geräts wählen</string>
     <string name="information">Informationen</string>
@@ -606,6 +606,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="ssh_authentication_failure_key">Anmeldung fehlgeschlagen: Benutzername oder Privater Schlüssel ungültig.</string>
     <string name="ssh_connect_failed">Kann keine Verbindung herstellen zu %1$s:%2$d: %3$s</string>
     <string name="ssh_connect_failed_host_key_changed_title">WARNUNG: DIE ID DES ENTFERNTEN COMPUTERS HAT SICH VERÄNDERT!</string>
+    <string name="ssh_connect_failed_host_key_changed_message">MÖGLICHERWEISE GEHT HIER ETWAS BÖSARTIGES VOR!\n\nJemand könnte die Verbindung gerade abhören (Man-in-the-Middle-Angriff)! Es ist auch möglich, dass der Hostschlüssel gerade geändert wurde. Der Fingerabdruck des vom entfernten Host gesendeten öffentlichen Schlüssels stimmt nicht mit dem in Amaze gespeicherten überein.\n\nBitte die Systemadministration kontaktieren oder eine neue Verbindung einrichten, um weiterhin eine Verbindung zum Server herzustellen.</string>
     <string name="ssh_key_prompt_passphrase">Bitte geben Sie die Schlüsselpassphrase ein.</string>
     <string name="add_shortcut_not_supported_by_launcher">Die Erstellung von Verknüpfungen wird von Ihrem Launcher nicht unterstützt.</string>
     
@@ -641,6 +642,13 @@ Details im SMB-Dialogfeld eingeben
     <string name="encrypt_file_save_as">Verschlüsselte Datei speichern unter …</string>
     <string name="encrypt_folder_save_as">Verschlüsselten Ordner speichern unter …</string>
     <string name="encrypt_option_use_aze">Amaze-Verschlüsselungsformat verwenden</string>
+    <string name="encrypt_option_use_aescrypt_desc"><![CDATA[
+        <p>AESCrypt ist ein plattformübergreifendes Open-Source-Dateiverschlüsselungsformat auf Basis der AES-Verschlüsselung. Es lässt sich auch mit AESCrypt-Programmen auf anderen Plattformen entschlüsseln.</p>
+       <p>AESCrypt-Website: https://www.aescrypt.com</p>
+    ]]></string>
+    <string name="encrypt_option_use_azecrypt_desc"><![CDATA[
+        <p>Das Verschlüsselungsformat von Amaze basiert ebenfalls auf der AES-Verschlüsselung, kann im Gegensatz zum AESCrypt-Format jedoch nur auf diesem Gerät entschlüsselt werden. Zudem dürfen weder Amaze File Manager von diesem Gerät deinstalliert noch die Art der Bildschirmsperre geändert werden, da die verschlüsselte Datei sonst nicht wiederhergestellt werden kann.</p>
+    ]]></string>
     <string name="encrypt_file_must_end_with_aze">Verschlüsselte Dateien müssen \".aze\" als Dateierweiterung verwenden.</string>
     <string name="encrypt_file_must_end_with_aes">Verschlüsselte Dateien müssen \".aes\" als Dateierweiterung verwenden.</string>
     <string name="error_aescrypt_decrypt_failed">\'%1$s\': \'%2$s\' kann nicht entschlüsselt werden</string>
@@ -663,6 +671,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="close">Schließen</string>
     <string name="bookmark_exists">Lesezeichen existiert</string>
     <string name="hide_media">Vor Media-Browser verstecken</string>
+    <string name="ssh_connect_failed_host_key_changed_prompt">MÖGLICHERWEISE GEHT HIER ETWAS BÖSARTIGES VOR!\n\nJemand könnte die Verbindung gerade abhören (Man-in-the-Middle-Angriff)! Es ist auch möglich, dass der Hostschlüssel gerade geändert wurde. Der Fingerabdruck des vom entfernten Host gesendeten öffentlichen Schlüssels stimmt nicht mit dem in Amaze gespeicherten überein.\n\nEs kann mit dem Aktualisieren des Host-Fingerabdrucks fortgefahren oder das Aktualisieren der SSH-Verbindungseinstellungen abgebrochen werden.</string>
     <string name="update_host_key">Geräteschlüssel aktualisieren</string>
     <string name="cancel_recommended">Abbrechen (empfohlen)</string>
     <string name="failed_install_apk">Installation fehlgeschlagen</string>
@@ -691,6 +700,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="error_snackbar_action">Bericht</string>
     <string name="what_device_headline">Info:</string>
     <string name="what_happened_headline">Was ist passiert:</string>
+    <string name="info_labels">Was:\nAnfrage:\nGMT-Zeit:\nPaket:\nVersion:\nBetriebssystemversion:\nGerät:\nModell:\nProdukt:</string>
     <string name="your_comment">Ihr Kommentar (auf Englisch):</string>
     <string name="error_details_headline">Details:</string>
     <string name="app_ui_crash">App/Oberfläche abgestürzt</string>
@@ -721,12 +731,17 @@ Details im SMB-Dialogfeld eingeben
     <string name="choose_operation">Aktion für Durchführung auswählen</string>
     <string name="remember">Für nächstes mal merken</string>
     <string name="ftp_prompt_accept_first_start_saf_access_title">Für FTP-Server den Zugriff auf SAF gewähren</string>
+    <string name="ftp_prompt_accept_first_start_saf_access">Da der FTP-Server zum ersten Mal gestartet wird und der interne Speicher des Geräts als freigegebener Ordner verwendet wird, muss Amaze der Zugriff auf den Speicher über den System-Dateimanager (Storage Access Framework) gewährt werden.\n\n
+
+Dies ist nur einmal erforderlich, bis beim nächsten Mal ein neuer Speicherort für die Freigabe ausgewählt wird.</string>
+    <string name="android_data_prompt_saf_access">Seit Android 10 unterliegen bestimmte Verzeichnisse Einschränkungen und erfordern den Zugriff über das Storage Access Framework.\n\nAmaze den Zugriff auf das Verzeichnis im System-Dateimanager durch Tippen auf „Zugriff erlauben“ gewähren.</string>
     <string name="android_data_prompt_saf_access_title">Zugriff auf SAF erlauben</string>
     <string name="ftp_preference_saf_filesystem_title">Älteres Dateisystem verwenden</string>
     <string name="ftp_preference_saf_filesystem">Auf neuen Android-Versionen aktivieren, für die Unterstützung zur Verwendung externer Speichergeräte</string>
     <string name="ftp_server_fallback_path_reset_prompt">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt, da Sie zur Legacy-Dateisystemimplementierung zurückwechseln. Bitte wählen Sie über das Menü oben rechts einen neuen Pfad aus.</string>
     <string name="ftp_server_reset_notify">Geteilter Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt</string>
     <string name="ftp_server_root_unavailable">Sie wählen einen Pfad aus, der Root-Zugriff erfordert. Bitte aktivieren Sie in den Einstellungen den Root-Explorer, wenn Ihr Gerät gerootet ist.</string>
+    <string name="ftp_server_root_filesystem_warning">Der gewählte Pfad erfordert Root-Zugriff, wodurch Lese- und Schreibvorgänge im gesamten Dateisystem des Geräts möglich werden. Dies ist gefährlich – unvorsichtige Fehler können das Gerät unbrauchbar machen!\n\nWirklich fortfahren?</string>
     <string name="ftp_server_ssl_cert_info_title">Informationen zum FTP-SSL-Zertifikat</string>
     <string name="ftp_server_ssl_cert_info">Inhaber: %s\nAussteller: %s\nNicht gültig vor: %s\nNicht gültig nach: %s\n\nSHA-256-Fingerabdruck: %s</string>
     <string name="ftp_server_ssl_cert_info_copied_to_clipboard">Informationen zum FTP-SSL-Zertifikat in die Zwischenablage kopiert</string>
@@ -745,6 +760,15 @@ Details im SMB-Dialogfeld eingeben
     <string name="select_similar">Ähnliche auswählen</string>
     <string name="select_fill">Füllung auswählen</string>
     <string name="error_fetching_google_play_product_list">Fehler beim Abruf der Produktliste von Google Play.</string>
+    <string name="grant_all_files_permission"><![CDATA[
+        <html>
+            <body>
+                Seit Android 11 verlangt Google von Dateimanagern, eine Berechtigung zum Verwalten aller Dateien auf dem Gerät einzuholen. Weitere Informationen sind unter https://developer.android.com/training/data-storage/manage-all-files verfügbar.<br/><br/>
+Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gewähren“ auf dem nächsten Bildschirm die Option <b>Zugriff auf alle Dateien zulassen</b> auswählen.<br/><br/>
+                <font color=&apos;#ff6347&apos;><i>Durch Abbrechen dieses Dialogs wird die App beendet.</i></font>
+            </body>
+        </html>
+    ]]></string>
     <string name="user_apps">Benutzer-Apps</string>
     <string name="appearance">Aussehen</string>
     <string name="behavior">Verhalten</string>
@@ -765,6 +789,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="error_cannot_find_way_open">Keine Möglichkeit gefunden, die Datei zu öffnen</string>
     <string name="error_cant_decompress_that_file">Angefragtes Archiv kann nicht bearbeitet werden</string>
     <string name="analyse_storage">Speicher analysieren</string>
+    <string name="download_amaze_utils_text">Weiterleitung zu Amaze File Utilities. Diese Open-Source-App bietet integrierte Audio-, Video-, Bild- und Dokumentbetrachter, ermöglicht das Analysieren unnötiger Dateien zum Freigeben von Speicherplatz, schnelle Übertragungen per WLAN-P2P und vieles mehr.\nJetzt ausprobieren und damit das Projekt unterstützen.</string>
     <string name="download">Download</string>
     <string name="wifip2p">Wi-Fi P2P</string>
     <string name="amaze_utils_installed_alias">Danke für die Installation der Amaze File Utilities. Sie werden zur App weitergeleitet.</string>
@@ -777,6 +802,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="share_logs_summary">Erstellte Protokolle per E-Mail / Telegram teilen</string>
     <string name="open_with_amaze">Mit Amaze öffnen</string>
     <string name="confirmation">Bestätigung</string>
+    <string name="open_file_confirmation">Soll folgende Datei wirklich geöffnet werden?\n\nName:\n%s\n\nSpeicherort:\n%s\n\nGröße:\n%s\n\nMD5:\n%s\n\nSHA256:\n%s\n\n</string>
     <string name="error_google_play_cannot_update_myself">Laut Google Play-Richtlinien ist es Apps nicht gestattet, sich selbsttätig zu aktualisieren. Bitte aktualisieren Sie die App über den Play Store.</string>
     <string name="error_cannot_get_package_info">Die Package-Info aus der Datei \"%s\" zu erhalten war nicht möglich. Entweder ist diese Datei kein APK oder sie ist defekt.</string>
     <string name="preference_delete_confirmation">Löschen bestätigen</string>
@@ -830,5 +856,8 @@ Details im SMB-Dialogfeld eingeben
     <string name="trash_bin_cleanup_interval_title">Reinigungsintervall</string>
     <string name="trash_bin_cleanup_interval_summary">Intervall für automatische Bereinigung auslösen (Stunden)</string>
     <string name="file_deletion">Dateilöschung</string>
-    </resources>
+    <string name="error_mediastore_query_uri">Fehler beim Abfragen der Inhalts-URI der ausgewählten Mediendatei. MediaStore aktualisieren und erneut versuchen.</string>
+    <string name="no_terminal_apps">Keine Terminal-Apps installiert</string>
+    <string name="no_terminal_apps_message"><![CDATA[<p>Auf diesem Gerät wurden keine Terminal-Apps gefunden.</p><p>Um diese Funktion nutzen zu können, muss zuerst eine der folgenden Terminal-Apps installiert werden:<ul><li><a href=\"https://termoneplus.com/\">Termone Plus</a></li><li><a href=\"https://termux.dev\">Termux</a> (möglicherweise ist zudem eine <a href=\"https://github.com/termux/termux-tasker#allow-external-apps-property-optional\">zusätzliche Konfiguration</a> erforderlich)</li><li><a href=\"https://github.com/jackpal/Android-Terminal-Emulator\">Jack Palovichs Android Terminal Emulator</a> (wird nicht mehr weiterentwickelt)</li></ul></p>]]></string>
+</resources>
 

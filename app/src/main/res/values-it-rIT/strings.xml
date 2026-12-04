@@ -326,6 +326,7 @@
     <string name="translate_title">Traduci</string>
     <string name="translate_summary">Traduci Amaze nella tua lingua</string>
     <string name="paypal_copy_message">ID PayPal copiato negli Appunti</string>
+    <string name="smb_search_network_required">La ricerca dei dispositivi richiede una connessione alla rete locale. Puoi inserire manualmente l\'indirizzo dell\'host.</string>
     <string name="searching_devices">Ricerca dispositivi in corso</string>
     <string name="smb_manual_enter_host">Inserisci manualmente il nome host</string>
     <string name="bookmark_lost">Segnalibro non trovato, lo sto creando nuovamente&amp;#8230;</string>
