@@ -81,7 +81,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build with Gradle
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --stacktrace
       - name: Upload fdroid artifact
         uses: actions/upload-artifact@v7
         id: artifact-upload-fdroid

@@ -42,7 +42,7 @@
     <string name="enterpath">Pfad eingeben</string>
     <string name="cancel">Abbrechen</string>
     <string name="create">Erstellen</string>
-    <string name="loading">Lade&amp;#8230;</string>
+    <string name="loading">Wird geladen …</string>
     <string name="file_empty">Datei ist leer</string>
     <string name="error">Fehler</string>
     <string name="search_results">Suchergebnisse für %s</string>
@@ -71,6 +71,7 @@
     <string name="about">Über</string>
     <string name="extract">Extrahieren</string>
     <string name="compress">Komprimieren</string>
+    <string name="open_in_terminal">Im Terminal öffnen</string>
     <string name="yes">Ja</string>
     <string name="no">Nein</string>
     <string name="dialog_delete_category_directories">VERZEICHNISSE</string>
@@ -246,7 +247,10 @@
     <string name="databasereader">Datenbank-Leser</string>
     <string name="show_dividers">Trenner anzeigen</string>
     <string name="needs_access">Schreibrechte benötigt</string>
+    <string name="needs_access_summary">Bitte das Hauptverzeichnis auswählen für \t</string>
+    <string name="needs_access_summary1">\t, um Schreibzugriff für Dateivorgänge zu erteilen</string>
     <string name="smb_connection">SMB Verbindung</string>
+    <string name="smb_server">Hostname des SMB-Servers</string>
     <string name="server_address">IP-Adresse des Servers</string>
     <string name="username">Benutzername</string>
     <string name="password">Passwort</string>
@@ -280,6 +284,7 @@
     <string name="creatingfile">Erstelle Datei</string>
     <string name="creatingfolder">Erstelle Verzeichnis</string>
     <string name="renaming">Umbenennen</string>
+    <string name="no_changes_while_rename">Keine Änderungen vorgenommen, da neuer und alter Name identisch sind.</string>
     <string name="cant_be_empty">%s darf nicht leer sein</string>
     <string name="ip">Adresse</string>
     <string name="connection_name">Verbindungsname</string>
@@ -289,7 +294,7 @@
     <string name="cut">Ausschneiden</string>
     <string name="search">Suchen</string>
     <string name="invalid_name">Ungültiger Name</string>
-    <string name="search_hint">Eingeben zum Suchen&amp;#8230;</string>
+    <string name="search_hint">Suchbegriff eingeben …</string>
     <string name="advanced_search">Erweiterte Suche</string>
     <string name="regular_expression">Reguläre Ausdrücke</string>
     <string name="regular_expression_summary">Suche mithilfe eines Regulären Ausdrucks im Stile von BASH </string>
@@ -321,9 +326,68 @@
     <string name="translate_title">Übersetzen</string>
     <string name="translate_summary">Amaze in Ihre Sprache übersetzen</string>
     <string name="paypal_copy_message">PayPal-ID in die Zwischenablage kopiert</string>
+    <string name="smb_search_network_required">Für die Gerätesuche ist eine Verbindung mit einem lokalen Netzwerk erforderlich. Eine Hostadresse kann manuell eingegeben werden.</string>
     <string name="searching_devices">Suche nach Geräten</string>
-    <string name="bookmark_lost">Lesezeichen nicht gefunden, erstelle erneut&amp;#8230;</string>
+    <string name="smb_manual_enter_host">Hostname manuell eingeben</string>
+    <string name="bookmark_lost">Lesezeichen nicht gefunden, wird neu erstellt …</string>
 
+    <string name="smb_instructions"><![CDATA[
+        
+            
+                Zugriff auf einen freigegebenen Windows-Ordner unter Android (SMB)
+                
+                
+
+
+                        Dateifreigabe unter Windows aktivieren
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Die Systemsteuerung öffnen, unter „Netzwerk und Internet“ auf „Heimnetzgruppe- und Freigabeoptionen auswählen“ klicken, „Erweiterte Freigabeeinstellungen ändern“ auswählen und die Funktion „Datei- und Druckerfreigabe“ aktivieren.
+
+
+
+
+
+Weitere Einstellungen für die Dateifreigabe
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Hier lassen sich bei Bedarf auch die übrigen erweiterten Freigabeeinstellungen anpassen.
+
+Beispielsweise kann der Zugriff auf Dateien ohne Passwort aktiviert werden, wenn allen Geräten im lokalen Netzwerk vertraut wird. Sobald die Datei- und Druckerfreigabe aktiviert ist, den Datei-Explorer bzw. Windows-Explorer öffnen, mit der rechten Maustaste auf den freizugebenden Ordner klicken und „Eigenschaften“ auswählen.
+
+Auf die Schaltfläche „Freigabe“ klicken und den Ordner im Netzwerk verfügbar machen.
+
+
+
+
+
+Sicherstellen, dass beide Geräte mit demselben WLAN verbunden sind
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Diese Funktion stellt Dateien im lokalen Netzwerk bereit; PC und Mobilgerät müssen sich daher im selben lokalen Netzwerk befinden. Auf einen freigegebenen Windows-Ordner kann nicht über das Internet oder über eine mobile Datenverbindung zugegriffen werden – das Smartphone muss mit dem WLAN verbunden sein.
+
+
+
+
+
+IP-Adresse ermitteln
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Die Eingabeaufforderung öffnen, „ipconfig“ eingeben und die Eingabetaste drücken. Unter dem jeweiligen Netzwerkadapter gibt „Standardgateway“ die IP-Adresse des Routers an und „IPv4-Adresse“ die IP-Adresse des Computers.
+
+
+
+
+Details im SMB-Dialogfeld eingeben
+
+
+
+
+]]></string>
     <string name="share_limit">Es können nicht mehr als 100 Dateien geteilt werden</string>
     <string name="otg_access">Stammverzeichnis des OTG-Geräts wählen</string>
     <string name="information">Informationen</string>
@@ -507,7 +571,7 @@
     <string name="failed_cloud_api_key">Authentifizierung für Cloud-Plugin fehlgeschlagen</string>
 
     <string name="local_inet_addr_error">Lokale Internetadresse konnte nicht ermittelt werden</string>
-    <string name="intent_save_as">Speichern unter&amp;#8230;</string>
+    <string name="intent_save_as">Speichern unter …</string>
     <string name="go">Los</string>
     <string name="advanced">Fortgeschritten</string>
     <string name="typeable_paths_title">Benutzerdefinierte Pfade</string>
@@ -524,14 +588,16 @@
     <string name="channel_name_ftp">Amaze FTP-Server</string>
     <string name="channel_description_ftp">Benachrichtigungen für den Amaze Dateimanager FTP-Server</string>
 
-    <string name="processing">Bearbeite&amp;#8230;</string>
+    <string name="processing">Wird verarbeitet …</string>
     <string name="failed_no_connection">Dateien konnten nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung.</string>
 
     <string name="update">AKTUALISIERUNG</string>
 	<string name="scp_connection">SCP/SFTP-Verbindung</string>
     <string name="ftp_connection">FTP-Verbindung</string>
     <string name="ftps_connection">FTP per SSL-Verbindung</string>
+    <string name="ftps_enable_explicit_tls">Explizites TLS</string>
     <string name="scp_port">Port</string>
+    <string name="ssh_host_key_verification_prompt">Die Authentizität von Host „%1$s“ kann nicht festgestellt werden.\n\nDer Fingerabdruck des %2$s-Schlüssels lautet %3$s.\n\nBitte auf „Ja“ tippen, um die Identität zu bestätigen; andernfalls auf „Nein“ tippen.</string>
     <string name="ssh_host_key_verification_prompt_title">Gerät verifizieren</string>
     <string name="ssh_select_pem_button">Privater SSH-Schlüssel</string>
     <string name="ssh_pem_key_parse_error">Lesefehler für ausgewähltes PEM: %s</string>
@@ -572,8 +638,8 @@
     <string name="file_too_long">Die Datei ist zu lang und kann nicht bearbeitet werden. Sie können jedoch die ersten %d Zeichen lesen</string>
     <string name="file_read_only">Die Datei wurde als nur lesend geöffnet.</string>
     <string name="got_it">Alles klar!</string>
-    <string name="encrypt_file_save_as">Verschlüsselte Datei speichern als&amp;#8230;</string>
-    <string name="encrypt_folder_save_as">Verschlüsselten Ordner speichern als&amp;#8230;</string>
+    <string name="encrypt_file_save_as">Verschlüsselte Datei speichern unter …</string>
+    <string name="encrypt_folder_save_as">Verschlüsselten Ordner speichern unter …</string>
     <string name="encrypt_option_use_aze">Amaze-Verschlüsselungsformat verwenden</string>
     <string name="encrypt_file_must_end_with_aze">Verschlüsselte Dateien müssen \".aze\" als Dateierweiterung verwenden.</string>
     <string name="encrypt_file_must_end_with_aes">Verschlüsselte Dateien müssen \".aes\" als Dateierweiterung verwenden.</string>
@@ -583,6 +649,7 @@
     <string name="saved_multi_files">%d Dateien gespeichert.</string>
     <string name="create_hidden_file_warn">Die erstellte Datei wird in der Dateiliste ausgeblendet.</string>
     <string name="grant_apkinstall_permission">App benötigt die Berechtigung zum Installieren von Apps um fortzufahren.</string>
+    <string name="grant_terminal_permission">Die App benötigt die Berechtigung, um Befehle mit der ausgewählten Terminal-App auszuführen.</string>
     <string name="time_remaining">Zeit verbleibend</string>
     <string name="transfer_rate">Transferrate</string>
     <string name="unknown">unbekannt</string>
@@ -642,6 +709,7 @@
     <string name="ftp_readonly">Nur-Lesen Zugriff</string>
     <string name="legacy_listing_title">Alte Auflistung für Root verwenden</string>
     <string name="legacy_listing_summary">Wenn aktiviert, wird die Legacy-Methode für die Auflistung von Dateien verwendet</string>
+    <string name="error_unsupported_rar_version">Das RAR-Archiv „%s“ ist ein nicht unterstütztes RAR-Archiv.</string>
     <string name="ftp_prompt_restart_server">Sie müssen den FTP-Server neu starten, damit die Änderungen angewendet werden.</string>
     <string name="error_permission_denied">Berechtigung verweigert</string>
     <string name="error_archive_password_incorrect">Falsches Archiv-Passwort.</string>
@@ -659,9 +727,13 @@
     <string name="ftp_server_fallback_path_reset_prompt">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt, da Sie zur Legacy-Dateisystemimplementierung zurückwechseln. Bitte wählen Sie über das Menü oben rechts einen neuen Pfad aus.</string>
     <string name="ftp_server_reset_notify">Geteilter Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt</string>
     <string name="ftp_server_root_unavailable">Sie wählen einen Pfad aus, der Root-Zugriff erfordert. Bitte aktivieren Sie in den Einstellungen den Root-Explorer, wenn Ihr Gerät gerootet ist.</string>
+    <string name="ftp_server_ssl_cert_info_title">Informationen zum FTP-SSL-Zertifikat</string>
+    <string name="ftp_server_ssl_cert_info">Inhaber: %s\nAussteller: %s\nNicht gültig vor: %s\nNicht gültig nach: %s\n\nSHA-256-Fingerabdruck: %s</string>
+    <string name="ftp_server_ssl_cert_info_copied_to_clipboard">Informationen zum FTP-SSL-Zertifikat in die Zwischenablage kopiert</string>
     <string name="compressed_explorer_fragment_error_open_uri">Fehler beim Öffnen der URI \"%s\", um diese zu lesen.</string>
     <string name="error_empty_archive">\"%s\" ist ein leeres Archiv.</string>
     <string name="error_bad_archive_without_info">\"%s\" ist ein defektes Archiv.</string>
+    <string name="error_bad_archive_with_info">„%s“ ist ein beschädigtes Archiv.\nMeldung des Extraktors: „%s“</string>
     <string name="security_error">Datei konnte mit dieser App nicht geöffnet werden </string>
     <string name="cloud_drive_tooltip">Eine Verbindung mit Google Drive™ erstellen, um Dateien innerhalb Amaze File Manager zu verwalten.</string>
     <string name="signin_with_google_title">Authentifizieren um Google Drive™ zu nutzen</string>
@@ -709,6 +781,8 @@
     <string name="error_cannot_get_package_info">Die Package-Info aus der Datei \"%s\" zu erhalten war nicht möglich. Entweder ist diese Datei kein APK oder sie ist defekt.</string>
     <string name="preference_delete_confirmation">Löschen bestätigen</string>
     <string name="preference_delete_confirmation_summary">Sicherheitsabfrage vor dem Löschen von Dateien. Dies sollte möglichst nicht deaktiviert werden. </string>
+    <string name="preference_delete_permanently_without_confirmation">Endgültig löschen (Papierkorb deaktivieren)</string>
+    <string name="preference_delete_permanently_without_confirmation_summary">Dateien endgültig löschen, ohne sie in den Papierkorb zu verschieben. Vom Aktivieren dieser Option wird dringend abgeraten!</string>
     <string name="protocol_ftps">Secure FTP</string>
     <string name="unavailable">Nicht verfügbar</string>
 
@@ -717,6 +791,7 @@
     <string name="importing_completed">Importieren abgeschlossen</string>
     <string name="invalid_backup_file">Ungültige Sicherungsdatei</string>
     <string name="import_failed_for">Importieren fehlgeschlagen, für:</string>
+    <string name="free_of">%s\n %s frei von %s</string>
     <string name="cloud_error_fdroid">Das Amaze Cloud-Plug-In wird von der F-Droid-Version nicht unterstützt. Bitte verwenden Sie die Play Store-Version von Amaze.</string>
     <string name="disable_player_intent_filters">Aktionsfilter für Player deaktivieren</string>
     <string name="disable_player_intent_filters_summary">In Amaze integrierten Mediaplayer für Dateiauswahl deaktivieren</string>
@@ -754,5 +829,6 @@
     <string name="trash_bin_retention_bytes_summary">Maximale Datenmenge (in MB), die der Papierkorb speichern kann</string>
     <string name="trash_bin_cleanup_interval_title">Reinigungsintervall</string>
     <string name="trash_bin_cleanup_interval_summary">Intervall für automatische Bereinigung auslösen (Stunden)</string>
+    <string name="file_deletion">Dateilöschung</string>
     </resources>
 

@@ -382,7 +382,6 @@
                         <b>Encontrar endereço IP</b>
                         <br/>
                     </li>
-
                     <p style=&quot;margin-left: 40px&quot;>
                         Abra o Prompt de Comando. Digite \"ipconfig\" e pressione Enter. Procure por \"Gateway Padrão\" 
                         nas configurações do seu adaptador de rede para encontrar o endereço IP do seu roteador. Procure por                     \" 
