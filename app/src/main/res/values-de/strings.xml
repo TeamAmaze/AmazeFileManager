@@ -646,6 +646,9 @@ Details im SMB-Dialogfeld eingeben
         <p>AESCrypt ist ein plattformübergreifendes Open-Source-Dateiverschlüsselungsformat auf Basis der AES-Verschlüsselung. Es lässt sich auch mit AESCrypt-Programmen auf anderen Plattformen entschlüsseln.</p>
        <p>AESCrypt-Website: https://www.aescrypt.com</p>
     ]]></string>
+    <string name="encrypt_option_use_azecrypt_desc"><![CDATA[
+        <p>Das Verschlüsselungsformat von Amaze basiert ebenfalls auf der AES-Verschlüsselung, kann im Gegensatz zum AESCrypt-Format jedoch nur auf diesem Gerät entschlüsselt werden. Zudem dürfen weder Amaze File Manager von diesem Gerät deinstalliert noch die Art der Bildschirmsperre geändert werden, da die verschlüsselte Datei sonst nicht wiederhergestellt werden kann.</p>
+    ]]></string>
     <string name="encrypt_file_must_end_with_aze">Verschlüsselte Dateien müssen \".aze\" als Dateierweiterung verwenden.</string>
     <string name="encrypt_file_must_end_with_aes">Verschlüsselte Dateien müssen \".aes\" als Dateierweiterung verwenden.</string>
     <string name="error_aescrypt_decrypt_failed">\'%1$s\': \'%2$s\' kann nicht entschlüsselt werden</string>
@@ -855,5 +858,6 @@ Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gew
     <string name="file_deletion">Dateilöschung</string>
     <string name="error_mediastore_query_uri">Fehler beim Abfragen der Inhalts-URI der ausgewählten Mediendatei. MediaStore aktualisieren und erneut versuchen.</string>
     <string name="no_terminal_apps">Keine Terminal-Apps installiert</string>
-    </resources>
+    <string name="no_terminal_apps_message"><![CDATA[<p>Auf diesem Gerät wurden keine Terminal-Apps gefunden.</p><p>Um diese Funktion nutzen zu können, muss zuerst eine der folgenden Terminal-Apps installiert werden:<ul><li><a href=\"https://termoneplus.com/\">Termone Plus</a></li><li><a href=\"https://termux.dev\">Termux</a> (möglicherweise ist zudem eine <a href=\"https://github.com/termux/termux-tasker#allow-external-apps-property-optional\">zusätzliche Konfiguration</a> erforderlich)</li><li><a href=\"https://github.com/jackpal/Android-Terminal-Emulator\">Jack Palovichs Android Terminal Emulator</a> (wird nicht mehr weiterentwickelt)</li></ul></p>]]></string>
+</resources>
 
