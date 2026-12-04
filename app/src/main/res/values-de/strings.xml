@@ -606,6 +606,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="ssh_authentication_failure_key">Anmeldung fehlgeschlagen: Benutzername oder Privater Schlüssel ungültig.</string>
     <string name="ssh_connect_failed">Kann keine Verbindung herstellen zu %1$s:%2$d: %3$s</string>
     <string name="ssh_connect_failed_host_key_changed_title">WARNUNG: DIE ID DES ENTFERNTEN COMPUTERS HAT SICH VERÄNDERT!</string>
+    <string name="ssh_connect_failed_host_key_changed_message">MÖGLICHERWEISE GEHT HIER ETWAS BÖSARTIGES VOR!\n\nJemand könnte die Verbindung gerade abhören (Man-in-the-Middle-Angriff)! Es ist auch möglich, dass der Hostschlüssel gerade geändert wurde. Der Fingerabdruck des vom entfernten Host gesendeten öffentlichen Schlüssels stimmt nicht mit dem in Amaze gespeicherten überein.\n\nBitte die Systemadministration kontaktieren oder eine neue Verbindung einrichten, um weiterhin eine Verbindung zum Server herzustellen.</string>
     <string name="ssh_key_prompt_passphrase">Bitte geben Sie die Schlüsselpassphrase ein.</string>
     <string name="add_shortcut_not_supported_by_launcher">Die Erstellung von Verknüpfungen wird von Ihrem Launcher nicht unterstützt.</string>
     
@@ -641,6 +642,10 @@ Details im SMB-Dialogfeld eingeben
     <string name="encrypt_file_save_as">Verschlüsselte Datei speichern unter …</string>
     <string name="encrypt_folder_save_as">Verschlüsselten Ordner speichern unter …</string>
     <string name="encrypt_option_use_aze">Amaze-Verschlüsselungsformat verwenden</string>
+    <string name="encrypt_option_use_aescrypt_desc"><![CDATA[
+        <p>AESCrypt ist ein plattformübergreifendes Open-Source-Dateiverschlüsselungsformat auf Basis der AES-Verschlüsselung. Es lässt sich auch mit AESCrypt-Programmen auf anderen Plattformen entschlüsseln.</p>
+       <p>AESCrypt-Website: https://www.aescrypt.com</p>
+    ]]></string>
     <string name="encrypt_file_must_end_with_aze">Verschlüsselte Dateien müssen \".aze\" als Dateierweiterung verwenden.</string>
     <string name="encrypt_file_must_end_with_aes">Verschlüsselte Dateien müssen \".aes\" als Dateierweiterung verwenden.</string>
     <string name="error_aescrypt_decrypt_failed">\'%1$s\': \'%2$s\' kann nicht entschlüsselt werden</string>
@@ -692,8 +697,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="error_snackbar_action">Bericht</string>
     <string name="what_device_headline">Info:</string>
     <string name="what_happened_headline">Was ist passiert:</string>
-    <string name="info_labels">Was:\nAnfrage:\nGMT-Zeit:\nPaket:\nVersion:\nBetriebssystemversion:\nGerät:\nModell:\nProdukt:
-</string>
+    <string name="info_labels">Was:\nAnfrage:\nGMT-Zeit:\nPaket:\nVersion:\nBetriebssystemversion:\nGerät:\nModell:\nProdukt:</string>
     <string name="your_comment">Ihr Kommentar (auf Englisch):</string>
     <string name="error_details_headline">Details:</string>
     <string name="app_ui_crash">App/Oberfläche abgestürzt</string>
