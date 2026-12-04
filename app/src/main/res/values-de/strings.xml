@@ -777,6 +777,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="share_logs_summary">Erstellte Protokolle per E-Mail / Telegram teilen</string>
     <string name="open_with_amaze">Mit Amaze öffnen</string>
     <string name="confirmation">Bestätigung</string>
+    <string name="open_file_confirmation">Soll folgende Datei wirklich geöffnet werden?\n\nName:\n%s\n\nSpeicherort:\n%s\n\nGröße:\n%s\n\nMD5:\n%s\n\nSHA256:\n%s\n\n</string>
     <string name="error_google_play_cannot_update_myself">Laut Google Play-Richtlinien ist es Apps nicht gestattet, sich selbsttätig zu aktualisieren. Bitte aktualisieren Sie die App über den Play Store.</string>
     <string name="error_cannot_get_package_info">Die Package-Info aus der Datei \"%s\" zu erhalten war nicht möglich. Entweder ist diese Datei kein APK oder sie ist defekt.</string>
     <string name="preference_delete_confirmation">Löschen bestätigen</string>
@@ -830,5 +831,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="trash_bin_cleanup_interval_title">Reinigungsintervall</string>
     <string name="trash_bin_cleanup_interval_summary">Intervall für automatische Bereinigung auslösen (Stunden)</string>
     <string name="file_deletion">Dateilöschung</string>
+    <string name="error_mediastore_query_uri">Fehler beim Abfragen der Inhalts-URI der ausgewählten Mediendatei. MediaStore aktualisieren und erneut versuchen.</string>
+    <string name="no_terminal_apps">Keine Terminal-Apps installiert</string>
     </resources>
 
