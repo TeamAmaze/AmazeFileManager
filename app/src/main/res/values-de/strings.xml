@@ -332,62 +332,62 @@
     <string name="bookmark_lost">Lesezeichen nicht gefunden, wird neu erstellt …</string>
 
     <string name="smb_instructions"><![CDATA[
-        <html>
-            <body>
-                <h1>Zugriff auf einen freigegebenen Windows-Ordner unter Android (SMB)</h1>
-                <br/>
-                <br/>
-                <ul>
-                    <li>
-                        <b>Dateifreigabe unter Windows aktivieren</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Die Systemsteuerung öffnen, unter „Netzwerk und Internet“ auf „Heimnetzgruppe- und Freigabeoptionen auswählen“ klicken, „Erweiterte Freigabeeinstellungen ändern“ auswählen und die Funktion „Datei- und Druckerfreigabe“ aktivieren.
-                        <br/>
-                        <br/>
-                    </p>
+        
+            
+                Zugriff auf einen freigegebenen Windows-Ordner unter Android (SMB)
+                
+                
 
-                    <li>
-                        <b>Weitere Einstellungen für die Dateifreigabe</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Hier lassen sich bei Bedarf auch die übrigen erweiterten Freigabeeinstellungen anpassen.
-                        <br/>
-                        Beispielsweise kann der Zugriff auf Dateien ohne Passwort aktiviert werden, wenn allen Geräten im lokalen Netzwerk vertraut wird. Sobald die Datei- und Druckerfreigabe aktiviert ist, den Datei-Explorer bzw. Windows-Explorer öffnen, mit der rechten Maustaste auf den freizugebenden Ordner klicken und „Eigenschaften“ auswählen.
-                        <br/>
-                        Auf die Schaltfläche „Freigabe“ klicken und den Ordner im Netzwerk verfügbar machen.
-                        <br/>
-                        <br/>
-                        </p>
 
-                    <li>
-                        <b>Sicherstellen, dass beide Geräte mit demselben WLAN verbunden sind</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Diese Funktion stellt Dateien im lokalen Netzwerk bereit; PC und Mobilgerät müssen sich daher im selben lokalen Netzwerk befinden. Auf einen freigegebenen Windows-Ordner kann nicht über das Internet oder über eine mobile Datenverbindung zugegriffen werden – das Smartphone muss mit dem WLAN verbunden sein.
-                        <br/>
-                        <br/>
-                    </p>
+                        Dateifreigabe unter Windows aktivieren
 
-                    <li>
-                        <b>IP-Adresse ermitteln</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Die Eingabeaufforderung öffnen, „ipconfig“ eingeben und die Eingabetaste drücken. Unter dem jeweiligen Netzwerkadapter gibt „Standardgateway“ die IP-Adresse des Routers an und „IPv4-Adresse“ die IP-Adresse des Computers.
-                        <br/>
-                        <br/>
-                    </p>
 
-                    <b>Details im SMB-Dialogfeld eingeben</b>
-                    <br/>
-                </ul>
-            </body>
-        </html>
-    ]]></string>
+<p style=&quot;margin-left: 40px&quot;>
+Die Systemsteuerung öffnen, unter „Netzwerk und Internet“ auf „Heimnetzgruppe- und Freigabeoptionen auswählen“ klicken, „Erweiterte Freigabeeinstellungen ändern“ auswählen und die Funktion „Datei- und Druckerfreigabe“ aktivieren.
+
+
+
+
+
+Weitere Einstellungen für die Dateifreigabe
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Hier lassen sich bei Bedarf auch die übrigen erweiterten Freigabeeinstellungen anpassen.
+
+Beispielsweise kann der Zugriff auf Dateien ohne Passwort aktiviert werden, wenn allen Geräten im lokalen Netzwerk vertraut wird. Sobald die Datei- und Druckerfreigabe aktiviert ist, den Datei-Explorer bzw. Windows-Explorer öffnen, mit der rechten Maustaste auf den freizugebenden Ordner klicken und „Eigenschaften“ auswählen.
+
+Auf die Schaltfläche „Freigabe“ klicken und den Ordner im Netzwerk verfügbar machen.
+
+
+
+
+
+Sicherstellen, dass beide Geräte mit demselben WLAN verbunden sind
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Diese Funktion stellt Dateien im lokalen Netzwerk bereit; PC und Mobilgerät müssen sich daher im selben lokalen Netzwerk befinden. Auf einen freigegebenen Windows-Ordner kann nicht über das Internet oder über eine mobile Datenverbindung zugegriffen werden – das Smartphone muss mit dem WLAN verbunden sein.
+
+
+
+
+
+IP-Adresse ermitteln
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Die Eingabeaufforderung öffnen, „ipconfig“ eingeben und die Eingabetaste drücken. Unter dem jeweiligen Netzwerkadapter gibt „Standardgateway“ die IP-Adresse des Routers an und „IPv4-Adresse“ die IP-Adresse des Computers.
+
+
+
+
+Details im SMB-Dialogfeld eingeben
+
+
+
+
+]]></string>
     <string name="share_limit">Es können nicht mehr als 100 Dateien geteilt werden</string>
     <string name="otg_access">Stammverzeichnis des OTG-Geräts wählen</string>
     <string name="information">Informationen</string>
@@ -607,7 +607,7 @@
     <string name="ssh_connect_failed">Kann keine Verbindung herstellen zu %1$s:%2$d: %3$s</string>
     <string name="ssh_connect_failed_host_key_changed_title">WARNUNG: DIE ID DES ENTFERNTEN COMPUTERS HAT SICH VERÄNDERT!</string>
     <string name="ssh_connect_failed_host_key_changed_message">MÖGLICHERWEISE GEHT HIER ETWAS BÖSARTIGES VOR!\n\nJemand könnte die Verbindung gerade abhören (Man-in-the-Middle-Angriff)! Es ist auch möglich, dass der Hostschlüssel gerade geändert wurde. Der Fingerabdruck des vom entfernten Host gesendeten öffentlichen Schlüssels stimmt nicht mit dem in Amaze gespeicherten überein.\n\nBitte die Systemadministration kontaktieren oder eine neue Verbindung einrichten, um weiterhin eine Verbindung zum Server herzustellen.</string>
-    <string name="ssh_key_prompt_passphrase">Bitte geben Sie die Schlüsselpassphrase ein.</string>
+    <string name="ssh_key_prompt_passphrase">Bitte Schlüsselpassphrase eingeben.</string>
     <string name="add_shortcut_not_supported_by_launcher">Die Erstellung von Verknüpfungen wird von Ihrem Launcher nicht unterstützt.</string>
     
     <string name="select_color_config">Farbkonfiguration auswählen</string>
