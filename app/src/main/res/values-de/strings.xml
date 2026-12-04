@@ -721,12 +721,14 @@ Details im SMB-Dialogfeld eingeben
     <string name="choose_operation">Aktion für Durchführung auswählen</string>
     <string name="remember">Für nächstes mal merken</string>
     <string name="ftp_prompt_accept_first_start_saf_access_title">Für FTP-Server den Zugriff auf SAF gewähren</string>
+    <string name="android_data_prompt_saf_access">Seit Android 10 unterliegen bestimmte Verzeichnisse Einschränkungen und erfordern den Zugriff über das Storage Access Framework.\n\nAmaze den Zugriff auf das Verzeichnis im System-Dateimanager durch Tippen auf „Zugriff erlauben“ gewähren.</string>
     <string name="android_data_prompt_saf_access_title">Zugriff auf SAF erlauben</string>
     <string name="ftp_preference_saf_filesystem_title">Älteres Dateisystem verwenden</string>
     <string name="ftp_preference_saf_filesystem">Auf neuen Android-Versionen aktivieren, für die Unterstützung zur Verwendung externer Speichergeräte</string>
     <string name="ftp_server_fallback_path_reset_prompt">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt, da Sie zur Legacy-Dateisystemimplementierung zurückwechseln. Bitte wählen Sie über das Menü oben rechts einen neuen Pfad aus.</string>
     <string name="ftp_server_reset_notify">Geteilter Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt</string>
     <string name="ftp_server_root_unavailable">Sie wählen einen Pfad aus, der Root-Zugriff erfordert. Bitte aktivieren Sie in den Einstellungen den Root-Explorer, wenn Ihr Gerät gerootet ist.</string>
+    <string name="ftp_server_root_filesystem_warning">Der gewählte Pfad erfordert Root-Zugriff, wodurch Lese- und Schreibvorgänge im gesamten Dateisystem des Geräts möglich werden. Dies ist gefährlich – unvorsichtige Fehler können das Gerät unbrauchbar machen!\n\nWirklich fortfahren?</string>
     <string name="ftp_server_ssl_cert_info_title">Informationen zum FTP-SSL-Zertifikat</string>
     <string name="ftp_server_ssl_cert_info">Inhaber: %s\nAussteller: %s\nNicht gültig vor: %s\nNicht gültig nach: %s\n\nSHA-256-Fingerabdruck: %s</string>
     <string name="ftp_server_ssl_cert_info_copied_to_clipboard">Informationen zum FTP-SSL-Zertifikat in die Zwischenablage kopiert</string>
