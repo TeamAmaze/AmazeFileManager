@@ -38,7 +38,7 @@ object MakeDirectoryCommand : IRootCommand() {
     ) {
         val mountPoint = MountPathCommand.mountPath(path, MountPathCommand.READ_WRITE)
         val filePath = "$path/$name"
-        runShellCommand("mkdir \"${RootHelper.getCommandLineString(filePath)}\"")
+        runShellCommandToList("mkdir \"${RootHelper.getCommandLineString(filePath)}\"")
         mountPoint?.let { MountPathCommand.mountPath(it, MountPathCommand.READ_ONLY) }
     }
 }

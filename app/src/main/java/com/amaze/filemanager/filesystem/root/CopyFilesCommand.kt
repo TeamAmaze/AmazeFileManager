@@ -39,7 +39,7 @@ object CopyFilesCommand : IRootCommand() {
         // remounting destination as rw
         val mountPoint = mountPath(destination, MountPathCommand.READ_WRITE)
 
-        runShellCommand(
+        runShellCommandToList(
             "cp -r \"${RootHelper.getCommandLineString(source)}\" " +
                 "\"${RootHelper.getCommandLineString(destination)}\"",
         )

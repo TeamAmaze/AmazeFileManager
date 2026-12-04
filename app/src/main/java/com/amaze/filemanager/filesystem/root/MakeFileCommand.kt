@@ -33,7 +33,7 @@ object MakeFileCommand : IRootCommand() {
     @Throws(ShellNotRunningException::class)
     fun makeFile(path: String) {
         val mountPoint = MountPathCommand.mountPath(path, MountPathCommand.READ_WRITE)
-        runShellCommand("touch \"${RootHelper.getCommandLineString(path)}\"")
+        runShellCommandToList("touch \"${RootHelper.getCommandLineString(path)}\"")
         mountPoint?.let { MountPathCommand.mountPath(it, MountPathCommand.READ_ONLY) }
     }
 }

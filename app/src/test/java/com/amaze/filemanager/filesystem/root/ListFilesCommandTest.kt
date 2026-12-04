@@ -27,6 +27,7 @@ import android.os.Build.VERSION_CODES.P
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
 import com.amaze.filemanager.filesystem.HybridFileParcelable
 import com.amaze.filemanager.shadows.ShadowMultiDex
@@ -36,6 +37,8 @@ import com.topjohnwu.superuser.Shell
 import io.mockk.every
 import io.mockk.mockkObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -158,5 +161,25 @@ class ListFilesCommandTest {
             onFileFoundCallback = { ++lsCount },
         )
         assertEquals(lsRootLines.size - 1, lsCount)
+    }
+
+    /**
+     * Test list files command doesn't produce empty list when app is disconnected from Shizuku.
+     */
+    @Test
+    fun disconnectedRootCommandDoesNotProduceAnEmptyListing() {
+        every { ListFilesCommand.runShellCommand("pwd") } throws ShellNotRunningException()
+        var openModeCallbackCalled = false
+
+        assertThrows(RootCommandFailureException::class.java) {
+            ListFilesCommand.listFiles(
+                "/",
+                root = true,
+                showHidden = false,
+                openModeCallback = { openModeCallbackCalled = true },
+                onFileFoundCallback = {},
+            )
+        }
+        assertFalse(openModeCallbackCalled)
     }
 }
