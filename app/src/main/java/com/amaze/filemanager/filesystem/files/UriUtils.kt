@@ -42,14 +42,8 @@ fun fromUri(
 ): String? {
     // ExternalStorageProvider
     if (isExternalStorageDocument(uri)) {
-        val docId = DocumentsContract.getDocumentId(uri)
-        val split = docId.split(":")
-        val fullPath = getPathFromExtSD(split)
-        return if (fullPath !== "") {
-            fullPath
-        } else {
-            null
-        }
+        val documentId = documentIdOf(uri) ?: return null
+        return getPathFromExtSD(documentId)
     }
 
     // DownloadsProvider
@@ -59,10 +53,9 @@ fun fromUri(
 
     // MediaProvider
     if (isMediaDocument(uri)) {
-        val docId = DocumentsContract.getDocumentId(uri)
-        val split = docId.split(":")
+        val documentId = documentIdOf(uri) ?: return null
         val contentUri =
-            when (split[0]) {
+            when (documentId.type) {
                 "image" -> {
                     MediaStore.Images.Media.EXTERNAL_CONTENT_URI
                 }
@@ -80,7 +73,7 @@ fun fromUri(
         val selection = "_id=?"
         val selectionArgs =
             arrayOf(
-                split[1],
+                documentId.value,
             )
         return getDataColumn(context, contentUri, selection, selectionArgs)
     }
@@ -105,6 +98,47 @@ fun fromUri(
     return null
 }
 
+private data class DocumentId(
+    val type: String,
+    val value: String,
+)
+
+/**
+ * Returns the document id carried by the given URI, or `null` if the URI is not a valid
+ * document URI.
+ *
+ * [DocumentsContract.getDocumentId] throws [IllegalArgumentException] for such URIs. Routing
+ * every document-id extraction through this wrapper keeps [fromUri] free of exceptions for
+ * malformed input.
+ */
+private fun rawDocumentIdOf(uri: Uri): String? =
+    try {
+        DocumentsContract.getDocumentId(uri)
+    } catch (e: IllegalArgumentException) {
+        null
+    }
+
+/**
+ * Returns the `type:value` document id of the given document URI, or `null` if the id cannot
+ * be parsed in that form.
+ *
+ * Document ids are provider-defined and are not guaranteed to contain a colon. Resolving
+ * malformed ids to `null` here keeps them away from the path-reconstruction code, where they
+ * would otherwise cause an [IndexOutOfBoundsException]. Splitting at the first colon also
+ * keeps colons in file names intact.
+ */
+private fun documentIdOf(uri: Uri): DocumentId? {
+    val rawDocumentId = rawDocumentIdOf(uri) ?: return null
+
+    val separator = rawDocumentId.indexOf(':')
+    if (separator <= 0) return null
+
+    return DocumentId(
+        type = rawDocumentId.substring(0, separator),
+        value = rawDocumentId.substring(separator + 1),
+    )
+}
+
 private fun fileExists(filePath: String?): Boolean {
     if (filePath == null) return false
 
@@ -112,9 +146,9 @@ private fun fileExists(filePath: String?): Boolean {
     return file.exists()
 }
 
-private fun getPathFromExtSD(pathData: List<String>): String? {
-    val type = pathData[0]
-    val relativePath = File.separator + pathData[1]
+private fun getPathFromExtSD(documentId: DocumentId): String? {
+    val type = documentId.type
+    val relativePath = File.separator + documentId.value
     var fullPath: String? = null
     // on my Sony devices (4.4.4 & 5.1.1), `type` is a dynamic string
     // something like "71F8-2C0A", some kind of unique id per storage
@@ -166,7 +200,7 @@ private fun getPathFromDownloads(
                 if (!TextUtils.isEmpty(path)) return path
             }
         }
-        val id = DocumentsContract.getDocumentId(uri)
+        val id = rawDocumentIdOf(uri) ?: return null
         if (!TextUtils.isEmpty(id)) {
             if (id.startsWith("raw:")) return id.replaceFirst("raw:", "")
             val contentUriPrefixesToTry =
@@ -191,7 +225,7 @@ private fun getPathFromDownloads(
             }
         }
     } else {
-        val id = DocumentsContract.getDocumentId(uri)
+        val id = rawDocumentIdOf(uri) ?: return null
         if (id.startsWith("raw:")) return id.replaceFirst("raw:", "")
         return try {
             val contentUri =
