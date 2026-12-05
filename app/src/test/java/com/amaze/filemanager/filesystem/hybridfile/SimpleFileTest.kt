@@ -82,7 +82,7 @@ class SimpleFileTest {
         assertEquals(0, file.folderSize(context))
         assertTrue(file.exists())
         assertTrue(file.exists(context))
-        assertEquals(fileNameNoExtension, file.getNameString(context))
+        assertEquals(fileNameNoExtension, file.getNameNoExtension(context))
         assertNotNull(file.generateLayoutElement(context, false)) // TODO actually test the contents
 
         lateinit var md5: String

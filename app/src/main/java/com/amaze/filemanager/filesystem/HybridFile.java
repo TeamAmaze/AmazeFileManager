@@ -1642,11 +1642,7 @@ public class HybridFile {
     return isDelete.get();
   }
 
-  /**
-   * Returns the name of file excluding it's extension If no extension is found then whole file name
-   * is returned
-   */
-  public String getNameString(Context context) {
+  public String getNameNoExtension(Context context) {
     String fileName = getName(context);
 
     int extensionStartIndex = fileName.lastIndexOf(".");
