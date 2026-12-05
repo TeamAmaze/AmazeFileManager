@@ -74,21 +74,21 @@
     <string name="open_in_terminal">Im Terminal öffnen</string>
     <string name="yes">Ja</string>
     <string name="no">Nein</string>
-    <string name="dialog_delete_category_directories">VERZEICHNISSE</string>
-    <string name="dialog_delete_category_files">DATEIEN</string>
+    <string name="dialog_delete_category_directories">Verzeichnisse</string>
+    <string name="dialog_delete_category_files">Dateien</string>
     <string name="dialog_delete_disclaimer">Möchten Sie die folgenden Dateien wirklich endgültig löschen\?</string>
     <string name="dialog_delete_temporarily_disclaimer">Sind Sie sicher, dass Sie die folgenden Elemente löschen möchten\?</string>
     <string name="dialog_restore_disclaimer">Sind Sie sicher, dass Sie die folgenden Elemente wiederherstellen möchten\?</string>
     <string name="dialog_delete_title">Bestätigen</string>
     <string name="deleting">Löschen</string>
-    <string name="question_set_path_as_home">Möchten Sie den aktuellen Pfad als Standard für dieses Tab setzen\?</string>
+    <string name="question_set_path_as_home">Soll der aktuelle Pfad als Startordner für diesen Tab festgelegt werden?</string>
     <string name="directorysort">Sortierungsmodus der Verzeichnisse</string>
     <string name="sort_by">Sortieren nach</string>
     <string name="sort_by_colon">Sortieren nach</string>
     <string name="sort_only_this">Nur diesen Ordner</string>
-    <string name="theme">Thema</string>
+    <string name="theme">Design</string>
     <string name="random">Zufälliger Skin</string>
-    <string name="random_summary">Nimm zufälliges Thema beim Starten</string>
+    <string name="random_summary">Wählt beim Start eine zufällige Primärfarbe</string>
     <string name="colorize">Symbole einfärben</string>
     <string name="colorize_summary">Setzt ein paar andere Symbolfarben als das Farbthema.</string>
     <string name="home">Startseite</string>
@@ -238,7 +238,7 @@
     <string name="primary_color_title">Primärfarbe</string>
     <string name="primary_color_summary">Farbe für große Elemente des linken Tabs setzen</string>
     <string name="accent_color_title">Akzentfarbe</string>
-    <string name="accent_color_summary">Setze Farbe des FAB und anderer kleiner UI Elemente</string>
+    <string name="accent_color_summary">Farbe für den Aktionsbutton und andere kleine Elemente festlegen</string>
     <string name="icon_color_title">Farbe der Icons</string>
     <string name="icon_color_summary">Icon-Farbe setzen</string>
     <string name="choose_color">Farbe auswählen</string>
@@ -327,67 +327,67 @@
     <string name="translate_summary">Amaze in Ihre Sprache übersetzen</string>
     <string name="paypal_copy_message">PayPal-ID in die Zwischenablage kopiert</string>
     <string name="smb_search_network_required">Für die Gerätesuche ist eine Verbindung mit einem lokalen Netzwerk erforderlich. Eine Hostadresse kann manuell eingegeben werden.</string>
-    <string name="searching_devices">Suche nach Geräten</string>
+    <string name="searching_devices">Geräte werden gesucht</string>
     <string name="smb_manual_enter_host">Hostname manuell eingeben</string>
     <string name="bookmark_lost">Lesezeichen nicht gefunden, wird neu erstellt …</string>
 
     <string name="smb_instructions"><![CDATA[
-        <html>
-            <body>
-                <h1>Zugriff auf einen freigegebenen Windows-Ordner unter Android (SMB)</h1>
-                <br/>
-                <br/>
-                <ul>
-                    <li>
-                        <b>Dateifreigabe unter Windows aktivieren</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Die Systemsteuerung öffnen, unter „Netzwerk und Internet“ auf „Heimnetzgruppe- und Freigabeoptionen auswählen“ klicken, „Erweiterte Freigabeeinstellungen ändern“ auswählen und die Funktion „Datei- und Druckerfreigabe“ aktivieren.
-                        <br/>
-                        <br/>
-                    </p>
+        
+            
+                Zugriff auf einen freigegebenen Windows-Ordner unter Android (SMB)
+                
+                
 
-                    <li>
-                        <b>Weitere Einstellungen für die Dateifreigabe</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Hier lassen sich bei Bedarf auch die übrigen erweiterten Freigabeeinstellungen anpassen.
-                        <br/>
-                        Beispielsweise kann der Zugriff auf Dateien ohne Passwort aktiviert werden, wenn allen Geräten im lokalen Netzwerk vertraut wird. Sobald die Datei- und Druckerfreigabe aktiviert ist, den Datei-Explorer bzw. Windows-Explorer öffnen, mit der rechten Maustaste auf den freizugebenden Ordner klicken und „Eigenschaften“ auswählen.
-                        <br/>
-                        Auf die Schaltfläche „Freigabe“ klicken und den Ordner im Netzwerk verfügbar machen.
-                        <br/>
-                        <br/>
-                        </p>
 
-                    <li>
-                        <b>Sicherstellen, dass beide Geräte mit demselben WLAN verbunden sind</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Diese Funktion stellt Dateien im lokalen Netzwerk bereit; PC und Mobilgerät müssen sich daher im selben lokalen Netzwerk befinden. Auf einen freigegebenen Windows-Ordner kann nicht über das Internet oder über eine mobile Datenverbindung zugegriffen werden – das Smartphone muss mit dem WLAN verbunden sein.
-                        <br/>
-                        <br/>
-                    </p>
+                        Dateifreigabe unter Windows aktivieren
 
-                    <li>
-                        <b>IP-Adresse ermitteln</b>
-                        <br/>
-                    </li>
-                    <p style=&quot;margin-left: 40px&quot;>
-                        Die Eingabeaufforderung öffnen, „ipconfig“ eingeben und die Eingabetaste drücken. Unter dem jeweiligen Netzwerkadapter gibt „Standardgateway“ die IP-Adresse des Routers an und „IPv4-Adresse“ die IP-Adresse des Computers.
-                        <br/>
-                        <br/>
-                    </p>
 
-                    <b>Details im SMB-Dialogfeld eingeben</b>
-                    <br/>
-                </ul>
-            </body>
-        </html>
-    ]]></string>
+<p style=&quot;margin-left: 40px&quot;>
+Die Systemsteuerung öffnen, unter „Netzwerk und Internet“ auf „Heimnetzgruppe- und Freigabeoptionen auswählen“ klicken, „Erweiterte Freigabeeinstellungen ändern“ auswählen und die Funktion „Datei- und Druckerfreigabe“ aktivieren.
+
+
+
+
+
+Weitere Einstellungen für die Dateifreigabe
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Hier lassen sich bei Bedarf auch die übrigen erweiterten Freigabeeinstellungen anpassen.
+
+Beispielsweise kann der Zugriff auf Dateien ohne Passwort aktiviert werden, wenn allen Geräten im lokalen Netzwerk vertraut wird. Sobald die Datei- und Druckerfreigabe aktiviert ist, den Datei-Explorer bzw. Windows-Explorer öffnen, mit der rechten Maustaste auf den freizugebenden Ordner klicken und „Eigenschaften“ auswählen.
+
+Auf die Schaltfläche „Freigabe“ klicken und den Ordner im Netzwerk verfügbar machen.
+
+
+
+
+
+Sicherstellen, dass beide Geräte mit demselben WLAN verbunden sind
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Diese Funktion stellt Dateien im lokalen Netzwerk bereit; PC und Mobilgerät müssen sich daher im selben lokalen Netzwerk befinden. Auf einen freigegebenen Windows-Ordner kann nicht über das Internet oder über eine mobile Datenverbindung zugegriffen werden – das Smartphone muss mit dem WLAN verbunden sein.
+
+
+
+
+
+IP-Adresse ermitteln
+
+
+<p style=&quot;margin-left: 40px&quot;>
+Die Eingabeaufforderung öffnen, „ipconfig“ eingeben und die Eingabetaste drücken. Unter dem jeweiligen Netzwerkadapter gibt „Standardgateway“ die IP-Adresse des Routers an und „IPv4-Adresse“ die IP-Adresse des Computers.
+
+
+
+
+Details im SMB-Dialogfeld eingeben
+
+
+
+
+]]></string>
     <string name="share_limit">Es können nicht mehr als 100 Dateien geteilt werden</string>
     <string name="otg_access">Stammverzeichnis des OTG-Geräts wählen</string>
     <string name="information">Informationen</string>
@@ -501,7 +501,7 @@
     <string name="properties_copied_clipboard">in die Zwischenablage kopiert</string>
     <string name="contributors_1_summary">Übersetzung</string>
     <string name="contributors_2_summary">Symbol und Banner</string>
-    <string name="contributors_3_summary">Theme Engine</string>
+    <string name="contributors_3_summary">Design-Engine</string>
     <string name="contributors_4_summary">Schatten hinter FAB</string>
     <string name="contributors_5_summary">Farbübergang beim Wischen von Tabs</string>
     <string name="contributors_6_summary">FTP-Server</string>
@@ -519,7 +519,7 @@
     <string name="crypt_pref_master_password_title">Master-Passwort</string>
     <string name="crypt_pref_master_password_summary">Legen Sie ein Master-Passwort für die Verschlüsselung fest.\n         Lassen Sie das Feld leer um es zu entfernen.</string>
     <string name="crypt_pref_fingerprint_title">Fingerabdruck</string>
-    <string name="crypt_pref_fingerprint_summary">Verwenden Sie den Fingerabdruck bei der Authentifizierung</string>
+    <string name="crypt_pref_fingerprint_summary">Fingerabdruck zur Authentifizierung beim Verschlüsseln verwenden</string>
     <string name="crypt_fingerprint_no_permission">Fingerabdruck-Berechtigungen fehlen</string>
     <string name="crypt_fingerprint_not_enrolled">Kein Fingerabdruck vorhanden</string>
     <string name="crypt_fingerprint_no_security">Keine Displaysperre gefunden</string>
@@ -545,12 +545,12 @@
     <string name="edit_bookmark">Lesezeichen bearbeiten</string>
     <string name="question_delete_bookmark">Lesezeichen löschen\?</string>
 
-    <string name="cloud_error_plugin">Amaze Cloud-Plugin konnte nicht gefunden werden. Bitte laden Sie es aus dem Play Store herunter.</string>
+    <string name="cloud_error_plugin">Amaze Cloud-Plug-in wurde nicht gefunden. Bitte aus dem Play Store herunterladen.</string>
     <string name="cloud_error_failed_restart">Fehler beim Laden der Verbindung.\n         Bitte öffnen Sie Amaze Cloud einmal.</string>
     <string name="cloud_remove">Möchten Sie die Cloud-Verbindung entfernen\?</string>
     <string name="cloud_fail_authenticate">Authentifizierung fehlgeschlagen</string>
     <string name="cloud_share_copied">Teilbarer Link wurde in die Zwischenablage kopiert</string>
-    <string name="copy_low_memory">Speicher fast voll, bitte machen Sie etwas RAM frei</string>
+    <string name="copy_low_memory">Arbeitsspeicher wird knapp. Bitte etwas RAM freigeben</string>
     <string name="cloud_token_lost">Token verloren, bitte melden Sie sich erneut an</string>
     <string name="monofont">Monospace-Schriftart</string>
     <string name="showHeaders">Header anzeigen</string>
@@ -560,8 +560,8 @@
 	<string name="item">Objekt</string>
 	<string name="items">Elemente</string>
 	
-	<string name="byte_singular">byte</string>
-	<string name="bytes">bytes</string>
+	<string name="byte_singular">Byte</string>
+	<string name="bytes">Bytes</string>
     <!-- end of plurals -->
 
     <string name="no_name">Datei sollte einen Namen haben</string>
@@ -607,7 +607,7 @@
     <string name="ssh_connect_failed">Kann keine Verbindung herstellen zu %1$s:%2$d: %3$s</string>
     <string name="ssh_connect_failed_host_key_changed_title">WARNUNG: DIE ID DES ENTFERNTEN COMPUTERS HAT SICH VERÄNDERT!</string>
     <string name="ssh_connect_failed_host_key_changed_message">MÖGLICHERWEISE GEHT HIER ETWAS BÖSARTIGES VOR!\n\nJemand könnte die Verbindung gerade abhören (Man-in-the-Middle-Angriff)! Es ist auch möglich, dass der Hostschlüssel gerade geändert wurde. Der Fingerabdruck des vom entfernten Host gesendeten öffentlichen Schlüssels stimmt nicht mit dem in Amaze gespeicherten überein.\n\nBitte die Systemadministration kontaktieren oder eine neue Verbindung einrichten, um weiterhin eine Verbindung zum Server herzustellen.</string>
-    <string name="ssh_key_prompt_passphrase">Bitte geben Sie die Schlüsselpassphrase ein.</string>
+    <string name="ssh_key_prompt_passphrase">Bitte Schlüsselpassphrase eingeben.</string>
     <string name="add_shortcut_not_supported_by_launcher">Die Erstellung von Verknüpfungen wird von Ihrem Launcher nicht unterstützt.</string>
     
     <string name="select_color_config">Farbkonfiguration auswählen</string>
@@ -636,7 +636,7 @@
     <string name="no_obtainable_info">Es gibt keine Info zu dieser Datei</string>
     <string name="reopen_from_source">Klappt nicht, bitte erneut von letzter App aus öffnen</string>
     <string name="no_file_error">Etwas ist schief gelaufen, hier gibt es nichts zu öffnen</string>
-    <string name="file_too_long">Die Datei ist zu lang und kann nicht bearbeitet werden. Sie können jedoch die ersten %d Zeichen lesen</string>
+    <string name="file_too_long">Die Datei ist zu groß und kann nicht bearbeitet werden. Die ersten %d Zeichen können jedoch gelesen werden.</string>
     <string name="file_read_only">Die Datei wurde als nur lesend geöffnet.</string>
     <string name="got_it">Alles klar!</string>
     <string name="encrypt_file_save_as">Verschlüsselte Datei speichern unter …</string>
@@ -649,11 +649,11 @@
     <string name="encrypt_option_use_azecrypt_desc"><![CDATA[
         <p>Das Verschlüsselungsformat von Amaze basiert ebenfalls auf der AES-Verschlüsselung, kann im Gegensatz zum AESCrypt-Format jedoch nur auf diesem Gerät entschlüsselt werden. Zudem dürfen weder Amaze File Manager von diesem Gerät deinstalliert noch die Art der Bildschirmsperre geändert werden, da die verschlüsselte Datei sonst nicht wiederhergestellt werden kann.</p>
     ]]></string>
-    <string name="encrypt_file_must_end_with_aze">Verschlüsselte Dateien müssen \".aze\" als Dateierweiterung verwenden.</string>
-    <string name="encrypt_file_must_end_with_aes">Verschlüsselte Dateien müssen \".aes\" als Dateierweiterung verwenden.</string>
+    <string name="encrypt_file_must_end_with_aze">Verschlüsselte Dateien müssen „.aze“ als Dateiendung verwenden.</string>
+    <string name="encrypt_file_must_end_with_aes">Verschlüsselte Dateien müssen „.aes“ als Dateiendung verwenden.</string>
     <string name="error_aescrypt_decrypt_failed">\'%1$s\': \'%2$s\' kann nicht entschlüsselt werden</string>
     <string name="cannot_overwrite">Datei kann nicht überschrieben werden.</string>
-    <string name="saved_single_file">Datei als \'%s\' gespeichert.</string>
+    <string name="saved_single_file">Datei wurde unter „%s“ gespeichert.</string>
     <string name="saved_multi_files">%d Dateien gespeichert.</string>
     <string name="create_hidden_file_warn">Die erstellte Datei wird in der Dateiliste ausgeblendet.</string>
     <string name="grant_apkinstall_permission">App benötigt die Berechtigung zum Installieren von Apps um fortzufahren.</string>
@@ -662,7 +662,7 @@
     <string name="transfer_rate">Transferrate</string>
     <string name="unknown">unbekannt</string>
     <string name="multiple_invalid_archive_entries">Einige Dateien aus dem Archiv können nicht extrahiert werden. Das Archiv könnte beschädigt sein oder stammt von einer bösartigen Quelle.</string>
-    <string name="saf_otg_explanation">Aus Sicherheitsgründen wird nun das Dateisystem von Android selbst aufgerufen. Bitte wählen Sie das USB-Gerät aus der Liste auf der linken Seite.</string>
+    <string name="saf_otg_explanation">Aus Sicherheitsgründen wird nun zur Android-Dateiauswahl gewechselt. Bitte das USB-Gerät in der linken Liste auswählen.</string>
     <string name="donation_thanks">Vielen Dank für Ihre Spende. Das hält uns motiviert! (:</string>
     <string name="enable_marquee_filename">Lauftext für lange Dateinamen aktivieren</string>
     <string name="archive_password_prompt">Bitte geben Sie das Archivpasswort ein:</string>
@@ -726,7 +726,7 @@
     <string name="error_archive_cannot_extract">Kann Archiv-Eintrag \"%s\" nicht nach \"%s\" extrahieren.</string>
     <string name="drag_and_drop_preference">Drag and Drop Präferenz auswählen (Experimentell)</string>
     <string name="drag_to_move_copy">Berühren und wischen um Dateien zu verschieben oder zu kopieren</string>
-    <string name="drag_to_select">Berühren und wischen um Dateien auszuwählen</string>
+    <string name="drag_to_select">Berühren und ziehen, um Dateien auszuwählen</string>
     <string name="disable">Deaktivieren</string>
     <string name="choose_operation">Aktion für Durchführung auswählen</string>
     <string name="remember">Für nächstes mal merken</string>
@@ -738,8 +738,8 @@ Dies ist nur einmal erforderlich, bis beim nächsten Mal ein neuer Speicherort f
     <string name="android_data_prompt_saf_access_title">Zugriff auf SAF erlauben</string>
     <string name="ftp_preference_saf_filesystem_title">Älteres Dateisystem verwenden</string>
     <string name="ftp_preference_saf_filesystem">Auf neuen Android-Versionen aktivieren, für die Unterstützung zur Verwendung externer Speichergeräte</string>
-    <string name="ftp_server_fallback_path_reset_prompt">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt, da Sie zur Legacy-Dateisystemimplementierung zurückwechseln. Bitte wählen Sie über das Menü oben rechts einen neuen Pfad aus.</string>
-    <string name="ftp_server_reset_notify">Geteilter Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt</string>
+    <string name="ftp_server_fallback_path_reset_prompt">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt, da wieder auf den älteren Dateisystemzugriff gewechselt wird. Bei Bedarf bitte über das Menü oben rechts einen neuen Pfad auswählen.</string>
+    <string name="ftp_server_reset_notify">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt</string>
     <string name="ftp_server_root_unavailable">Sie wählen einen Pfad aus, der Root-Zugriff erfordert. Bitte aktivieren Sie in den Einstellungen den Root-Explorer, wenn Ihr Gerät gerootet ist.</string>
     <string name="ftp_server_root_filesystem_warning">Der gewählte Pfad erfordert Root-Zugriff, wodurch Lese- und Schreibvorgänge im gesamten Dateisystem des Geräts möglich werden. Dies ist gefährlich – unvorsichtige Fehler können das Gerät unbrauchbar machen!\n\nWirklich fortfahren?</string>
     <string name="ftp_server_ssl_cert_info_title">Informationen zum FTP-SSL-Zertifikat</string>
@@ -751,7 +751,7 @@ Dies ist nur einmal erforderlich, bis beim nächsten Mal ein neuer Speicherort f
     <string name="error_bad_archive_with_info">„%s“ ist ein beschädigtes Archiv.\nMeldung des Extraktors: „%s“</string>
     <string name="security_error">Datei konnte mit dieser App nicht geöffnet werden </string>
     <string name="cloud_drive_tooltip">Eine Verbindung mit Google Drive™ erstellen, um Dateien innerhalb Amaze File Manager zu verwalten.</string>
-    <string name="signin_with_google_title">Authentifizieren um Google Drive™ zu nutzen</string>
+    <string name="signin_with_google_title">Authentifizieren, um Google Drive™ zu verwenden</string>
     <string name="show_system_apps">System-Apps anzeigen</string>
     <string name="system_apps">System-Apps</string>
     <string name="select_inverse">Auswahl umkehren</string>
@@ -770,9 +770,9 @@ Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gew
         </html>
     ]]></string>
     <string name="user_apps">Benutzer-Apps</string>
-    <string name="appearance">Aussehen</string>
+    <string name="appearance">Darstellung</string>
     <string name="behavior">Verhalten</string>
-    <string name="appearance_summary">Thema, Farben und Aussehen des Dateimanagers anpassen</string>
+    <string name="appearance_summary">Design, Farben und Darstellung des Dateimanagers anpassen</string>
     <string name="ui_summary">Steuert, welche Informationen angezeigt werden, erlaubt das Anpassen von Seitenleiste und Oberfläche</string>
     <string name="behavior_summary">Ändern Sie Verhaltensweisen wie die erweiterte Suche und ob Dateien als neuer Task geöffnet werden sollen</string>
     <string name="security_summary">Passwort und Verschlüsselung festlegen</string>

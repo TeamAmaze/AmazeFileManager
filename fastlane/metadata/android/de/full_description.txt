@@ -1,6 +1,6 @@
 Einfacher und lässiger Dateimanager gemäß den Material-Design-Richtlinien.
 
-Merkmale:<br style="">
+Merkmale:
 
 - Grundlegende Funktionen wie Ausschneiden, Kopieren, Löschen, Komprimieren, Extrahieren
 - Mehrere Tabs zur Erhöhung der Produktivität
