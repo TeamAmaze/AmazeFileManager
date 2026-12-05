@@ -7,6 +7,7 @@ import android.os.Build.VERSION_CODES.P
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.amaze.filemanager.application.AppConfig
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
 import com.amaze.filemanager.filesystem.HybridFile
 import com.amaze.filemanager.shadows.ShadowMultiDex
@@ -204,4 +205,60 @@ class SimpleFileTest {
         assertFalse(file.exists(context))
         assertFalse(rawFile.exists())
     }
+
+
+    /**
+     * Test [HybridFile.toTrashBinFile] includes nested file bytes in directory metadata.
+     */
+    @Test
+    fun `test toTrashBinFile includes nested directory contents size`() {
+        val directory = tempFolder.newFolder("folder with spaces あいうえお")
+        File(directory, "first.bin").writeBytes(ByteArray(57))
+        val nestedDirectory = File(directory, "nested").apply { mkdir() }
+        File(nestedDirectory, "second.bin").writeBytes(ByteArray(4099))
+        File(nestedDirectory, "empty").mkdir()
+
+        val trashBinFile =
+            HybridFile(OpenMode.FILE, directory.absolutePath)
+                .toTrashBinFile(AppConfig.getInstance())
+
+        assertEquals(4156L, trashBinFile.sizeBytes)
+        assertTrue(trashBinFile.isDirectory)
+        assertEquals(directory.name, trashBinFile.fileName)
+        assertEquals(directory.absolutePath, trashBinFile.path)
+    }
+
+    /**
+     * Test [HybridFile.toTrashBinFile] records zero bytes for an empty directory.
+     */
+    @Test
+    fun `test toTrashBinFile of empty directory has zero size`() {
+        val directory = tempFolder.newFolder("empty")
+
+        val trashBinFile =
+            HybridFile(OpenMode.FILE, directory.absolutePath)
+                .toTrashBinFile(AppConfig.getInstance())
+
+        assertEquals(0L, trashBinFile.sizeBytes)
+        assertTrue(trashBinFile.isDirectory)
+    }
+
+    /**
+     * Test [HybridFile.toTrashBinFile] preserves regular file size, name, path and type.
+     */
+    @Test
+    fun `test toTrashBinFile preserves regular file metadata`() {
+        val file = tempFolder.newFile("file with spaces あいうえお.bin")
+        file.writeBytes(ByteArray(57))
+
+        val trashBinFile =
+            HybridFile(OpenMode.FILE, file.absolutePath)
+                .toTrashBinFile(AppConfig.getInstance())
+
+        assertEquals(57L, trashBinFile.sizeBytes)
+        assertFalse(trashBinFile.isDirectory)
+        assertEquals(file.name, trashBinFile.fileName)
+        assertEquals(file.absolutePath, trashBinFile.path)
+    }
+
 }

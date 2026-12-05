@@ -18,7 +18,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.amaze.filemanager.filesystem.ftp
+package com.amaze.filemanager.filesystem.hybridfile.ftp
 
 import android.os.Build.VERSION_CODES.P
 import android.os.Environment
@@ -30,7 +30,11 @@ import com.amaze.filemanager.fileoperations.filesystem.OpenMode
 import com.amaze.filemanager.filesystem.HybridFile
 import com.amaze.filemanager.filesystem.Operations
 import com.amaze.filemanager.filesystem.OperationsTest
+import com.amaze.filemanager.filesystem.ftp.FTPClientImpl
+import com.amaze.filemanager.filesystem.ftp.NetCopyClient
+import com.amaze.filemanager.filesystem.ftp.NetCopyClientConnectionPool
 import com.amaze.filemanager.filesystem.ftp.NetCopyClientConnectionPool.FTP_URI_PREFIX
+import com.amaze.filemanager.filesystem.ftp.NetCopyClientUtils
 import com.amaze.filemanager.filesystem.ssh.test.TestUtils
 import com.amaze.filemanager.shadows.ShadowMultiDex
 import com.amaze.filemanager.test.ShadowPasswordUtil
@@ -71,7 +75,7 @@ import java.util.concurrent.TimeUnit
 )
 @Suppress("StringLiteralDuplication")
 @Ignore
-open class FtpHybridFileTest {
+open class FtpFileTest {
     protected lateinit var tmpFile: File
     protected lateinit var hybridFile: HybridFile
     protected lateinit var ftpServer: FtpServer
