@@ -738,8 +738,8 @@ Dies ist nur einmal erforderlich, bis beim nächsten Mal ein neuer Speicherort f
     <string name="android_data_prompt_saf_access_title">Zugriff auf SAF erlauben</string>
     <string name="ftp_preference_saf_filesystem_title">Älteres Dateisystem verwenden</string>
     <string name="ftp_preference_saf_filesystem">Auf neuen Android-Versionen aktivieren, für die Unterstützung zur Verwendung externer Speichergeräte</string>
-    <string name="ftp_server_fallback_path_reset_prompt">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt, da Sie zur Legacy-Dateisystemimplementierung zurückwechseln. Bitte wählen Sie über das Menü oben rechts einen neuen Pfad aus.</string>
-    <string name="ftp_server_reset_notify">Geteilter Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt</string>
+    <string name="ftp_server_fallback_path_reset_prompt">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt, da wieder auf den älteren Dateisystemzugriff gewechselt wird. Bei Bedarf bitte über das Menü oben rechts einen neuen Pfad auswählen.</string>
+    <string name="ftp_server_reset_notify">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt</string>
     <string name="ftp_server_root_unavailable">Sie wählen einen Pfad aus, der Root-Zugriff erfordert. Bitte aktivieren Sie in den Einstellungen den Root-Explorer, wenn Ihr Gerät gerootet ist.</string>
     <string name="ftp_server_root_filesystem_warning">Der gewählte Pfad erfordert Root-Zugriff, wodurch Lese- und Schreibvorgänge im gesamten Dateisystem des Geräts möglich werden. Dies ist gefährlich – unvorsichtige Fehler können das Gerät unbrauchbar machen!\n\nWirklich fortfahren?</string>
     <string name="ftp_server_ssl_cert_info_title">Informationen zum FTP-SSL-Zertifikat</string>
