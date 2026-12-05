@@ -81,7 +81,7 @@
     <string name="dialog_restore_disclaimer">Sind Sie sicher, dass Sie die folgenden Elemente wiederherstellen möchten\?</string>
     <string name="dialog_delete_title">Bestätigen</string>
     <string name="deleting">Löschen</string>
-    <string name="question_set_path_as_home">Möchten Sie den aktuellen Pfad als Standard für dieses Tab setzen\?</string>
+    <string name="question_set_path_as_home">Soll der aktuelle Pfad als Startordner für diesen Tab festgelegt werden?</string>
     <string name="directorysort">Sortierungsmodus der Verzeichnisse</string>
     <string name="sort_by">Sortieren nach</string>
     <string name="sort_by_colon">Sortieren nach</string>
@@ -662,7 +662,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="transfer_rate">Transferrate</string>
     <string name="unknown">unbekannt</string>
     <string name="multiple_invalid_archive_entries">Einige Dateien aus dem Archiv können nicht extrahiert werden. Das Archiv könnte beschädigt sein oder stammt von einer bösartigen Quelle.</string>
-    <string name="saf_otg_explanation">Aus Sicherheitsgründen wird nun das Dateisystem von Android selbst aufgerufen. Bitte wählen Sie das USB-Gerät aus der Liste auf der linken Seite.</string>
+    <string name="saf_otg_explanation">Aus Sicherheitsgründen wird nun zur Android-Dateiauswahl gewechselt. Bitte das USB-Gerät in der linken Liste auswählen.</string>
     <string name="donation_thanks">Vielen Dank für Ihre Spende. Das hält uns motiviert! (:</string>
     <string name="enable_marquee_filename">Lauftext für lange Dateinamen aktivieren</string>
     <string name="archive_password_prompt">Bitte geben Sie das Archivpasswort ein:</string>
