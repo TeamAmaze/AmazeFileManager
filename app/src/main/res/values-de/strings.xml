@@ -519,7 +519,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="crypt_pref_master_password_title">Master-Passwort</string>
     <string name="crypt_pref_master_password_summary">Legen Sie ein Master-Passwort für die Verschlüsselung fest.\n         Lassen Sie das Feld leer um es zu entfernen.</string>
     <string name="crypt_pref_fingerprint_title">Fingerabdruck</string>
-    <string name="crypt_pref_fingerprint_summary">Verwenden Sie den Fingerabdruck bei der Authentifizierung</string>
+    <string name="crypt_pref_fingerprint_summary">Fingerabdruck zur Authentifizierung beim Verschlüsseln verwenden</string>
     <string name="crypt_fingerprint_no_permission">Fingerabdruck-Berechtigungen fehlen</string>
     <string name="crypt_fingerprint_not_enrolled">Kein Fingerabdruck vorhanden</string>
     <string name="crypt_fingerprint_no_security">Keine Displaysperre gefunden</string>
@@ -751,7 +751,7 @@ Dies ist nur einmal erforderlich, bis beim nächsten Mal ein neuer Speicherort f
     <string name="error_bad_archive_with_info">„%s“ ist ein beschädigtes Archiv.\nMeldung des Extraktors: „%s“</string>
     <string name="security_error">Datei konnte mit dieser App nicht geöffnet werden </string>
     <string name="cloud_drive_tooltip">Eine Verbindung mit Google Drive™ erstellen, um Dateien innerhalb Amaze File Manager zu verwalten.</string>
-    <string name="signin_with_google_title">Authentifizieren um Google Drive™ zu nutzen</string>
+    <string name="signin_with_google_title">Authentifizieren, um Google Drive™ zu verwenden</string>
     <string name="show_system_apps">System-Apps anzeigen</string>
     <string name="system_apps">System-Apps</string>
     <string name="select_inverse">Auswahl umkehren</string>
