@@ -770,9 +770,9 @@ Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gew
         </html>
     ]]></string>
     <string name="user_apps">Benutzer-Apps</string>
-    <string name="appearance">Aussehen</string>
+    <string name="appearance">Darstellung</string>
     <string name="behavior">Verhalten</string>
-    <string name="appearance_summary">Thema, Farben und Aussehen des Dateimanagers anpassen</string>
+    <string name="appearance_summary">Design, Farben und Darstellung des Dateimanagers anpassen</string>
     <string name="ui_summary">Steuert, welche Informationen angezeigt werden, erlaubt das Anpassen von Seitenleiste und Oberfläche</string>
     <string name="behavior_summary">Ändern Sie Verhaltensweisen wie die erweiterte Suche und ob Dateien als neuer Task geöffnet werden sollen</string>
     <string name="security_summary">Passwort und Verschlüsselung festlegen</string>
