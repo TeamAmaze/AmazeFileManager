@@ -74,8 +74,8 @@
     <string name="open_in_terminal">Im Terminal öffnen</string>
     <string name="yes">Ja</string>
     <string name="no">Nein</string>
-    <string name="dialog_delete_category_directories">VERZEICHNISSE</string>
-    <string name="dialog_delete_category_files">DATEIEN</string>
+    <string name="dialog_delete_category_directories">Verzeichnisse</string>
+    <string name="dialog_delete_category_files">Dateien</string>
     <string name="dialog_delete_disclaimer">Möchten Sie die folgenden Dateien wirklich endgültig löschen\?</string>
     <string name="dialog_delete_temporarily_disclaimer">Sind Sie sicher, dass Sie die folgenden Elemente löschen möchten\?</string>
     <string name="dialog_restore_disclaimer">Sind Sie sicher, dass Sie die folgenden Elemente wiederherstellen möchten\?</string>
@@ -86,7 +86,7 @@
     <string name="sort_by">Sortieren nach</string>
     <string name="sort_by_colon">Sortieren nach</string>
     <string name="sort_only_this">Nur diesen Ordner</string>
-    <string name="theme">Thema</string>
+    <string name="theme">Design</string>
     <string name="random">Zufälliger Skin</string>
     <string name="random_summary">Wählt beim Start eine zufällige Primärfarbe</string>
     <string name="colorize">Symbole einfärben</string>
@@ -501,7 +501,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="properties_copied_clipboard">in die Zwischenablage kopiert</string>
     <string name="contributors_1_summary">Übersetzung</string>
     <string name="contributors_2_summary">Symbol und Banner</string>
-    <string name="contributors_3_summary">Theme Engine</string>
+    <string name="contributors_3_summary">Design-Engine</string>
     <string name="contributors_4_summary">Schatten hinter FAB</string>
     <string name="contributors_5_summary">Farbübergang beim Wischen von Tabs</string>
     <string name="contributors_6_summary">FTP-Server</string>
@@ -653,7 +653,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="encrypt_file_must_end_with_aes">Verschlüsselte Dateien müssen „.aes“ als Dateiendung verwenden.</string>
     <string name="error_aescrypt_decrypt_failed">\'%1$s\': \'%2$s\' kann nicht entschlüsselt werden</string>
     <string name="cannot_overwrite">Datei kann nicht überschrieben werden.</string>
-    <string name="saved_single_file">Datei als \'%s\' gespeichert.</string>
+    <string name="saved_single_file">Datei wurde unter „%s“ gespeichert.</string>
     <string name="saved_multi_files">%d Dateien gespeichert.</string>
     <string name="create_hidden_file_warn">Die erstellte Datei wird in der Dateiliste ausgeblendet.</string>
     <string name="grant_apkinstall_permission">App benötigt die Berechtigung zum Installieren von Apps um fortzufahren.</string>
