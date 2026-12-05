@@ -88,7 +88,7 @@
     <string name="sort_only_this">Nur diesen Ordner</string>
     <string name="theme">Thema</string>
     <string name="random">Zufälliger Skin</string>
-    <string name="random_summary">Nimm zufälliges Thema beim Starten</string>
+    <string name="random_summary">Wählt beim Start eine zufällige Primärfarbe</string>
     <string name="colorize">Symbole einfärben</string>
     <string name="colorize_summary">Setzt ein paar andere Symbolfarben als das Farbthema.</string>
     <string name="home">Startseite</string>
@@ -238,7 +238,7 @@
     <string name="primary_color_title">Primärfarbe</string>
     <string name="primary_color_summary">Farbe für große Elemente des linken Tabs setzen</string>
     <string name="accent_color_title">Akzentfarbe</string>
-    <string name="accent_color_summary">Setze Farbe des FAB und anderer kleiner UI Elemente</string>
+    <string name="accent_color_summary">Farbe für den Aktionsbutton und andere kleine Elemente festlegen</string>
     <string name="icon_color_title">Farbe der Icons</string>
     <string name="icon_color_summary">Icon-Farbe setzen</string>
     <string name="choose_color">Farbe auswählen</string>
@@ -327,7 +327,7 @@
     <string name="translate_summary">Amaze in Ihre Sprache übersetzen</string>
     <string name="paypal_copy_message">PayPal-ID in die Zwischenablage kopiert</string>
     <string name="smb_search_network_required">Für die Gerätesuche ist eine Verbindung mit einem lokalen Netzwerk erforderlich. Eine Hostadresse kann manuell eingegeben werden.</string>
-    <string name="searching_devices">Suche nach Geräten</string>
+    <string name="searching_devices">Geräte werden gesucht</string>
     <string name="smb_manual_enter_host">Hostname manuell eingeben</string>
     <string name="bookmark_lost">Lesezeichen nicht gefunden, wird neu erstellt …</string>
 
@@ -560,8 +560,8 @@ Details im SMB-Dialogfeld eingeben
 	<string name="item">Objekt</string>
 	<string name="items">Elemente</string>
 	
-	<string name="byte_singular">byte</string>
-	<string name="bytes">bytes</string>
+	<string name="byte_singular">Byte</string>
+	<string name="bytes">Bytes</string>
     <!-- end of plurals -->
 
     <string name="no_name">Datei sollte einen Namen haben</string>
@@ -726,7 +726,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="error_archive_cannot_extract">Kann Archiv-Eintrag \"%s\" nicht nach \"%s\" extrahieren.</string>
     <string name="drag_and_drop_preference">Drag and Drop Präferenz auswählen (Experimentell)</string>
     <string name="drag_to_move_copy">Berühren und wischen um Dateien zu verschieben oder zu kopieren</string>
-    <string name="drag_to_select">Berühren und wischen um Dateien auszuwählen</string>
+    <string name="drag_to_select">Berühren und ziehen, um Dateien auszuwählen</string>
     <string name="disable">Deaktivieren</string>
     <string name="choose_operation">Aktion für Durchführung auswählen</string>
     <string name="remember">Für nächstes mal merken</string>
