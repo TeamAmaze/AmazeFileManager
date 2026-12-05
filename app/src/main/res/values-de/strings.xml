@@ -545,12 +545,12 @@ Details im SMB-Dialogfeld eingeben
     <string name="edit_bookmark">Lesezeichen bearbeiten</string>
     <string name="question_delete_bookmark">Lesezeichen löschen\?</string>
 
-    <string name="cloud_error_plugin">Amaze Cloud-Plugin konnte nicht gefunden werden. Bitte laden Sie es aus dem Play Store herunter.</string>
+    <string name="cloud_error_plugin">Amaze Cloud-Plug-in wurde nicht gefunden. Bitte aus dem Play Store herunterladen.</string>
     <string name="cloud_error_failed_restart">Fehler beim Laden der Verbindung.\n         Bitte öffnen Sie Amaze Cloud einmal.</string>
     <string name="cloud_remove">Möchten Sie die Cloud-Verbindung entfernen\?</string>
     <string name="cloud_fail_authenticate">Authentifizierung fehlgeschlagen</string>
     <string name="cloud_share_copied">Teilbarer Link wurde in die Zwischenablage kopiert</string>
-    <string name="copy_low_memory">Speicher fast voll, bitte machen Sie etwas RAM frei</string>
+    <string name="copy_low_memory">Arbeitsspeicher wird knapp. Bitte etwas RAM freigeben</string>
     <string name="cloud_token_lost">Token verloren, bitte melden Sie sich erneut an</string>
     <string name="monofont">Monospace-Schriftart</string>
     <string name="showHeaders">Header anzeigen</string>
@@ -636,7 +636,7 @@ Details im SMB-Dialogfeld eingeben
     <string name="no_obtainable_info">Es gibt keine Info zu dieser Datei</string>
     <string name="reopen_from_source">Klappt nicht, bitte erneut von letzter App aus öffnen</string>
     <string name="no_file_error">Etwas ist schief gelaufen, hier gibt es nichts zu öffnen</string>
-    <string name="file_too_long">Die Datei ist zu lang und kann nicht bearbeitet werden. Sie können jedoch die ersten %d Zeichen lesen</string>
+    <string name="file_too_long">Die Datei ist zu groß und kann nicht bearbeitet werden. Die ersten %d Zeichen können jedoch gelesen werden.</string>
     <string name="file_read_only">Die Datei wurde als nur lesend geöffnet.</string>
     <string name="got_it">Alles klar!</string>
     <string name="encrypt_file_save_as">Verschlüsselte Datei speichern unter …</string>
