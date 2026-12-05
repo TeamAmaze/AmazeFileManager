@@ -112,7 +112,7 @@ public class FileUtils {
   public static long folderSize(File directory, OnProgressUpdate<Long> updateState) {
     long length = 0;
     try {
-      for (File file : directory.listFiles()) {
+      for (File file : directory.listFiles()) { // TODO this throws an NPE
         if (file.isFile()) length += file.length();
         else
           length +=
