@@ -1,0 +1,12 @@
+comments:
+  UndocumentedPublicFunction:
+    active: true
+    excludes:
+      - '**/test/**'
+      - '**/androidTest/**'
+      - '**/commonTest/**'
+      - '**/testFdroid/**'
+      - '**/testPlay/**'
+      - '**/testPlayRelease/**'
+      - '**/*Test.java'
+      - '**/*Test.kt'
