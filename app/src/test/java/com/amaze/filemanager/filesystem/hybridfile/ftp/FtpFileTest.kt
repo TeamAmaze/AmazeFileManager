@@ -194,13 +194,16 @@ open class FtpFileTest {
             AppConfig.getInstance(),
             false,
             object : OperationsTest.AbstractErrorCallback() {
-                override fun done(file: HybridFile?, b: Boolean) {
+                override fun done(
+                    file: HybridFile?,
+                    b: Boolean,
+                ) {
                     assertTrue(true == file?.exists())
                     assertEquals(newFile.path, file?.path)
                     assertNotNull(file?.ftpFile)
                     latch.countDown()
                 }
-            }
+            },
         )
         latch.await()
     }
@@ -222,13 +225,16 @@ open class FtpFileTest {
             AppConfig.getInstance(),
             false,
             object : OperationsTest.AbstractErrorCallback() {
-                override fun done(file: HybridFile?, b: Boolean) {
+                override fun done(
+                    file: HybridFile?,
+                    b: Boolean,
+                ) {
                     assertTrue(true == file?.exists())
                     assertEquals(oldFile.path, file?.path)
                     assertNotNull(file?.ftpFile)
                     latch.countDown()
                 }
-            }
+            },
         )
         latch.await()
         latch = CountDownLatch(1)
@@ -238,7 +244,10 @@ open class FtpFileTest {
             false,
             AppConfig.getInstance(),
             object : OperationsTest.AbstractErrorCallback() {
-                override fun done(file: HybridFile?, b: Boolean) {
+                override fun done(
+                    file: HybridFile?,
+                    b: Boolean,
+                ) {
                     assertTrue(true == file?.exists())
                     assertFalse(oldFile.exists())
                     assertTrue(newFile.exists())
@@ -246,7 +255,7 @@ open class FtpFileTest {
                     assertNotNull(file?.ftpFile)
                     latch.countDown()
                 }
-            }
+            },
         )
         latch.await()
     }
@@ -261,10 +270,11 @@ open class FtpFileTest {
     @Ignore("Test doesn't pass") // TODO
     fun testFileIO() {
         val randomBytes = Random(System.currentTimeMillis()).nextBytes(32)
-        val f = HybridFile(
-            OpenMode.FTP,
-            "$ftpUrl/${tmpFile.name}"
-        )
+        val f =
+            HybridFile(
+                OpenMode.FTP,
+                "$ftpUrl/${tmpFile.name}",
+            )
         f.getOutputStream(AppConfig.getInstance())?.run {
             ByteArrayInputStream(randomBytes).copyTo(this)
             this.close()

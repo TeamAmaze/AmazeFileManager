@@ -1,9 +1,29 @@
+/*
+ * Copyright (C) 2014-2026 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>,
+ * Emmanuel Messulam<emmanuelbendavid@gmail.com>, Raymond Lai <airwave209gt at gmail.com> and Contributors.
+ *
+ * This file is part of Amaze File Manager.
+ *
+ * Amaze File Manager is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 package com.amaze.filemanager.filesystem.hybridfile
 
 import android.content.Context
-import android.os.Build.VERSION_CODES.R
 import android.os.Build.VERSION_CODES.M
 import android.os.Build.VERSION_CODES.P
+import android.os.Build.VERSION_CODES.R
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -35,14 +55,12 @@ import kotlin.time.Duration.Companion.minutes
 @RunWith(AndroidJUnit4::class)
 @Config(shadows = [ShadowMultiDex::class], sdk = [M, P, R])
 class SimpleFileTest {
-
     @Before
     fun runIoSchedulerSynchronously() {
         // Force the scheduler to run, needed for async hash functions
         RxJavaPlugins.setIoSchedulerHandler { Schedulers.trampoline() }
         RxJavaPlugins.setErrorHandler { }
     }
-
 
     @get:Rule
     val tempFolder = TemporaryFolder()
@@ -51,7 +69,7 @@ class SimpleFileTest {
     fun `test properties`() {
         val size = 57
         val fileNameNoExtension = "first"
-        val fileName = "${fileNameNoExtension}.bin"
+        val fileName = "$fileNameNoExtension.bin"
         val content = ByteArray(size)
 
         val context = ApplicationProvider.getApplicationContext<Context>()
@@ -103,8 +121,6 @@ class SimpleFileTest {
         shadowOf(Looper.getMainLooper()).idle()
 
         assertEquals(contentSha256, sha256)
-
-
     }
 
     // TODO test input and output streams
@@ -206,7 +222,6 @@ class SimpleFileTest {
         assertFalse(rawFile.exists())
     }
 
-
     /**
      * Test [HybridFile.toTrashBinFile] includes nested file bytes in directory metadata.
      */
@@ -260,5 +275,4 @@ class SimpleFileTest {
         assertEquals(file.name, trashBinFile.fileName)
         assertEquals(file.absolutePath, trashBinFile.path)
     }
-
 }
