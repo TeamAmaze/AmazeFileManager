@@ -107,7 +107,7 @@ class SimpleFileTest {
         lateinit var md5: String
         file.getMd5Checksum(context, { hash ->
             md5 = hash
-            return@getMd5Checksum null
+            null
         })
         shadowOf(Looper.getMainLooper()).idle()
 
@@ -116,7 +116,7 @@ class SimpleFileTest {
         lateinit var sha256: String
         file.getSha256Checksum(context, { hash ->
             sha256 = hash
-            return@getSha256Checksum null
+            null
         })
         shadowOf(Looper.getMainLooper()).idle()
 
@@ -127,8 +127,8 @@ class SimpleFileTest {
 
     @Test
     fun `test edit last modified time`() {
-        val SIZE = 57
-        val FILE_NAME = "first.bin"
+        val SIZE = 20
+        val FILE_NAME = "first.txt"
 
         val parentFolder = tempFolder.newFolder()
         val rawFile = File(parentFolder, FILE_NAME)
@@ -146,8 +146,8 @@ class SimpleFileTest {
 
     @Test
     fun `test traditional delete`() {
-        val SIZE = 57
-        val FILE_NAME = "first.bin"
+        val SIZE = 100
+        val FILE_NAME = "first.md"
 
         val context = ApplicationProvider.getApplicationContext<Context>()
 
@@ -168,8 +168,8 @@ class SimpleFileTest {
     @Test
     @Ignore("Test doesn't pass") // TODO
     fun `test bin delete restore`() {
-        val SIZE = 57
-        val FILE_NAME = "first.bin"
+        val SIZE = 50
+        val FILE_NAME = "text.file"
 
         val context = ApplicationProvider.getApplicationContext<Context>()
 
@@ -196,8 +196,8 @@ class SimpleFileTest {
     @Test
     @Ignore("Test doesn't pass") // TODO
     fun `test permanent bin delete`() {
-        val SIZE = 57
-        val FILE_NAME = "first.bin"
+        val SIZE = 25
+        val FILE_NAME = "first.zip"
 
         val context = ApplicationProvider.getApplicationContext<Context>()
 
