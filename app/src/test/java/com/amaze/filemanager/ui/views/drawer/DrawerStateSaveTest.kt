@@ -20,6 +20,7 @@
 
 package com.amaze.filemanager.ui.views.drawer
 
+import android.os.Bundle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.amaze.filemanager.ui.activities.AbstractMainActivityTestBase
 import com.amaze.filemanager.ui.activities.MainActivity
@@ -40,7 +41,7 @@ class DrawerStateSaveTest : AbstractMainActivityTestBase() {
         pendingTransaction.isAccessible = true
         pendingTransaction.set(drawer, activity.supportFragmentManager.beginTransaction())
 
-        controller.saveInstanceState()
+        controller.saveInstanceState(Bundle())
         drawer.onDrawerClosed()
 
         assertNull(pendingTransaction.get(drawer))
