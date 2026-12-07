@@ -857,10 +857,8 @@ public class FileUtils {
     String date = "";
     String[] array = line.split(" +");
     if (array.length < 6) return null;
+    if (!TextUtils.isEmpty(array[0]) && array[0].indexOf('?') > -1) return null;
     for (String anArray : array) {
-      if (!TextUtils.isEmpty(anArray) && anArray.indexOf('?') > -1) {
-        return null;
-      }
       if (anArray.contains("->") && array[0].startsWith("l")) {
         linked = true;
         break;
