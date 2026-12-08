@@ -30,9 +30,7 @@ import com.amaze.filemanager.fileoperations.filesystem.root.NativeOperations
 import com.amaze.filemanager.filesystem.HybridFileParcelable
 import com.amaze.filemanager.filesystem.RootHelper
 import com.amaze.filemanager.filesystem.files.FileUtils
-import com.amaze.filemanager.filesystem.root.RootCommandBackend.SHIZUKU
 import com.amaze.filemanager.filesystem.root.base.IRootCommand
-import com.amaze.filemanager.filesystem.root.base.RootCommandExecutor
 import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
@@ -145,7 +143,7 @@ object ListFilesCommand : IRootCommand() {
                 log.info("Using stat for list parsing")
                 Pair(
                     first =
-                        runShellCommandToList(command).map {
+                        runShellCommandToListAllowPartialOutput(command, isStat = true).map {
                             it.replace(appendedPath, "")
                         },
                     second = enforceLegacyFileListing,
@@ -154,9 +152,10 @@ object ListFilesCommand : IRootCommand() {
                 log.info("Using ls for list parsing")
                 Pair(
                     first =
-                        runShellCommandToList(
+                        runShellCommandToListAllowPartialOutput(
                             "ls -l " + (if (showHidden) "-a " else "") +
                                 "\"$sanitizedPath\"",
+                            isStat = false,
                         ),
                     second =
                         if (retryWithLs) {
@@ -169,10 +168,7 @@ object ListFilesCommand : IRootCommand() {
         } catch (invalidCommand: ShellCommandInvalidException) {
             log.warn("Command not found - ${invalidCommand.message}")
             return if (retryWithLs) {
-                if (RootCommandExecutor.selectedBackend() == SHIZUKU) {
-                    throw invalidCommand
-                }
-                Pair(first = emptyList(), second = true)
+                throw invalidCommand
             } else {
                 executeRootCommand(path, showHidden, true)
             }

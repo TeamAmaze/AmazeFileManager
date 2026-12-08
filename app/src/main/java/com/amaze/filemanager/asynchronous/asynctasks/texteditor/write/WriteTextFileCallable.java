@@ -29,6 +29,7 @@ import java.util.Objects;
 import java.util.concurrent.Callable;
 
 import com.amaze.filemanager.application.AppConfig;
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException;
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException;
 import com.amaze.filemanager.fileoperations.exceptions.StreamNotFoundException;
 import com.amaze.filemanager.filesystem.EditableFileAbstraction;
@@ -75,6 +76,7 @@ public class WriteTextFileCallable implements Callable<Unit> {
       throws IOException,
           StreamNotFoundException,
           ShellNotRunningException,
+          ShellCommandInvalidException,
           IllegalArgumentException {
     OutputStream outputStream;
     File destFile = null;
@@ -118,7 +120,7 @@ public class WriteTextFileCallable implements Callable<Unit> {
 
     if (cachedFile != null && cachedFile.exists() && destFile != null) {
       // cat cache content to original file and delete cache file
-      ConcatenateFileCommand.INSTANCE.concatenateFile(cachedFile.getPath(), destFile.getPath());
+      ConcatenateFileCommand.INSTANCE.concatenateFile(cachedFile, destFile);
       cachedFile.delete();
     }
     return Unit.INSTANCE;
