@@ -22,6 +22,7 @@ package com.amaze.filemanager.filesystem.root.base
 
 import androidx.preference.PreferenceManager
 import com.amaze.filemanager.application.AppConfig
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
 import com.amaze.filemanager.filesystem.root.RootCommandBackend
 import com.amaze.filemanager.filesystem.root.shizuku.ShizukuRootRuntime
@@ -73,7 +74,7 @@ internal object RootCommandExecutor {
             shizukuRunner = ShizukuRootRuntime::execute,
         )
 
-    @Throws(ShellNotRunningException::class)
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
     fun run(
         command: String,
         requiresRoot: Boolean = false,

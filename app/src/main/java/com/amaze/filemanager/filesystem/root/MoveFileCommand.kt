@@ -20,9 +20,11 @@
 
 package com.amaze.filemanager.filesystem.root
 
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
 import com.amaze.filemanager.filesystem.RootHelper
 import com.amaze.filemanager.filesystem.root.base.IRootCommand
+import java.io.File
 
 object MoveFileCommand : IRootCommand() {
     /**
@@ -30,17 +32,17 @@ object MoveFileCommand : IRootCommand() {
      * @param path source path
      * @param destination
      */
-    @Throws(ShellNotRunningException::class)
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
     fun moveFile(
         path: String,
         destination: String,
     ) {
-        // remounting destination as rw
-        val mountPoint = MountPathCommand.mountPath(destination, MountPathCommand.READ_WRITE)
         val command =
             "mv \"${RootHelper.getCommandLineString(path)}\"" +
                 " \"${RootHelper.getCommandLineString(destination)}\""
-        runShellCommandToList(command)
-        mountPoint?.let { MountPathCommand.mountPath(it, MountPathCommand.READ_ONLY) }
+        runShellCommandToListWithMountReadWrite(
+            command,
+            File(destination).parent ?: "/",
+        )
     }
 }

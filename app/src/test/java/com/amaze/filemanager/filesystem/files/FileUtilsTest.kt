@@ -487,6 +487,16 @@ class FileUtilsTest {
         TimeZone.setDefault(systemTz)
     }
 
+    @Test
+    fun testParseNamePreservesQuestionMarkInFilename() {
+        val lsLine = "-rw-r--r-- 1 root root 10 2026-12-09 15:30 report?.txt"
+
+        val result = FileUtils.parseName(lsLine, false)
+
+        assertNotNull(result)
+        assertEquals("report?.txt", result?.name)
+    }
+
     /**
      * Test [FileUtils.parseName]
      */

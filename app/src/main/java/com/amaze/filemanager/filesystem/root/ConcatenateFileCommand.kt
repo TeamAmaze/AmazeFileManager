@@ -20,24 +20,25 @@
 
 package com.amaze.filemanager.filesystem.root
 
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
 import com.amaze.filemanager.filesystem.RootHelper
 import com.amaze.filemanager.filesystem.root.base.IRootCommand
+import java.io.File
 
 object ConcatenateFileCommand : IRootCommand() {
     /**
      * Concatenates (cat) file data to destination
      */
-    @Throws(ShellNotRunningException::class)
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
     fun concatenateFile(
-        sourcePath: String,
-        destinationPath: String,
+        sourceFile: File,
+        destinationFile: File,
     ) {
-        val mountPoint = MountPathCommand.mountPath(destinationPath, MountPathCommand.READ_WRITE)
-        runShellCommandToList(
-            "cat \"${RootHelper.getCommandLineString(sourcePath)}\"" +
-                " > \"${RootHelper.getCommandLineString(destinationPath)}\"",
+        runShellCommandToListWithMountReadWrite(
+            "cat \"${RootHelper.getCommandLineString(sourceFile.absolutePath)}\"" +
+                " > \"${RootHelper.getCommandLineString(destinationFile.absolutePath)}\"",
+            requireNotNull(destinationFile.parentFile).absolutePath,
         )
-        mountPoint?.let { MountPathCommand.mountPath(it, MountPathCommand.READ_ONLY) }
     }
 }

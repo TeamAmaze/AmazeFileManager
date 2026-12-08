@@ -20,11 +20,75 @@
 
 package com.amaze.filemanager.filesystem.root.base
 
+import android.util.Log
+import com.amaze.filemanager.BuildConfig
 import com.amaze.filemanager.exceptions.ShellCommandInvalidException
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
+import com.amaze.filemanager.filesystem.files.FileUtils
+import com.amaze.filemanager.filesystem.root.MountPathCommand
 import com.topjohnwu.superuser.Shell.Result
 
 open class IRootCommand {
+    companion object {
+        private const val TAG = "IRootCommand"
+    }
+
+    /**
+     * Runs the command with mount filesystem to readwrite before execution, and mount it back to
+     * readonly after execution, no matter execution succeeded or not.
+     */
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
+    fun runShellCommandToListWithMountReadWrite(
+        cmd: String,
+        targetDir: String,
+        requiresRoot: Boolean = false,
+    ): List<String> {
+        val mountPoint =
+            MountPathCommand.mountPath(targetDir, MountPathCommand.READ_WRITE)
+        try {
+            return runShellCommandToList(cmd, requiresRoot)
+        } finally {
+            mountPoint?.let {
+                try {
+                    MountPathCommand.mountPath(it, MountPathCommand.READ_ONLY)
+                } catch (exception: ShellNotRunningException) {
+                    if (BuildConfig.DEBUG) {
+                        Log.e(TAG, "Failed to restore read-only mount: $it", exception)
+                    }
+                } catch (exception: ShellCommandInvalidException) {
+                    if (BuildConfig.DEBUG) {
+                        Log.e(TAG, "Failed to restore read-only mount: $it", exception)
+                    }
+                }
+            }
+        }
+    }
+
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
+    fun runShellCommandToListAllowPartialOutput(
+        cmd: String,
+        requiresRoot: Boolean = false,
+        isStat: Boolean = false,
+    ): List<String> {
+        val selectedBackend = RootCommandExecutor.selectedBackend()
+        val commandResult = RootCommandExecutor.run(cmd, requiresRoot, selectedBackend)
+        val lines = commandResult.out
+        if (hasRootCommandFailure(selectedBackend, commandResult.code)) {
+            val usableLines =
+                lines.filter { line ->
+                    FileUtils.parseName(line, isStat) != null
+                }
+            if (usableLines.isEmpty()) {
+                throw ShellCommandInvalidException(
+                    "$cmd , error code - ${commandResult.code}",
+                    commandResult.code,
+                )
+            }
+            return usableLines
+        }
+        return lines
+    }
+
     /**
      * Runs the command and stores output in a list using the selected root command backend.
      *

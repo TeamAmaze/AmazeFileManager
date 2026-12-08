@@ -110,6 +110,34 @@ class ListFilesCommandTest {
         every {
             ListFilesCommand.runShellCommandToList("stat -c '%A %h %G %U %B %Y %N' *")
         } answers { statRootLines }
+        every {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput(
+                "ls -l \"/bin\"",
+                false,
+                false,
+            )
+        } answers { lsLines }
+        every {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput(
+                "ls -l \"/\"",
+                false,
+                false,
+            )
+        } answers { lsRootLines }
+        every {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput(
+                "stat -c '%A %h %G %U %B %Y %N' /bin/*",
+                false,
+                true,
+            )
+        } answers { statLines }
+        every {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput(
+                "stat -c '%A %h %G %U %B %Y %N' *",
+                false,
+                true,
+            )
+        } answers { statRootLines }
     }
 
     /**
