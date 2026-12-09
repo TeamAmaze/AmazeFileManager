@@ -18,7 +18,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.amaze.filemanager.filesystem.ftp
+package com.amaze.filemanager.filesystem.hybridfile.ftp
 
 import android.os.Build.VERSION_CODES.P
 import android.os.Environment
@@ -30,7 +30,11 @@ import com.amaze.filemanager.fileoperations.filesystem.OpenMode
 import com.amaze.filemanager.filesystem.HybridFile
 import com.amaze.filemanager.filesystem.Operations
 import com.amaze.filemanager.filesystem.OperationsTest
+import com.amaze.filemanager.filesystem.ftp.FTPClientImpl
+import com.amaze.filemanager.filesystem.ftp.NetCopyClient
+import com.amaze.filemanager.filesystem.ftp.NetCopyClientConnectionPool
 import com.amaze.filemanager.filesystem.ftp.NetCopyClientConnectionPool.FTP_URI_PREFIX
+import com.amaze.filemanager.filesystem.ftp.NetCopyClientUtils
 import com.amaze.filemanager.filesystem.ssh.test.TestUtils
 import com.amaze.filemanager.shadows.ShadowMultiDex
 import com.amaze.filemanager.test.ShadowPasswordUtil
@@ -47,7 +51,9 @@ import org.apache.ftpserver.usermanager.impl.BaseUser
 import org.apache.ftpserver.usermanager.impl.WritePermission
 import org.awaitility.Awaitility.await
 import org.junit.After
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -56,6 +62,7 @@ import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import java.io.ByteArrayInputStream
 import java.io.File
 import java.net.InetAddress.getLoopbackAddress
 import java.net.InetSocketAddress
@@ -63,6 +70,7 @@ import java.net.Socket
 import java.net.SocketException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlin.random.Random
 
 @RunWith(AndroidJUnit4::class)
 @Config(
@@ -71,7 +79,7 @@ import java.util.concurrent.TimeUnit
 )
 @Suppress("StringLiteralDuplication")
 @Ignore
-open class FtpHybridFileTest {
+open class FtpFileTest {
     protected lateinit var tmpFile: File
     protected lateinit var hybridFile: HybridFile
     protected lateinit var ftpServer: FtpServer
@@ -157,118 +165,128 @@ open class FtpHybridFileTest {
         NetCopyClientConnectionPool.shutdown()
     }
 
-//    /**
-//     * Test list files
-//     *
-//     * @see HybridFile.forEachChildrenFile
-//     * @see HybridFile.listFiles
-//     */
-//    @Test
-//    @FlakyTest()
-//    fun testListFile() {
-//        val files = hybridFile.listFiles(AppConfig.getInstance(), false)
-//        assertEquals(FtpServiceAndroidFileSystemIntegrationTest.directories.size, files.size)
-//    }
-//
-//    /**
-//     * Test create file
-//     *
-//     * @see Operations.mkfile
-//     */
-//    @Test
-//    @FlakyTest()
-//    fun testMkFile() {
-//        val newFile = HybridFile(OpenMode.FTP, "$ftpUrl/${tmpFile.name}")
-//        val latch = CountDownLatch(1)
-//        Operations.mkfile(
-//            hybridFile,
-//            newFile,
-//            AppConfig.getInstance(),
-//            false,
-//            object : OperationsTest.AbstractErrorCallback() {
-//                override fun done(file: HybridFile?, b: Boolean) {
-//                    assertTrue(true == file?.exists())
-//                    assertEquals(newFile.path, file?.path)
-//                    assertNotNull(file?.ftpFile)
-//                    latch.countDown()
-//                }
-//            }
-//        )
-//        latch.await()
-//    }
-//
-//    /**
-//     * Test rename file
-//     *
-//     * @see Operations.rename
-//     */
-//    @Test
-//    @FlakyTest()
-//    fun testRenameFile() {
-//        val oldFile = HybridFile(OpenMode.FTP, "$ftpUrl/${tmpFile.name}")
-//        val newFile = HybridFile(OpenMode.FTP, "$ftpUrl/${tmpFile.name}-new")
-//        var latch = CountDownLatch(1)
-//        Operations.mkfile(
-//            hybridFile,
-//            oldFile,
-//            AppConfig.getInstance(),
-//            false,
-//            object : OperationsTest.AbstractErrorCallback() {
-//                override fun done(file: HybridFile?, b: Boolean) {
-//                    assertTrue(true == file?.exists())
-//                    assertEquals(oldFile.path, file?.path)
-//                    assertNotNull(file?.ftpFile)
-//                    latch.countDown()
-//                }
-//            }
-//        )
-//        latch.await()
-//        latch = CountDownLatch(1)
-//        Operations.rename(
-//            oldFile,
-//            newFile,
-//            false,
-//            AppConfig.getInstance(),
-//            object : OperationsTest.AbstractErrorCallback() {
-//                override fun done(file: HybridFile?, b: Boolean) {
-//                    assertTrue(true == file?.exists())
-//                    assertFalse(oldFile.exists())
-//                    assertTrue(newFile.exists())
-//                    assertEquals(newFile.path, file?.path)
-//                    assertNotNull(file?.ftpFile)
-//                    latch.countDown()
-//                }
-//            }
-//        )
-//        latch.await()
-//    }
-//
-//    /**
-//     * Test file I/O.
-//     *
-//     * @see HybridFile.getOutputStream
-//     * @see HybridFile.getInputStream
-//     */
-//    @Test
-//    @FlakyTest()
-//    fun testFileIO() {
-//        val randomBytes = Random(System.currentTimeMillis()).nextBytes(32)
-//        val f = HybridFile(
-//            OpenMode.FTP,
-//            "$ftpUrl/${tmpFile.name}"
-//        )
-//        f.getOutputStream(AppConfig.getInstance())?.run {
-//            ByteArrayInputStream(randomBytes).copyTo(this)
-//            this.close()
-//        } ?: fail("Unable to get OutputStream")
-//        await().atMost(10, TimeUnit.SECONDS).until {
-//            randomBytes.size.toLong() == f.length(AppConfig.getInstance())
-//        }
-//        f.getInputStream(AppConfig.getInstance())?.run {
-//            val verify = this.readBytes()
-//            assertArrayEquals(randomBytes, verify)
-//        } ?: fail("Unable to get InputStream")
-//    }
+    /**
+     * Test list files
+     *
+     * @see HybridFile.forEachChildrenFile
+     * @see HybridFile.listFiles
+     */
+    @Test
+    @Ignore("Test doesn't pass") // TODO
+    fun testListFile() {
+        val files = hybridFile.listFiles(AppConfig.getInstance(), false)
+        assertEquals(FtpServiceAndroidFileSystemIntegrationTest.directories.size, files.size)
+    }
+
+    /**
+     * Test create file
+     *
+     * @see Operations.mkfile
+     */
+    @Test
+    @Ignore("Test doesn't pass") // TODO
+    fun testMkFile() {
+        val newFile = HybridFile(OpenMode.FTP, "$ftpUrl/${tmpFile.name}")
+        val latch = CountDownLatch(1)
+        Operations.mkfile(
+            hybridFile,
+            newFile,
+            AppConfig.getInstance(),
+            false,
+            object : OperationsTest.AbstractErrorCallback() {
+                override fun done(
+                    file: HybridFile?,
+                    b: Boolean,
+                ) {
+                    assertTrue(true == file?.exists())
+                    assertEquals(newFile.path, file?.path)
+                    assertNotNull(file?.ftpFile)
+                    latch.countDown()
+                }
+            },
+        )
+        latch.await()
+    }
+
+    /**
+     * Test rename file
+     *
+     * @see Operations.rename
+     */
+    @Test
+    @Ignore("Test doesn't pass") // TODO
+    fun testRenameFile() {
+        val oldFile = HybridFile(OpenMode.FTP, "$ftpUrl/${tmpFile.name}")
+        val newFile = HybridFile(OpenMode.FTP, "$ftpUrl/${tmpFile.name}-new")
+        var latch = CountDownLatch(1)
+        Operations.mkfile(
+            hybridFile,
+            oldFile,
+            AppConfig.getInstance(),
+            false,
+            object : OperationsTest.AbstractErrorCallback() {
+                override fun done(
+                    file: HybridFile?,
+                    b: Boolean,
+                ) {
+                    assertTrue(true == file?.exists())
+                    assertEquals(oldFile.path, file?.path)
+                    assertNotNull(file?.ftpFile)
+                    latch.countDown()
+                }
+            },
+        )
+        latch.await()
+        latch = CountDownLatch(1)
+        Operations.rename(
+            oldFile,
+            newFile,
+            false,
+            AppConfig.getInstance(),
+            object : OperationsTest.AbstractErrorCallback() {
+                override fun done(
+                    file: HybridFile?,
+                    b: Boolean,
+                ) {
+                    assertTrue(true == file?.exists())
+                    assertFalse(oldFile.exists())
+                    assertTrue(newFile.exists())
+                    assertEquals(newFile.path, file?.path)
+                    assertNotNull(file?.ftpFile)
+                    latch.countDown()
+                }
+            },
+        )
+        latch.await()
+    }
+
+    /**
+     * Test file I/O.
+     *
+     * @see HybridFile.getOutputStream
+     * @see HybridFile.getInputStream
+     */
+    @Test
+    @Ignore("Test doesn't pass") // TODO
+    fun testFileIO() {
+        val randomBytes = Random(System.currentTimeMillis()).nextBytes(32)
+        val f =
+            HybridFile(
+                OpenMode.FTP,
+                "$ftpUrl/${tmpFile.name}",
+            )
+        f.getOutputStream(AppConfig.getInstance())?.run {
+            ByteArrayInputStream(randomBytes).copyTo(this)
+            this.close()
+        } ?: fail("Unable to get OutputStream")
+        await().atMost(10, TimeUnit.SECONDS).until {
+            randomBytes.size.toLong() == f.length(AppConfig.getInstance())
+        }
+        f.getInputStream(AppConfig.getInstance())?.run {
+            val verify = this.readBytes()
+            assertArrayEquals(randomBytes, verify)
+        } ?: fail("Unable to get InputStream")
+    }
 
     /**
      * Test create dir.

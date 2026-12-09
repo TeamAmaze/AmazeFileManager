@@ -1589,6 +1589,7 @@ public class HybridFile {
   }
 
   public void restoreFromBin(Context context) {
+    // TODO this function should return a success boolean
     List<TrashBinFile> trashBinFiles = Collections.singletonList(this.toTrashBinFile(context));
     TrashBin trashBin = AppConfig.getInstance().getTrashBinInstance();
     if (trashBin != null) {
@@ -1641,11 +1642,7 @@ public class HybridFile {
     return isDelete.get();
   }
 
-  /**
-   * Returns the name of file excluding it's extension If no extension is found then whole file name
-   * is returned
-   */
-  public String getNameString(Context context) {
+  public String getNameNoExtension(Context context) {
     String fileName = getName(context);
 
     int extensionStartIndex = fileName.lastIndexOf(".");
@@ -1707,6 +1704,7 @@ public class HybridFile {
    * @param doShowDialog should show confirmation dialog (in case of deeplink)
    */
   public void openFile(MainActivity activity, boolean doShowDialog) {
+    // TODO Move UI code out of HybridFile
     if (doShowDialog) {
       AtomicReference<String> md5 = new AtomicReference<>(activity.getString(R.string.calculating));
       AtomicReference<String> sha256 =
@@ -1912,6 +1910,8 @@ public class HybridFile {
   }
 
   private byte[] createChecksum(Context context) throws Exception {
+    // TODO this does the same thing as getMd5Checksum
+
     InputStream fis = getInputStream(context);
 
     byte[] buffer = new byte[8192];

@@ -18,8 +18,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.amaze.filemanager.filesystem.ftp
+package com.amaze.filemanager.filesystem.hybridfile.ftp
 
+import com.amaze.filemanager.filesystem.ftp.NetCopyClientUtils
 import com.amaze.filemanager.filesystem.ssh.test.TestUtils
 import org.apache.ftpserver.FtpServerFactory
 import org.junit.Ignore
@@ -28,7 +29,7 @@ import org.junit.Ignore
  * Test [HybridFile] FTP protocol over secure connection handling with anonymous logins.
  */
 @Ignore
-class FtpsHybridFileAnonymousLoginTest : FtpsHybridFileTest() {
+class FtpsFileAnonymousLoginTest : FtpsFileTest() {
     override val ftpPort: Int
         get() = PORT
     override val ftpUrl: String
@@ -44,7 +45,7 @@ class FtpsHybridFileAnonymousLoginTest : FtpsHybridFileTest() {
     override fun saveConnectionSettings() = TestUtils.saveFtpConnectionSettings("", "", certInfo, PORT)
 
     override fun createFtpServerFactory(): FtpServerFactory =
-        FtpHybridFileAnonymousLoginTest.createAnonymousFtpServerFactory().also {
+        FtpAnonymousLoginTest.createAnonymousFtpServerFactory().also {
             it.addListener(
                 "default",
                 createDefaultFtpServerListener(),
