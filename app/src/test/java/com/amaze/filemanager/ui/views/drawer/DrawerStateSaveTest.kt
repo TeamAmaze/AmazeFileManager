@@ -31,6 +31,7 @@ import org.robolectric.Robolectric
 
 @RunWith(AndroidJUnit4::class)
 class DrawerStateSaveTest : AbstractMainActivityTestBase() {
+    /** A pending drawer transaction must be dropped once the activity state is saved. */
     @Test
     fun drawerClosedAfterStateSaveDoesNotCommitPendingTransaction() {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
