@@ -64,6 +64,11 @@ open class IRootCommand {
         }
     }
 
+    /**
+     * Run specified shell command and filter the output lines where it contains filenames.
+     *
+     * Used by [com.amaze.filemanager.filesystem.root.ListFilesCommand].
+     */
     @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
     fun runShellCommandToListAllowPartialOutput(
         cmd: String,

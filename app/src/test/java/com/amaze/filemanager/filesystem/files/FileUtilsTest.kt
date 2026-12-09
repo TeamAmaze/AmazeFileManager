@@ -487,6 +487,11 @@ class FileUtilsTest {
         TimeZone.setDefault(systemTz)
     }
 
+    /**
+     * Tests [FileUtils.parseName] for filenames with question mark in them.
+     *
+     * Rarely happens, just in case.
+     */
     @Test
     fun testParseNamePreservesQuestionMarkInFilename() {
         val lsLine = "-rw-r--r-- 1 root root 10 2026-12-09 15:30 report?.txt"
