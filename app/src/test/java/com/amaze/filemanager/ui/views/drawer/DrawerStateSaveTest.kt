@@ -20,6 +20,10 @@
 
 package com.amaze.filemanager.ui.views.drawer
 
+import android.os.Build.VERSION_CODES
+import android.os.Build.VERSION_CODES.M
+import android.os.Build.VERSION_CODES.P
+import android.os.Build.VERSION_CODES.R
 import android.os.Bundle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.amaze.filemanager.ui.activities.AbstractMainActivityTestBase
@@ -28,8 +32,10 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
+import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
+@Config(sdk = [M, P, R])
 class DrawerStateSaveTest : AbstractMainActivityTestBase() {
     /** A pending drawer transaction must be dropped once the activity state is saved. */
     @Test
