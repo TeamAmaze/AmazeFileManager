@@ -20,7 +20,6 @@
 
 package com.amaze.filemanager.ui.views.drawer
 
-import android.os.Build.VERSION_CODES
 import android.os.Build.VERSION_CODES.M
 import android.os.Build.VERSION_CODES.P
 import android.os.Build.VERSION_CODES.R
