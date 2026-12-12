@@ -669,9 +669,9 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="saf_otg_explanation">Aus Sicherheitsgründen wird nun zur Android-Dateiauswahl gewechselt. Bitte das USB-Gerät in der linken Liste auswählen.</string>
     <string name="donation_thanks">Vielen Dank für die Spende – das motiviert uns sehr! (:</string>
     <string name="enable_marquee_filename">Lauftext für lange Dateinamen aktivieren</string>
-    <string name="archive_password_prompt">Bitte geben Sie das Archivpasswort ein:</string>
-    <string name="cannot_extract_archive">Kann Archiv \"%s\":%s nicht extrahieren</string>
-    <string name="archive_unsupported_or_corrupt">Das Archiv \"%s\" kann nicht geöffnet werden. Entweder können wir das Archiv nicht öffnen oder das Archiv wurde beschädigt.</string>
+    <string name="archive_password_prompt">Bitte Archivpasswort eingeben:</string>
+    <string name="cannot_extract_archive">Archiv „%s“ konnte nicht extrahiert werden: %s</string>
+    <string name="archive_unsupported_or_corrupt">Archiv „%s“ kann nicht geöffnet werden. Entweder kann das Archiv nicht gelesen werden oder es ist beschädigt.</string>
     <string name="close">Schließen</string>
     <string name="bookmark_exists">Lesezeichen existiert</string>
     <string name="hide_media">Vor Media-Browser verstecken</string>
@@ -687,14 +687,14 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="storage_sd_card">SD-Karte</string>
     <string name="choose_folder">Diesen Ordner wählen</string>
     <string name="some_files_failed_invalid_operation">Einige Dateien sind wegen einer ungültigen Aktion fehlgeschlagen</string>
-    <string name="ftp_server_prompt_connect_to_network">Verbinden Sie sich mit einem Netzwerk oder aktivieren Sie den AP</string>
+    <string name="ftp_server_prompt_connect_to_network">Mit einem Netzwerk verbinden oder Hotspot aktivieren</string>
     <string name="ftp_server_open_settings">Einstellungen öffnen</string>
     <string name="move">Verschieben</string>
     <string name="select_save_location">Ort zum Speichern auswählen</string>
     <string name="scp_default_path">Standardpfad (optional)</string>
 
     <!-- error activity -->
-    <string name="sorry_string">Entschuldigung. Das sollte nicht passieren.</string>
+    <string name="sorry_string">Entschuldigung, das hätte nicht passieren dürfen.</string>
     <string name="error_report_button_text">Diesen Fehler per E-Mail melden</string>
     <string name="error_report_button_telegram">Diesen Fehler per Telegram melden</string>
     <string name="copy_for_github">Formatierten Bericht kopieren</string>
