@@ -58,13 +58,13 @@
     <string name="enterzipname">Zip-Namen eingeben</string>
     <string name="no_app_found">Keine App zum Öffnen dieser Datei gefunden</string>
     <string name="copying">Kopieren</string>
-    <string name="moving">Verschieben</string>
+    <string name="moving">Wird verschoben</string>
     <string name="file">Datei</string>
     <string name="folder">Ordner</string>
     <string name="newfolder">Neuer Ordner</string>
     <string name="entername">Namen eingeben</string>
     <string name="extracting">Wird extrahiert</string>
-    <string name="stopping">Stoppen</string>
+    <string name="stopping">Wird gestoppt</string>
     <string name="open_parent">Übergeordnetes Verzeichnis öffnen</string>
     <string name="open_with">Öffnen mit</string>
     <string name="share">Teilen</string>
@@ -538,7 +538,7 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="sidebar_preferences">Seitenleiste</string>
     <string name="sidebar_quick_access_title">Schnellzugriff in der Seitenleiste</string>
     <string name="show_quick_access_pref_title">Schnellzugriffe anzeigen</string>
-    <string name="show_quick_access_pref">Schnellzugriff</string>
+    <string name="show_quick_access_pref">Schnellzugriffe</string>
     <string name="directory">Verzeichnis</string>
 
     <string name="sidebar_bookmarks_title">Lesezeichenleiste</string>
