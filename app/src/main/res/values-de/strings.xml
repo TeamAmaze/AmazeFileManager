@@ -443,19 +443,19 @@ Details im SMB-Dialogfeld eingeben
     <string name="moved">verschoben</string>
     <string name="copy_complete">Kopiervorgang abgeschlossen</string>
     <string name="waiting_title">Warten</string>
-    <string name="waiting_content">Warte auf Abschluss des Vorgangs</string>
+    <string name="waiting_content">Auf Abschluss des Vorgangs wird gewartet</string>
     <string name="extract_complete">Dekomprimierung abgeschlossen</string>
     <string name="compression_complete">Komprimierung abgeschlossen</string>
-    <string name="compressing">Komprimiere</string>
+    <string name="compressing">Wird komprimiert</string>
     <string name="cancelled">Abgebrochen</string>
     <!-- reference to - 'Written #bytes out of #bytes' in process viewer -->
     <string name="written">Geschrieben</string>
     <string name="out_of">von</string>
     <!-- reference to - 'Processing file # of #' in process viewer -->
     <string name="of">von</string>
-    <string name="processing_file">Verarbeite Datei</string>
+    <string name="processing_file">Datei wird verarbeitet</string>
     <string name="current_speed">Aktuelle Geschwindigkeit</string>
-    <string name="smb_launch_error">Kopiere diese Datei in den Gerätespeicher, um sie zu öffnen</string>
+    <string name="smb_launch_error">Diese Datei muss zum Öffnen in den Speicher kopiert werden</string>
     <string name="error_file_not_found">Fehler: Datei nicht gefunden</string>
     <string name="error_io">E/A-Fehler</string>
     <string name="error_file_too_large">Fehler: Datei zu groß</string>
@@ -473,14 +473,14 @@ Details im SMB-Dialogfeld eingeben
     <string name="cloud_connection">Cloud-Verknüpfung</string>
     <string name="cloud_connection_new">Neue Cloud-Verknüpfung</string>
     <string name="cloud_dropbox">Dropbox</string>
-    <string name="cloud_drive">Google Drive&amp;#8482;</string>
+    <string name="cloud_drive">Google Drive™</string>
     <string name="cloud_onedrive">OneDrive</string>
     <string name="cloud_box">Box</string>
-    <string name="cloud_get">Suche nach Cloud Plugins</string>
+    <string name="cloud_get">Cloud-Plug-in herunterladen</string>
     <!-- Reference to 'email address can't be empty' or 'Invalid e-mail address' -->
 
     <string name="no_applications">Keine Anwendungen</string>
-    <string name="ftp_path">Geteilter Pfad</string>
+    <string name="ftp_path">Freigegebener Pfad</string>
     <string name="ftp_path_hint">Pfad zum root Verzeichnis teilen</string>
     <string name="change">Ändern</string>
     <string name="unknown_error">Hoppla! Leider ist etwas schiefgegangen.</string>
