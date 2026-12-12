@@ -624,7 +624,7 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="password_no_match">Passwörter stimmen nicht überein</string>
     <string name="deselect_all">Alles abwählen</string>
     <string name="filename">Dateiname</string>
-    <string name="compress_file_suggest_zip_extension">Es wird empfohlen \".zip\" als Dateierweiterung zu verwenden.</string>
+    <string name="compress_file_suggest_zip_extension">Es wird empfohlen, „.zip“ als Dateiendung zu verwenden.</string>
     <string name="about_amaze">Dateimanager im Material Design für Android</string>
     <string name="license">Lizenz</string>
     <string name="libraries">Bibliotheken</string>
