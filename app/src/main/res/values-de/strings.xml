@@ -579,26 +579,26 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="go">Los</string>
     <string name="advanced">Fortgeschritten</string>
     <string name="typeable_paths_title">Benutzerdefinierte Pfade</string>
-    <string name="typeable_paths_summary">Tippen Sie lange auf die Pfadleiste, um einen benutzerspezifischen Pfad anzugeben</string>
+    <string name="typeable_paths_summary">Pfadleiste lang drücken, um einen eigenen Pfad einzugeben</string>
     <string name="send_email_to">Eine E-Mail senden an</string>
 
     <string name="text_editor">Einstellungen für den Texteditor</string>
     <string name="preference_newstack_title">Dateien als neue Aufgabe öffnen</string>
-    <string name="preference_newstack_summary">Erlaubt es Ihnen, Dateien in verschiedenen Aufgaben zu öffnen. Greifen Sie über die Anzeige des letzten Bildschirms des Systems zu.</string>
+    <string name="preference_newstack_summary">Ermöglicht das Öffnen von Dateien in separaten Aufgaben. Zugriff erfolgt über die Systemübersicht der zuletzt verwendeten Apps.</string>
     <string name="developers">Entwickler</string>
-    <string name="no_bitcoin_app">Bitte installieren Sie eine Bitcoin-Wallet-App</string>
+    <string name="no_bitcoin_app">Bitte eine Bitcoin-Wallet-App installieren</string>
     <string name="channel_name_normal">Amaze-Benachrichtigungen</string>
     <string name="channel_description_normal">Benachrichtigungen von Amaze Dateimanager </string>
     <string name="channel_name_ftp">Amaze FTP-Server</string>
     <string name="channel_description_ftp">Benachrichtigungen für den Amaze Dateimanager FTP-Server</string>
 
     <string name="processing">Wird verarbeitet …</string>
-    <string name="failed_no_connection">Dateien konnten nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung.</string>
+    <string name="failed_no_connection">Dateien konnten nicht geladen werden. Bitte die Verbindung überprüfen. </string>
 
-    <string name="update">AKTUALISIERUNG</string>
+    <string name="update">AKTUALISIEREN</string>
 	<string name="scp_connection">SCP/SFTP-Verbindung</string>
     <string name="ftp_connection">FTP-Verbindung</string>
-    <string name="ftps_connection">FTP per SSL-Verbindung</string>
+    <string name="ftps_connection">FTP über SSL-Verbindung</string>
     <string name="ftps_enable_explicit_tls">Explizites TLS</string>
     <string name="scp_port">Port</string>
     <string name="ssh_host_key_verification_prompt">Die Authentizität von Host „%1$s“ kann nicht festgestellt werden.\n\nDer Fingerabdruck des %2$s-Schlüssels lautet %3$s.\n\nBitte auf „Ja“ tippen, um die Identität zu bestätigen; andernfalls auf „Nein“ tippen.</string>
@@ -608,11 +608,11 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="password_unchanged">(unverändert)</string>
     <string name="ssh_authentication_failure_password">Anmeldung fehlgeschlagen: Benutzername oder Passwort ungültig.</string>
     <string name="ssh_authentication_failure_key">Anmeldung fehlgeschlagen: Benutzername oder Privater Schlüssel ungültig.</string>
-    <string name="ssh_connect_failed">Kann keine Verbindung herstellen zu %1$s:%2$d: %3$s</string>
+    <string name="ssh_connect_failed">Verbindung mit %1$s:%2$d fehlgeschlagen: %3$s</string>
     <string name="ssh_connect_failed_host_key_changed_title">WARNUNG: DIE ID DES ENTFERNTEN COMPUTERS HAT SICH VERÄNDERT!</string>
     <string name="ssh_connect_failed_host_key_changed_message">MÖGLICHERWEISE GEHT HIER ETWAS BÖSARTIGES VOR!\n\nJemand könnte die Verbindung gerade abhören (Man-in-the-Middle-Angriff)! Es ist auch möglich, dass der Hostschlüssel gerade geändert wurde. Der Fingerabdruck des vom entfernten Host gesendeten öffentlichen Schlüssels stimmt nicht mit dem in Amaze gespeicherten überein.\n\nBitte die Systemadministration kontaktieren oder eine neue Verbindung einrichten, um weiterhin eine Verbindung zum Server herzustellen.</string>
     <string name="ssh_key_prompt_passphrase">Bitte Schlüsselpassphrase eingeben.</string>
-    <string name="add_shortcut_not_supported_by_launcher">Die Erstellung von Verknüpfungen wird von Ihrem Launcher nicht unterstützt.</string>
+    <string name="add_shortcut_not_supported_by_launcher">Das Erstellen von Verknüpfungen wird vom verwendeten Launcher nicht unterstützt.</string>
     
     <string name="select_color_config">Farbkonfiguration auswählen</string>
     <string name="customize">Anpassen</string>
@@ -621,7 +621,7 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="orange">Orange</string>
     <string name="blue">Blau</string>
     <string name="green">Grün</string>
-    <string name="password_no_match">Passwort stimmt nicht überein</string>
+    <string name="password_no_match">Passwörter stimmen nicht überein</string>
     <string name="deselect_all">Alles abwählen</string>
     <string name="filename">Dateiname</string>
     <string name="compress_file_suggest_zip_extension">Es wird empfohlen \".zip\" als Dateierweiterung zu verwenden.</string>
