@@ -72,6 +72,10 @@ object PreferencesConstants {
     // behavior_prefs.xml
     const val PREFERENCE_ROOT_LEGACY_LISTING = "legacyListing"
     const val PREFERENCE_ROOTMODE = "rootmode"
+    const val PREFERENCE_ROOT_COMMAND_BACKEND = "root_command_backend"
+    const val PREFERENCE_ROOT_COMMAND_BACKEND_DEFAULT = "libsu"
+    const val PREFERENCE_SHIZUKU_STATUS = "shizuku_status"
+    const val PREFERENCE_SHIZUKU_CONNECT = "shizuku_connect"
     const val PREFERENCE_CHANGEPATHS = "typeablepaths"
     const val PREFERENCE_SAVED_PATHS = "savepaths"
     const val PREFERENCE_ZIP_EXTRACT_PATH = "extractpath"

@@ -53,7 +53,14 @@ object ListFilesCommand : IRootCommand() {
         if (root && FileUtils.isRunningAboveStorage(path)) {
             // we're rooted and we're trying to load file with superuser
             // we're at the root directories, superuser is required!
-            val result = executeRootCommand(path, showHidden)
+            val result =
+                try {
+                    executeRootCommand(path, showHidden)
+                } catch (exception: ShellNotRunningException) {
+                    throw RootCommandFailureException(exception)
+                } catch (exception: ShellCommandInvalidException) {
+                    throw RootCommandFailureException(exception)
+                }
             result.first.forEach {
                 if (!it.contains("Permission denied")) {
                     parseStringForHybridFile(
@@ -98,7 +105,7 @@ object ListFilesCommand : IRootCommand() {
      * executes list files root command directory and return each line item
      * returns pair with first denoting the result array and second if run with ls (true) or stat (false)
      */
-    @Throws(ShellNotRunningException::class)
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
     fun executeRootCommand(
         path: String,
         showHidden: Boolean,
@@ -136,7 +143,7 @@ object ListFilesCommand : IRootCommand() {
                 log.info("Using stat for list parsing")
                 Pair(
                     first =
-                        runShellCommandToList(command).map {
+                        runShellCommandToListAllowPartialOutput(command, isStat = true).map {
                             it.replace(appendedPath, "")
                         },
                     second = enforceLegacyFileListing,
@@ -145,9 +152,10 @@ object ListFilesCommand : IRootCommand() {
                 log.info("Using ls for list parsing")
                 Pair(
                     first =
-                        runShellCommandToList(
+                        runShellCommandToListAllowPartialOutput(
                             "ls -l " + (if (showHidden) "-a " else "") +
                                 "\"$sanitizedPath\"",
+                            isStat = false,
                         ),
                     second =
                         if (retryWithLs) {
@@ -160,13 +168,13 @@ object ListFilesCommand : IRootCommand() {
         } catch (invalidCommand: ShellCommandInvalidException) {
             log.warn("Command not found - ${invalidCommand.message}")
             return if (retryWithLs) {
-                Pair(first = emptyList(), second = true)
+                throw invalidCommand
             } else {
                 executeRootCommand(path, showHidden, true)
             }
         } catch (exception: ShellNotRunningException) {
             log.warn("failed to execute root command", exception)
-            return Pair(first = emptyList(), second = false)
+            throw exception
         }
     }
 

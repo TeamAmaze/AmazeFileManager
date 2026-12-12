@@ -30,6 +30,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.amaze.filemanager.R;
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException;
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException;
 import com.amaze.filemanager.filesystem.root.CopyFilesCommand;
 import com.amaze.filemanager.ui.activities.superclasses.ThemedActivity;
@@ -124,7 +125,7 @@ public class DatabaseViewerActivity extends ThemedActivity {
                   CopyFilesCommand.INSTANCE.copyFiles(
                       pathFile.getPath(), new File(file1.getPath(), file.getName()).getPath());
                   pathFile = new File(file1.getPath(), file.getName());
-                } catch (ShellNotRunningException e) {
+                } catch (ShellNotRunningException | ShellCommandInvalidException e) {
                   LOG.warn("failed to copy file while showing database file", e);
                 }
                 delete = true;

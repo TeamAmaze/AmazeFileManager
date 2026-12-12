@@ -106,6 +106,7 @@ import com.amaze.filemanager.filesystem.RootHelper;
 import com.amaze.filemanager.filesystem.files.FileUtils;
 import com.amaze.filemanager.filesystem.ftp.NetCopyClientConnectionPool;
 import com.amaze.filemanager.filesystem.ftp.NetCopyConnectionInfo;
+import com.amaze.filemanager.filesystem.root.RootCommandBackend;
 import com.amaze.filemanager.filesystem.ssh.SshClientUtils;
 import com.amaze.filemanager.ui.ExtensionsKt;
 import com.amaze.filemanager.ui.activities.superclasses.PermissionsActivity;
@@ -164,6 +165,7 @@ import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.database.Cursor;
 import android.graphics.Color;
@@ -202,6 +204,7 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.loader.app.LoaderManager;
 import androidx.loader.content.CursorLoader;
 import androidx.loader.content.Loader;
+import androidx.preference.PreferenceManager;
 
 import io.reactivex.Completable;
 import io.reactivex.CompletableObserver;
@@ -229,6 +232,17 @@ public class MainActivity extends PermissionsActivity
   public static final String TAG_ASYNC_HELPER = "async_helper";
 
   private DataUtils dataUtils;
+  private boolean interactiveShellInitialized;
+  private final SharedPreferences.OnSharedPreferenceChangeListener rootBackendPreferenceListener =
+      (sharedPreferences, key) -> {
+        if (PreferencesConstants.PREFERENCE_ROOT_COMMAND_BACKEND.equals(key)) {
+          if (isRootExplorer() && isLibsuRootBackendSelected()) {
+            initializeInteractiveShell();
+          } else {
+            closeInteractiveShell();
+          }
+        }
+      };
 
   public String path = "";
   public boolean mReturnIntent = false;
@@ -359,6 +373,8 @@ public class MainActivity extends PermissionsActivity
     }
 
     initialisePreferences();
+    PreferenceManager.getDefaultSharedPreferences(this)
+        .registerOnSharedPreferenceChangeListener(rootBackendPreferenceListener);
     initializeInteractiveShell();
 
     dataUtils.registerOnDataChangedListener(new SaveOnDataUtilsChange(drawer));
@@ -781,12 +797,22 @@ public class MainActivity extends PermissionsActivity
 
   /** Initializes an interactive shell, which will stay throughout the app lifecycle. */
   private void initializeInteractiveShell() {
-    if (isRootExplorer()) {
+    if (isRootExplorer() && isLibsuRootBackendSelected() && !interactiveShellInitialized) {
       // Enable mount-master flag when invoking su command, to force su run in the global mount
       // namespace. See https://github.com/topjohnwu/libsu/issues/75
       Shell.setDefaultBuilder(Shell.Builder.create().setFlags(Shell.FLAG_MOUNT_MASTER));
       Shell.getShell();
+      interactiveShellInitialized = true;
     }
+  }
+
+  private boolean isLibsuRootBackendSelected() {
+    String backend =
+        PreferenceManager.getDefaultSharedPreferences(this)
+            .getString(
+                PreferencesConstants.PREFERENCE_ROOT_COMMAND_BACKEND,
+                PreferencesConstants.PREFERENCE_ROOT_COMMAND_BACKEND_DEFAULT);
+    return RootCommandBackend.fromPreference(backend) == RootCommandBackend.LIBSU;
   }
 
   /**
@@ -1513,6 +1539,8 @@ public class MainActivity extends PermissionsActivity
 
   @Override
   protected void onDestroy() {
+    PreferenceManager.getDefaultSharedPreferences(this)
+        .unregisterOnSharedPreferenceChangeListener(rootBackendPreferenceListener);
     super.onDestroy();
     // TODO: 6/5/2017 Android may choose to not call this method before destruction
     // TODO: https://developer.android.com/reference/android/app/Activity.html#onDestroy%28%29
@@ -1525,7 +1553,8 @@ public class MainActivity extends PermissionsActivity
 
   /** Closes the interactive shell and threads associated */
   private void closeInteractiveShell() {
-    if (isRootExplorer()) {
+    if (interactiveShellInitialized) {
+      interactiveShellInitialized = false;
       // close interactive shell
       try {
         Shell.getShell().close();

@@ -454,6 +454,20 @@ class FileUtilsTest {
     }
 
     /**
+     * Test [FileUtils.parseName] for invalid strings.
+     *
+     * Such lines are seen when using Amaze with Shizuku.
+     */
+    @Test
+    fun testParseStringForInvalidLines() {
+        val line = "-?????????   ? ?      ?             ?                ? invalid"
+        var result = FileUtils.parseName(line, false)
+        assertNull(result)
+        result = FileUtils.parseName(line, true)
+        assertNull(result)
+    }
+
+    /**
      * Test [FileUtils.parseName] for special cases
      */
     @Test
@@ -467,10 +481,25 @@ class FileUtilsTest {
 
         val result = FileUtils.parseName(lsLine, false)
         assertNotNull(result)
-        assertEquals("acct", result.name)
-        assertEquals("drwxr-xr-x", result.permission)
-        assertTrue(result.isDirectory)
+        assertEquals("acct", result?.name)
+        assertEquals("drwxr-xr-x", result?.permission)
+        assertTrue(true == result?.isDirectory)
         TimeZone.setDefault(systemTz)
+    }
+
+    /**
+     * Tests [FileUtils.parseName] for filenames with question mark in them.
+     *
+     * Rarely happens, just in case.
+     */
+    @Test
+    fun testParseNamePreservesQuestionMarkInFilename() {
+        val lsLine = "-rw-r--r-- 1 root root 10 2026-12-09 15:30 report?.txt"
+
+        val result = FileUtils.parseName(lsLine, false)
+
+        assertNotNull(result)
+        assertEquals("report?.txt", result?.name)
     }
 
     /**
@@ -514,13 +543,13 @@ class FileUtilsTest {
             val result2 = FileUtils.parseName(statLines[index].replace("('|`)".toRegex(), ""), true)
             assertEquals(
                 "Parse error at index $index.\n lsLines=[$s]\n statLines=[${statLines[index]}]\n",
-                result1.name,
-                result2.name,
+                result1?.name,
+                result2?.name,
             )
             assertEquals(
                 "Parse error at index $index.\n lsLines=[$s]\n statLines=[${statLines[index]}]\n",
-                result1.path,
-                result2.path,
+                result1?.path,
+                result2?.path,
             )
         }
 
