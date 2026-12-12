@@ -536,7 +536,7 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="authenticate_password">Passwort eingeben</string>
 
     <string name="sidebar_preferences">Seitenleiste</string>
-    <string name="sidebar_quick_access_title">Seitenleiste Schnellzugriff</string>
+    <string name="sidebar_quick_access_title">Schnellzugriff in der Seitenleiste</string>
     <string name="show_quick_access_pref_title">Schnellzugriffe anzeigen</string>
     <string name="show_quick_access_pref">Schnellzugriff</string>
     <string name="directory">Verzeichnis</string>
@@ -549,12 +549,13 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="question_delete_bookmark">Lesezeichen löschen\?</string>
 
     <string name="cloud_error_plugin">Amaze Cloud-Plug-in wurde nicht gefunden. Bitte aus dem Play Store herunterladen.</string>
-    <string name="cloud_error_failed_restart">Fehler beim Laden der Verbindung.\n         Bitte öffnen Sie Amaze Cloud einmal.</string>
-    <string name="cloud_remove">Möchten Sie die Cloud-Verbindung entfernen\?</string>
+    <string name="cloud_error_failed_restart">Verbindung konnte nicht geladen werden.
+        Bitte Amaze Cloud einmal öffnen.</string>
+    <string name="cloud_remove">Soll die Cloud-Verbindung entfernt werden?</string>
     <string name="cloud_fail_authenticate">Authentifizierung fehlgeschlagen</string>
     <string name="cloud_share_copied">Teilbarer Link wurde in die Zwischenablage kopiert</string>
     <string name="copy_low_memory">Arbeitsspeicher wird knapp. Bitte etwas RAM freigeben</string>
-    <string name="cloud_token_lost">Token verloren, bitte melden Sie sich erneut an</string>
+    <string name="cloud_token_lost">Token verloren. Bitte erneut anmelden.</string>
     <string name="monofont">Monospace-Schriftart</string>
     <string name="showHeaders">Header anzeigen</string>
 	
@@ -567,7 +568,7 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
 	<string name="bytes">Bytes</string>
     <!-- end of plurals -->
 
-    <string name="no_name">Datei sollte einen Namen haben</string>
+    <string name="no_name">Die Datei muss einen Namen haben</string>
     <string name="add_item">Element hinzufügen</string>
     <string name="failed_smb_decrypt_path">SMB-Verbindung fehlgeschlagen</string>
     <string name="failed_cloud_new_connection">Hinzufügen neuer Cloud-Verbindung fehlgeschlagen</string>
