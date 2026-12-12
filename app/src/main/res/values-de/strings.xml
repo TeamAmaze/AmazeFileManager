@@ -265,7 +265,7 @@
     <string name="clear">Löschen</string>
     <string name="md5">MD5:</string>
     <string name="total">Insgesamt:</string>
-    <string name="calculating">Berechne</string>
+    <string name="calculating">Berechnung läuft</string>
     <string name="sort">Sortieren</string>
     <string name="ascending">Aufsteigend</string>
     <string name="descending">Absteigend</string>
@@ -277,11 +277,11 @@
     <string name="edit">Bearbeiten</string>
     <string name="find">Auf der Seite suchen</string>
     <string name="grant">Gewähren</string>
-    <string name="grantper">Erlaubnis erteilen</string>
-    <string name="grantfailed">Erlaubnis nicht erteilen</string>
-    <string name="grant_storage_permission">Zum Fortfahren benötigt die App Zugriffsrechte für den Speicherplatz. Der Abbruch dieses Dialogs führt zum Beenden der App.</string>
+    <string name="grantper">Berechtigung erteilen</string>
+    <string name="grantfailed">Berechtigung nicht erteilt</string>
+    <string name="grant_storage_permission">Die App benötigt die Speicherberechtigung, um fortzufahren. Ein Abbrechen dieses Dialogs führt zum Beenden der App.</string>
     <string name="operation_unsuccesful">Vorgang erfolgreich</string>
-    <string name="creatingfile">Erstelle Datei</string>
+    <string name="creatingfile">Datei wird erstellt</string>
     <string name="creatingfolder">Erstelle Verzeichnis</string>
     <string name="renaming">Umbenennen</string>
     <string name="no_changes_while_rename">Keine Änderungen vorgenommen, da neuer und alter Name identisch sind.</string>
