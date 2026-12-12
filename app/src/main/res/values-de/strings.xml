@@ -555,7 +555,7 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="cloud_fail_authenticate">Authentifizierung fehlgeschlagen</string>
     <string name="cloud_share_copied">Teilbarer Link wurde in die Zwischenablage kopiert</string>
     <string name="copy_low_memory">Arbeitsspeicher wird knapp. Bitte etwas RAM freigeben</string>
-    <string name="cloud_token_lost">Token verloren. Bitte erneut anmelden.</string>
+    <string name="cloud_token_lost">Token verloren. Bitte erneut anmelden</string>
     <string name="monofont">Monospace-Schriftart</string>
     <string name="showHeaders">Header anzeigen</string>
 	
@@ -828,7 +828,7 @@ Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gew
     <string name="no_app_found_intent">Keine App zum Verarbeiten dieser Aktion gefunden. Ist DocumentsUI installiert\?</string>
     <string name="cloud_connection_credentials_cleared">Anmeldeinformationen für Cloud-Verbindung gelöscht</string>
     <string name="cloud_connection_credentials_cleared_msg">Die Anmeldedaten für die Cloud-Verbindung konnten leider nicht in das neue Datenbankschema übernommen werden und mussten aus der App entfernt werden. Bitte die Cloud-Verbindung erneut einrichten</string>
-    <string name="not_finding_what_you_re_looking_for">Sie finden nicht was Sie suchen\?</string>
+    <string name="not_finding_what_you_re_looking_for">Nicht gefunden, wonach gesucht wird?</string>
     <string name="try_deep_search">Tiefe Suche ausprobieren!</string>
     <string name="try_indexed_search">Indizierte Suche ausprobieren!</string>
     <string name="search_recent">Letzte</string>
