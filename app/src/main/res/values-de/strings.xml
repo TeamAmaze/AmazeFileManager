@@ -282,7 +282,7 @@
     <string name="grant_storage_permission">Die App benötigt die Speicherberechtigung, um fortzufahren. Ein Abbrechen dieses Dialogs führt zum Beenden der App.</string>
     <string name="operation_unsuccesful">Vorgang erfolgreich</string>
     <string name="creatingfile">Datei wird erstellt</string>
-    <string name="creatingfolder">Erstelle Verzeichnis</string>
+    <string name="creatingfolder">Ordner wird erstellt</string>
     <string name="renaming">Umbenennen</string>
     <string name="no_changes_while_rename">Keine Änderungen vorgenommen, da neuer und alter Name identisch sind.</string>
     <string name="cant_be_empty">%s darf nicht leer sein</string>
@@ -297,8 +297,8 @@
     <string name="search_hint">Suchbegriff eingeben …</string>
     <string name="advanced_search">Erweiterte Suche</string>
     <string name="regular_expression">Reguläre Ausdrücke</string>
-    <string name="regular_expression_summary">Suche mithilfe eines Regulären Ausdrucks im Stile von BASH </string>
-    <string name="match_content">Zeige entsprechenden Inhalt an</string>
+    <string name="regular_expression_summary">Mit regulärem Ausdruck im BASH-Stil suchen</string>
+    <string name="match_content">Dateiinhalt durchsuchen</string>
     <string name="match_content_summary">Falls gesetzt wird der Reguläre Ausdruck auf den gesamten Dateinamen angewendet,\nandernfalls wird nach Treffern gesucht.</string>
     <string name="start_ftp">Start</string>
     <string name="stop_ftp">Stopp</string>
