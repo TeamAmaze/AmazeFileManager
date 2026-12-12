@@ -40,8 +40,8 @@
     <string name="delbook">Lesezeichen löschen</string>
     <string name="add_to_bookmarks">Zu Lesezeichen hinzufügen</string>
     <string name="enterpath">Pfad eingeben</string>
-    <string name="cancel">Abbrechen</string>
-    <string name="create">Erstellen</string>
+    <string name="cancel">ABBRECHEN</string>
+    <string name="create">ERSTELLEN</string>
     <string name="loading">Wird geladen …</string>
     <string name="file_empty">Datei ist leer</string>
     <string name="error">Fehler</string>
