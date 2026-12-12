@@ -633,7 +633,7 @@ wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="ssh_select_pem">Privaten Schlüssel für die Authentifizierung auswählen</string>
     <string name="ssh_key_invalid_passphrase">Schlüsselpassphrase ungültig.</string>
     <string name="ssh_key_no_decoder_decrypt">Kein gültiger Decoder zum Entschlüsseln von PEM.</string>
-    <string name="encryption_fail_copy">Fehler beim Aktualisieren des Verschlüsselungseintrags in der Datenbank</string>
+    <string name="encryption_fail_copy">Verschlüsselungseintrag konnte in der Datenbank nicht aktualisiert werden</string>
     <string name="extracted">Extrahiert</string>
     <string name="compressed">Komprimiert</string>
     <string name="processed">Verarbeitet</string>
@@ -744,7 +744,7 @@ Dies ist nur einmal erforderlich, bis beim nächsten Mal ein neuer Speicherort f
     <string name="ftp_preference_saf_filesystem">Auf neuen Android-Versionen aktivieren, für die Unterstützung zur Verwendung externer Speichergeräte</string>
     <string name="ftp_server_fallback_path_reset_prompt">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt, da wieder auf den älteren Dateisystemzugriff gewechselt wird. Bei Bedarf bitte über das Menü oben rechts einen neuen Pfad auswählen.</string>
     <string name="ftp_server_reset_notify">Der freigegebene Pfad des FTP-Servers wurde auf den internen Speicher zurückgesetzt</string>
-    <string name="ftp_server_root_unavailable">Sie wählen einen Pfad aus, der Root-Zugriff erfordert. Bitte aktivieren Sie in den Einstellungen den Root-Explorer, wenn Ihr Gerät gerootet ist.</string>
+    <string name="ftp_server_root_unavailable">Der ausgewählte Pfad erfordert Root-Zugriff. Falls das Gerät gerootet ist, muss der Root-Explorer in den Einstellungen aktiviert werden.</string>
     <string name="ftp_server_root_filesystem_warning">Der gewählte Pfad erfordert Root-Zugriff, wodurch Lese- und Schreibvorgänge im gesamten Dateisystem des Geräts möglich werden. Dies ist gefährlich – unvorsichtige Fehler können das Gerät unbrauchbar machen!\n\nWirklich fortfahren?</string>
     <string name="ftp_server_ssl_cert_info_title">Informationen zum FTP-SSL-Zertifikat</string>
     <string name="ftp_server_ssl_cert_info">Inhaber: %s\nAussteller: %s\nNicht gültig vor: %s\nNicht gültig nach: %s\n\nSHA-256-Fingerabdruck: %s</string>
@@ -778,7 +778,7 @@ Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gew
     <string name="behavior">Verhalten</string>
     <string name="appearance_summary">Design, Farben und Darstellung des Dateimanagers anpassen</string>
     <string name="ui_summary">Steuert, welche Informationen angezeigt werden, erlaubt das Anpassen von Seitenleiste und Oberfläche</string>
-    <string name="behavior_summary">Ändern Sie Verhaltensweisen wie die erweiterte Suche und ob Dateien als neuer Task geöffnet werden sollen</string>
+    <string name="behavior_summary">Verhaltensweisen wie die erweiterte Suche oder das Öffnen von Dateien als neue Aufgabe anpassen</string>
     <string name="security_summary">Passwort und Verschlüsselung festlegen</string>
     <string name="backup_summary">Amaze-Einstellungen exportieren/importieren</string>
 
@@ -796,8 +796,8 @@ Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gew
     <string name="download_amaze_utils_text">Weiterleitung zu Amaze File Utilities. Diese Open-Source-App bietet integrierte Audio-, Video-, Bild- und Dokumentbetrachter, ermöglicht das Analysieren unnötiger Dateien zum Freigeben von Speicherplatz, schnelle Übertragungen per WLAN-P2P und vieles mehr.\nJetzt ausprobieren und damit das Projekt unterstützen.</string>
     <string name="download">Download</string>
     <string name="wifip2p">Wi-Fi P2P</string>
-    <string name="amaze_utils_installed_alias">Danke für die Installation der Amaze File Utilities. Sie werden zur App weitergeleitet.</string>
-    <string name="image_viewer">Amaze-Bildbetrachter</string>
+    <string name="amaze_utils_installed_alias">Vielen Dank für die Installation von Amaze File Utilities. Jetzt geht es zur App.</string>
+    <string name="image_viewer">Amaze Bildbetrachter</string>
     <string name="video_player">Amaze-Videoplayer</string>
     <string name="amaze_audio_player">Amaze-Musikplayer</string>
     <string name="pdf_viewer">Amaze Document Viewer</string>
@@ -807,8 +807,8 @@ Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gew
     <string name="open_with_amaze">Mit Amaze öffnen</string>
     <string name="confirmation">Bestätigung</string>
     <string name="open_file_confirmation">Soll folgende Datei wirklich geöffnet werden?\n\nName:\n%s\n\nSpeicherort:\n%s\n\nGröße:\n%s\n\nMD5:\n%s\n\nSHA256:\n%s\n\n</string>
-    <string name="error_google_play_cannot_update_myself">Laut Google Play-Richtlinien ist es Apps nicht gestattet, sich selbsttätig zu aktualisieren. Bitte aktualisieren Sie die App über den Play Store.</string>
-    <string name="error_cannot_get_package_info">Die Package-Info aus der Datei \"%s\" zu erhalten war nicht möglich. Entweder ist diese Datei kein APK oder sie ist defekt.</string>
+    <string name="error_google_play_cannot_update_myself">Laut Google-Play-Richtlinien ist es Apps nicht gestattet, sich selbsttätig zu aktualisieren. Bitte die App über den Play Store aktualisieren.</string>
+    <string name="error_cannot_get_package_info">Es konnten keine Paketinformationen aus der Datei „%s“ abgerufen werden. Entweder ist die angegebenen Datei keine APK-Datei, oder die Paketdatei ist beschädigt.</string>
     <string name="preference_delete_confirmation">Löschen bestätigen</string>
     <string name="preference_delete_confirmation_summary">Sicherheitsabfrage vor dem Löschen von Dateien. Dies sollte möglichst nicht deaktiviert werden. </string>
     <string name="preference_delete_permanently_without_confirmation">Endgültig löschen (Papierkorb deaktivieren)</string>
@@ -822,12 +822,12 @@ Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gew
     <string name="invalid_backup_file">Ungültige Sicherungsdatei</string>
     <string name="import_failed_for">Importieren fehlgeschlagen, für:</string>
     <string name="free_of">%s\n %s frei von %s</string>
-    <string name="cloud_error_fdroid">Das Amaze Cloud-Plug-In wird von der F-Droid-Version nicht unterstützt. Bitte verwenden Sie die Play Store-Version von Amaze.</string>
+    <string name="cloud_error_fdroid">Das Amaze Cloud-Plug-In wird von der F-Droid-Version nicht unterstützt. Bitte die Amaze-Version aus dem Play Store verwenden.</string>
     <string name="disable_player_intent_filters">Aktionsfilter für Player deaktivieren</string>
     <string name="disable_player_intent_filters_summary">In Amaze integrierten Mediaplayer für Dateiauswahl deaktivieren</string>
-    <string name="no_app_found_intent">Keine App für diese Aktion gefunden. Haben Sie DocumentsUI installiert\?</string>
+    <string name="no_app_found_intent">Keine App zum Verarbeiten dieser Aktion gefunden. Ist DocumentsUI installiert\?</string>
     <string name="cloud_connection_credentials_cleared">Anmeldeinformationen für Cloud-Verbindung gelöscht</string>
-    <string name="cloud_connection_credentials_cleared_msg">Leider konnten wir Ihre Anmeldeinformationen für die Cloud-Verbindung nicht auf das neue Datenbankschema migrieren und mussten sie aus der App entfernen. Bitte erstellen Sie die Cloud-Verbindung erneut.</string>
+    <string name="cloud_connection_credentials_cleared_msg">Die Anmeldedaten für die Cloud-Verbindung konnten leider nicht in das neue Datenbankschema übernommen werden und mussten aus der App entfernt werden. Bitte die Cloud-Verbindung erneut einrichten</string>
     <string name="not_finding_what_you_re_looking_for">Sie finden nicht was Sie suchen\?</string>
     <string name="try_deep_search">Tiefe Suche ausprobieren!</string>
     <string name="try_indexed_search">Indizierte Suche ausprobieren!</string>
@@ -845,7 +845,7 @@ Auch Amaze File Manager benötigt diese Berechtigung. Nach dem Tippen auf „Gew
     <string name="preference_language_system_default">Systemstandard</string>
     <string name="error.listfile.smb.title">SMB-Dateiliste kann nicht geladen werden</string>
     <string name="error.listfile.smb">Fehler beim Auflisten der Dateien unter %s: %s</string>
-    <string name="error.listfile.smb.noipcshare">Fehler beim Auflisten der Dateien unter %s - wahrscheinlich erlaubt der SMB-Server keinen anonymen Zugriff auf die IPC$-Freigabe. Sie können versuchen, den Freigabenamen direkt in den Verbindungseinstellungen anzugeben.</string>
+    <string name="error.listfile.smb.noipcshare">Fehler beim Auflisten der Dateien unter %s – wahrscheinlich erlaubt der SMB-Server keinen anonymen Zugriff auf die IPC$-Freigabe. Alternativ kann der Freigabename direkt in den Verbindungseinstellungen angegeben werden.</string>
     <string name="trash_bin">Papierkorb</string>
     <string name="delete_permanently_checkbox">Unwiderruflich löschen</string>
     <string name="restore">Wiederherstellen</string>
