@@ -298,16 +298,17 @@
     <string name="advanced_search">Erweiterte Suche</string>
     <string name="regular_expression">Reguläre Ausdrücke</string>
     <string name="regular_expression_summary">Mit regulärem Ausdruck im BASH-Stil suchen</string>
-    <string name="match_content">Dateiinhalt durchsuchen</string>
-    <string name="match_content_summary">Falls gesetzt wird der Reguläre Ausdruck auf den gesamten Dateinamen angewendet,\nandernfalls wird nach Treffern gesucht.</string>
+    <string name="match_content">Gesamten Dateinamen abgleichen</string>
+    <string name="match_content_summary">Falls aktiviert, wird der reguläre Ausdruck mit dem gesamten Dateinamen abgeglichen;
+        andernfalls wird nach Treffern gesucht.</string>
     <string name="start_ftp">Start</string>
     <string name="stop_ftp">Stopp</string>
     <string name="ftp_status_running">Läuft</string>
     <string name="ftp_status_not_running">Läuft nicht</string>
-    <string name="ftp_no_wifi">Stelle sicher, dass du mit Wi-Fi verbunden bist.</string>
+    <string name="ftp_no_wifi">Bitte sicherstellen, dass eine WLAN-Verbindung besteht</string>
     <string name="domain">Domain</string>
     <string name="smb_share">Pfad teilen</string>
-    <string name="invalid">Ungültig %s</string>
+    <string name="invalid">%s ungültig</string>
     <string name="ftp_notif_starting">FTP-Server startet</string>
     <string name="ftp_notif_starting_title">FTP-Server</string>
     <string name="ftp_notif_title">Amaze FTP-Server startet</string>
