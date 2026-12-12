@@ -518,13 +518,15 @@ Details im SMB-Dialogfeld eingeben
     <string name="crypt_decrypt">Entschlüsseln</string>
     <string name="operation_fail_following">Vorgang für folgende Dateien fehlgeschlagen</string>
     <string name="crypt_pref_master_password_title">Master-Passwort</string>
-    <string name="crypt_pref_master_password_summary">Legen Sie ein Master-Passwort für die Verschlüsselung fest.\n         Lassen Sie das Feld leer um es zu entfernen.</string>
+    <string name="crypt_pref_master_password_summary">Masterpasswort für die Verschlüsselung festlegen.
+        Leer lassen, um es zu entfernen.</string>
     <string name="crypt_pref_fingerprint_title">Fingerabdruck</string>
     <string name="crypt_pref_fingerprint_summary">Fingerabdruck zur Authentifizierung beim Verschlüsseln verwenden</string>
     <string name="crypt_fingerprint_no_permission">Fingerabdruck-Berechtigungen fehlen</string>
     <string name="crypt_fingerprint_not_enrolled">Kein Fingerabdruck vorhanden</string>
     <string name="crypt_fingerprint_no_security">Keine Displaysperre gefunden</string>
-    <string name="crypt_warning_key">Beachten Sie, dass es nicht möglich sein wird diese Inhalte zu entschlüsseln,\n         wenn Sie Ihr Muster von den Systemeinstellungen aus ändern.</string>
+    <string name="crypt_warning_key">Achtung: Wenn das Sicherheitsmuster in den Systemeinstellungen geändert
+wird, können diese Inhalte nicht mehr entschlüsselt werden.</string>
     <string name="warning_never_show">Nicht mehr anzeigen</string>
     <string name="warning_confirm">Alles klar!</string>
     <string name="crypt_encryption_fail">Fehler beim Verschlüsseln</string>
