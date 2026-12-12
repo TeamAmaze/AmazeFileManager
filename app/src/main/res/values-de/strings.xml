@@ -63,7 +63,7 @@
     <string name="folder">Ordner</string>
     <string name="newfolder">Neuer Ordner</string>
     <string name="entername">Namen eingeben</string>
-    <string name="extracting">Extrahieren</string>
+    <string name="extracting">Wird extrahiert</string>
     <string name="stopping">Stoppen</string>
     <string name="open_parent">Übergeordnetes Verzeichnis öffnen</string>
     <string name="open_with">Öffnen mit</string>
@@ -80,7 +80,7 @@
     <string name="dialog_delete_temporarily_disclaimer">Sollen die folgenden Elemente wirklich gelöscht werden?</string>
     <string name="dialog_restore_disclaimer">Sollen die folgenden Elemente wirklich wiederhergestellt werden?</string>
     <string name="dialog_delete_title">Bestätigen</string>
-    <string name="deleting">Löschen</string>
+    <string name="deleting">Wird gelöscht</string>
     <string name="question_set_path_as_home">Soll der aktuelle Pfad als Startordner für diesen Tab festgelegt werden?</string>
     <string name="directorysort">Sortierungsmodus der Verzeichnisse</string>
     <string name="sort_by">Sortieren nach</string>
@@ -146,7 +146,7 @@
     <string name="listview">Listenansicht</string>
     <string name="gridview">Tabellenansicht</string>
     <string name="permission">Berechtigungen</string>
-    <string name="hide">Verstecken</string>
+    <string name="hide">Verbergen</string>
     <string name="exit">Schließen</string>
     <string name="doforall">Für alle Elemente</string>
     <string name="gridcolumnno">Anzahl der Spalten in Tabellenansicht</string>
@@ -283,7 +283,7 @@
     <string name="operation_unsuccesful">Vorgang erfolgreich</string>
     <string name="creatingfile">Datei wird erstellt</string>
     <string name="creatingfolder">Ordner wird erstellt</string>
-    <string name="renaming">Umbenennen</string>
+    <string name="renaming">Wird umbenannt</string>
     <string name="no_changes_while_rename">Keine Änderungen vorgenommen, da neuer und alter Name identisch sind.</string>
     <string name="cant_be_empty">%s darf nicht leer sein</string>
     <string name="ip">Adresse</string>
