@@ -52,6 +52,12 @@ public interface HiddenEntryDao {
   @Update
   Completable update(Hidden instance);
 
+  @Update
+  Completable update(List<Hidden> instances);
+
+  @Query("SELECT * FROM " + TABLE_HIDDEN)
+  Single<List<Hidden>> list();
+
   @Query("SELECT " + COLUMN_PATH + " FROM " + TABLE_HIDDEN)
   Single<List<String>> listPaths();
 
