@@ -214,7 +214,7 @@
     <string name="tamil_translation_title">Tamil</string>
 
     <string name="zip_viewer">Zip-Betrachter</string>
-    <string name="unin_system_apk">Dies ist eine System-App, ihre Löschung könnte zu Systeminstabilität führen.Fortsetzen\?</string>
+    <string name="unin_system_apk">Dies ist eine System-App. Das Löschen kann das System instabil machen.\nFortfahren?</string>
     <string name="warning">Warnung</string>
     <string name="donate">Spenden</string>
     <string name="archive_extract_folder">Verzeichnis zum Entpacken von Archiven</string>
@@ -235,29 +235,29 @@
 
     <string name="color_title">Farbe</string>
     <string name="color_summary">Farbe für diverse Elemente setzen</string>
-    <string name="primary_color_title">Primärfarbe</string>
+    <string name="primary_color_title">Primärfarbe (Linker Tab)</string>
     <string name="primary_color_summary">Farbe für große Elemente des linken Tabs setzen</string>
     <string name="accent_color_title">Akzentfarbe</string>
     <string name="accent_color_summary">Farbe für den Aktionsbutton und andere kleine Elemente festlegen</string>
-    <string name="icon_color_title">Farbe der Icons</string>
-    <string name="icon_color_summary">Icon-Farbe setzen</string>
+    <string name="icon_color_title">Symbolfarbe</string>
+    <string name="icon_color_summary">Symbole einfärben</string>
     <string name="choose_color">Farbe auswählen</string>
-    <string name="files">DATEIEN</string>
-    <string name="textreader">Text-Reader</string>
-    <string name="databasereader">Datenbank-Leser</string>
+    <string name="files">Dateien</string>
+    <string name="textreader">Textbetrachter</string>
+    <string name="databasereader">, Datenbankbetrachter</string>
     <string name="show_dividers">Trenner anzeigen</string>
     <string name="needs_access">Schreibrechte benötigt</string>
     <string name="needs_access_summary">Bitte das Hauptverzeichnis auswählen für \t</string>
     <string name="needs_access_summary1">\t, um Schreibzugriff für Dateivorgänge zu erteilen</string>
-    <string name="smb_connection">SMB Verbindung</string>
+    <string name="smb_connection">SMB-Verbindung</string>
     <string name="smb_server">Hostname des SMB-Servers</string>
     <string name="server_address">IP-Adresse des Servers</string>
     <string name="username">Benutzername</string>
     <string name="password">Passwort</string>
     <string name="anonymous">Unbekannt</string>
     <string name="bluetooth">Bluetooth</string>
-    <string name="folders">Verzeichnisse</string>
-    <string name="folderfilecount">%1$d Verzeichnisse und %2$d Dateien</string>
+    <string name="folders">Ordner</string>
+    <string name="folderfilecount">%1$d Ordner und %2$d Dateien</string>
     <string name="videos">Videos</string>
     <string name="apks">APKs</string>
     <string name="documents">Dokumente</string>
