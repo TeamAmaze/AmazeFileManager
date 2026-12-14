@@ -26,11 +26,13 @@ import static android.os.Build.VERSION_CODES.Q;
 import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.concurrent.CancellationException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -58,7 +60,6 @@ import com.amaze.filemanager.ui.fragments.data.MainFragmentViewModel;
 import com.amaze.filemanager.utils.DataUtils;
 import com.amaze.filemanager.utils.GenericExtKt;
 import com.amaze.filemanager.utils.OTGUtil;
-import com.amaze.filemanager.utils.OnAsyncTaskFinished;
 import com.amaze.filemanager.utils.OnFileFound;
 import com.amaze.filemanager.utils.Utils;
 import com.amaze.trashbin.TrashBin;
@@ -72,7 +73,6 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.database.Cursor;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.text.format.Formatter;
@@ -88,76 +88,78 @@ import jcifs.smb.SmbException;
 import jcifs.smb.SmbFile;
 import kotlin.collections.CollectionsKt;
 
-public class LoadFilesListTask
-    extends AsyncTask<Void, Throwable, Pair<OpenMode, List<LayoutElementParcelable>>> {
+public class LoadFilesListTask {
+  private static final String[] POST_PROCESS_EXCLUDED_PATHS = {"5", "6", "7"};
+  private static final int RECENT_FILES_LIMIT = 20;
+  private static final int RECENT_FILES_DAYS = 2;
 
   private static final Logger LOG = LoggerFactory.getLogger(LoadFilesListTask.class);
-
   private String path;
   private WeakReference<MainFragment> mainFragmentReference;
   private WeakReference<Context> context;
   private OpenMode openmode;
   private boolean showHiddenFiles, showThumbs;
   private DataUtils dataUtils = DataUtils.getInstance();
-  private OnAsyncTaskFinished<Pair<OpenMode, List<LayoutElementParcelable>>> listener;
   private boolean forceReload;
 
-  public LoadFilesListTask(
-      Context context,
-      String path,
-      MainFragment mainFragment,
-      OpenMode openmode,
-      boolean showThumbs,
-      boolean showHiddenFiles,
-      boolean forceReload,
-      OnAsyncTaskFinished<Pair<OpenMode, List<LayoutElementParcelable>>> l) {
-    this.path = path;
-    this.mainFragmentReference = new WeakReference<>(mainFragment);
-    this.openmode = openmode;
-    this.context = new WeakReference<>(context);
-    this.showThumbs = showThumbs;
-    this.showHiddenFiles = showHiddenFiles;
-    this.listener = l;
-    this.forceReload = forceReload;
-  }
+  public Pair<OpenMode, List<LayoutElementParcelable>> load() throws Exception {
 
-  @Override
-  @SuppressWarnings({"PMD.NPathComplexity", "ComplexMethod", "LongMethod"})
-  protected @Nullable Pair<OpenMode, List<LayoutElementParcelable>> doInBackground(Void... p) {
     final MainFragment mainFragment = this.mainFragmentReference.get();
     final Context context = this.context.get();
-
-    if (mainFragment == null
-        || context == null
-        || mainFragment.getMainFragmentViewModel() == null
-        || mainFragment.getMainActivityViewModel() == null
-        || path == null) {
-      cancel(true);
-      return null;
+    if (hasMissingLoadRequirements(mainFragment, context)) {
+      throw new CancellationException();
     }
-
-    HybridFile hFile = null;
     MainFragmentViewModel mainFragmentViewModel = mainFragment.getMainFragmentViewModel();
     MainActivityViewModel mainActivityViewModel = mainFragment.getMainActivityViewModel();
-
-    if (OpenMode.UNKNOWN.equals(openmode)
-        || OpenMode.CUSTOM.equals(openmode)
-        || OpenMode.TRASH_BIN.equals(openmode)) {
-      hFile = new HybridFile(openmode, path);
-      hFile.generateMode(mainFragment.getActivity());
-      openmode = hFile.getMode();
-
-      if (hFile.isSmb()) {
-        mainFragmentViewModel.setSmbPath(path);
-      }
-    }
-
-    if (isCancelled()) return null;
+    HybridFile hFile = resolveOpenMode(mainFragment, mainFragmentViewModel);
 
     mainFragmentViewModel.setFolderCount(0);
     mainFragmentViewModel.setFileCount(0);
-    final List<LayoutElementParcelable> list;
+    final List<LayoutElementParcelable> list =
+        loadOpenModeElements(hFile, mainActivityViewModel, mainFragment);
+    if (isPostProcessingRequired(list)) {
+      postListCustomPathProcess(list, mainFragmentViewModel);
+    }
+    return new Pair<>(openmode, list);
+  }
 
+  private boolean hasMissingLoadRequirements(
+      @Nullable MainFragment mainFragment, @Nullable Context context) {
+    return mainFragment == null
+        || context == null
+        || mainFragment.getMainFragmentViewModel() == null
+        || mainFragment.getMainActivityViewModel() == null
+        || path == null;
+  }
+
+  private @Nullable HybridFile resolveOpenMode(
+      @NonNull MainFragment mainFragment, @NonNull MainFragmentViewModel mainFragmentViewModel) {
+    if (!(OpenMode.UNKNOWN.equals(openmode)
+        || OpenMode.CUSTOM.equals(openmode)
+        || OpenMode.TRASH_BIN.equals(openmode))) {
+      return null;
+    }
+    HybridFile hFile = new HybridFile(openmode, path);
+    hFile.generateMode(mainFragment.getActivity());
+    openmode = hFile.getMode();
+    if (hFile.isSmb()) {
+      mainFragmentViewModel.setSmbPath(path);
+    }
+    return hFile;
+  }
+
+  private boolean isPostProcessingRequired(@Nullable List<LayoutElementParcelable> list) {
+    return list != null
+        && !(openmode == OpenMode.CUSTOM
+            && Arrays.asList(POST_PROCESS_EXCLUDED_PATHS).contains(path));
+  }
+
+  private @Nullable List<LayoutElementParcelable> loadOpenModeElements(
+      @Nullable HybridFile hFile,
+      @NonNull MainActivityViewModel mainActivityViewModel,
+      @NonNull MainFragment mainFragment)
+      throws CloudPluginException {
+    final List<LayoutElementParcelable> list;
     switch (openmode) {
       case SMB:
         list = listSmb(hFile, mainActivityViewModel, mainFragment);
@@ -182,39 +184,36 @@ public class LoadFilesListTask
       case BOX:
       case GDRIVE:
       case ONEDRIVE:
-        try {
-          list = listCloud(mainActivityViewModel);
-        } catch (CloudPluginException e) {
-          LOG.warn("failed to load cloud files", e);
-          AppConfig.toast(context, context.getResources().getString(R.string.failed_no_connection));
-          return new Pair<>(openmode, Collections.emptyList());
-        }
+        list = listCloud(mainActivityViewModel);
         break;
       case ANDROID_DATA:
         list = listAppDataDirectories(path);
         break;
       default:
-        // we're neither in OTG not in SMB, load the list based on root/general filesystem
         list = listDefault(mainActivityViewModel, mainFragment);
         break;
     }
-
-    if (list != null
-        && !(openmode == OpenMode.CUSTOM
-            && (("5").equals(path) || ("6").equals(path) || ("7").equals(path)))) {
-      postListCustomPathProcess(list, mainFragmentViewModel);
-    }
-
-    return new Pair<>(openmode, list);
+    return list;
   }
 
-  @Override
-  protected void onCancelled() {
-    listener.onAsyncTaskFinished(null);
+  public LoadFilesListTask(
+      Context context,
+      String path,
+      MainFragment mainFragment,
+      OpenMode openmode,
+      boolean showThumbs,
+      boolean showHiddenFiles,
+      boolean forceReload) {
+    this.path = path;
+    this.mainFragmentReference = new WeakReference<>(mainFragment);
+    this.openmode = openmode;
+    this.context = new WeakReference<>(context);
+    this.showThumbs = showThumbs;
+    this.showHiddenFiles = showHiddenFiles;
+    this.forceReload = forceReload;
   }
 
-  @Override
-  protected void onProgressUpdate(Throwable... values) {
+  public void onProgressUpdate(Throwable... values) {
     for (Throwable exception : values) {
       if (exception instanceof SmbException) {
         if ("/".equals(Uri.parse(path).getPath())) {
@@ -246,11 +245,6 @@ public class LoadFilesListTask
         }
       }
     }
-  }
-
-  @Override
-  protected void onPostExecute(@Nullable Pair<OpenMode, List<LayoutElementParcelable>> list) {
-    listener.onAsyncTaskFinished(list);
   }
 
   private List<LayoutElementParcelable> getCachedMediaList(
@@ -339,8 +333,7 @@ public class LoadFilesListTask
     final Context context = this.context.get();
 
     if (mainFragment == null || context == null) {
-      cancel(true);
-      return null;
+      throw new CancellationException();
     }
 
     String size = "";
@@ -410,8 +403,7 @@ public class LoadFilesListTask
     final Context context = this.context.get();
 
     if (context == null) {
-      cancel(true);
-      return null;
+      throw new CancellationException();
     }
 
     Cursor cursor =
@@ -437,8 +429,7 @@ public class LoadFilesListTask
     final Context context = this.context.get();
 
     if (context == null) {
-      cancel(true);
-      return null;
+      throw new CancellationException();
     }
 
     ArrayList<LayoutElementParcelable> docs = new ArrayList<>();
@@ -499,8 +490,7 @@ public class LoadFilesListTask
     final Context context = this.context.get();
 
     if (context == null) {
-      cancel(true);
-      return null;
+      throw new CancellationException();
     }
 
     ArrayList<LayoutElementParcelable> apks = new ArrayList<>();
@@ -537,8 +527,7 @@ public class LoadFilesListTask
   private @Nullable List<LayoutElementParcelable> listRecent() {
     final MainFragment mainFragment = this.mainFragmentReference.get();
     if (mainFragment == null) {
-      cancel(true);
-      return null;
+      throw new CancellationException();
     }
 
     UtilsHandler utilsHandler = AppConfig.getInstance().getUtilsHandler();
@@ -566,24 +555,23 @@ public class LoadFilesListTask
     final Context context = this.context.get();
 
     if (context == null) {
-      cancel(true);
-      return null;
+      throw new CancellationException();
     }
 
-    List<LayoutElementParcelable> recentFiles = new ArrayList<>(20);
+    List<LayoutElementParcelable> recentFiles = new ArrayList<>(RECENT_FILES_LIMIT);
     final String[] projection = {
       MediaStore.Files.FileColumns.DATA, MediaStore.Files.FileColumns.DATE_MODIFIED
     };
     final String selection = MediaStore.Files.FileColumns.DATA + " NOT LIKE ?";
     final String[] selectionArgs = new String[] {AppConfig.getTrashBinBasePath() + "%"};
     Calendar c = Calendar.getInstance();
-    c.set(Calendar.DAY_OF_YEAR, c.get(Calendar.DAY_OF_YEAR) - 2);
+    c.set(Calendar.DAY_OF_YEAR, c.get(Calendar.DAY_OF_YEAR) - RECENT_FILES_DAYS);
     Date d = c.getTime();
     Cursor cursor;
     try {
       if (SDK_INT >= Q) {
         Bundle queryArgs = new Bundle();
-        queryArgs.putInt(ContentResolver.QUERY_ARG_LIMIT, 20);
+        queryArgs.putInt(ContentResolver.QUERY_ARG_LIMIT, RECENT_FILES_LIMIT);
         queryArgs.putStringArray(
             ContentResolver.QUERY_ARG_SORT_COLUMNS,
             new String[] {MediaStore.Files.FileColumns.DATE_MODIFIED});
@@ -605,7 +593,9 @@ public class LoadFilesListTask
                     projection,
                     selection,
                     selectionArgs,
-                    MediaStore.Files.FileColumns.DATE_MODIFIED + " DESC LIMIT 20");
+                    MediaStore.Files.FileColumns.DATE_MODIFIED
+                        + " DESC LIMIT "
+                        + RECENT_FILES_LIMIT);
       }
     } catch (SecurityException e) {
       // Storage permission denied; treat as no recent files instead of crashing.
@@ -634,8 +624,7 @@ public class LoadFilesListTask
     final Context context = this.context.get();
 
     if (context == null) {
-      cancel(true);
-      return null;
+      throw new CancellationException();
     }
 
     TrashBin trashBin = AppConfig.getInstance().getTrashBinInstance();
@@ -729,7 +718,6 @@ public class LoadFilesListTask
           mainFragment.reauthenticateSmb();
         }
         LOG.warn("failed to load smb list, authentication issue: ", e);
-        publishProgress(e);
         return null;
       } catch (SmbException | NullPointerException e) {
         LOG.warn("Failed to load smb files for path: " + path, e);
@@ -863,8 +851,7 @@ public class LoadFilesListTask
     final Context context = this.context.get();
 
     if (context == null) {
-      cancel(true);
-      return;
+      throw new CancellationException();
     }
 
     OTGUtil.getDocumentFiles(path, context, fileFound);
@@ -874,8 +861,7 @@ public class LoadFilesListTask
     final Context context = this.context.get();
 
     if (context == null) {
-      cancel(true);
-      return;
+      throw new CancellationException();
     }
 
     OTGUtil.getDocumentFiles(
@@ -888,8 +874,7 @@ public class LoadFilesListTask
     final Context context = this.context.get();
 
     if (context == null) {
-      cancel(true);
-      return;
+      throw new CancellationException();
     }
 
     if (!CloudSheetFragment.isCloudProviderAvailable(context)) {
