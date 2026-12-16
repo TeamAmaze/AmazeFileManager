@@ -97,8 +97,33 @@
     <string name="history">History</string>
     <string name="copy">Copy</string>
     <string name="root_mode">Root Explorer</string>
-    <string name="root_mode_summary">For rooted device only. Check it only if you are sure about it.</string>
+    <string name="root_mode_summary">Enables Root Explorer. Command access depends on the selected backend; Shizuku started with ADB has limited shell privileges.</string>
     <string name="root_failure">Root Access not granted</string>
+    <string name="root_command_failed">The root command failed. Check the selected backend permissions and privilege level.</string>
+    <string name="root_command_backend_category">Root command backend</string>
+    <string name="root_command_backend_title">Backend</string>
+    <string name="root_command_backend_summary">libsu is the default. Shizuku runs with root or ADB shell privileges; ADB shell cannot perform every root operation.</string>
+    <string name="shizuku_status_title">Shizuku connection</string>
+    <string name="shizuku_status_not_connected">Not connected. Use Connect / authorize to check Shizuku and grant permission.</string>
+    <string name="shizuku_status_not_running">Shizuku is not running. Start Shizuku, then connect again.</string>
+    <string name="shizuku_status_requesting_permission">Waiting for Shizuku authorization.</string>
+    <string name="shizuku_status_permission_denied">Shizuku permission is denied. Review its permission settings and try again.</string>
+    <string name="shizuku_status_connecting">Connecting to the Shizuku command service.</string>
+    <string name="shizuku_status_connected_root">Connected with root privileges.</string>
+    <string name="shizuku_status_connected_shell">Connected with ADB shell privileges. Some root operations are unavailable.</string>
+    <string name="shizuku_status_disconnected">Shizuku command service disconnected. Connect again to retry.</string>
+    <string name="shizuku_status_unsupported">This Shizuku version is unsupported. Update Shizuku and try again.</string>
+    <string name="shizuku_status_connection_failed">Could not connect to Shizuku. Check its status and permission.</string>
+    <string name="shizuku_connect_title">Connect / authorize Shizuku</string>
+    <string name="shizuku_connect_summary">Checks whether Shizuku is running and requests its permission only when you tap here.</string>
+    <string-array name="root_command_backend_entries">
+        <item>libsu (default)</item>
+        <item>Shizuku</item>
+    </string-array>
+    <string-array name="root_command_backend_values" translatable="false">
+        <item>libsu</item>
+        <item>shizuku</item>
+    </string-array>
     <string name="select_all">Select All</string>
     <string name="delete">Delete</string>
     <string name="set_as_home">Set As Home</string>

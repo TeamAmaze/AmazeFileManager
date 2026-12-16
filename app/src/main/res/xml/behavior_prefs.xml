@@ -105,4 +105,21 @@
             app:summary="@string/root_mode_summary"
             app:title="@string/root_mode" />
     </PreferenceCategory>
+    <PreferenceCategory app:title="@string/root_command_backend_category">
+        <ListPreference
+            app:defaultValue="libsu"
+            app:entries="@array/root_command_backend_entries"
+            app:entryValues="@array/root_command_backend_values"
+            app:key="root_command_backend"
+            app:summary="@string/root_command_backend_summary"
+            app:title="@string/root_command_backend_title" />
+        <Preference
+            app:key="shizuku_status"
+            app:selectable="false"
+            app:title="@string/shizuku_status_title" />
+        <Preference
+            app:key="shizuku_connect"
+            app:summary="@string/shizuku_connect_summary"
+            app:title="@string/shizuku_connect_title" />
+    </PreferenceCategory>
 </PreferenceScreen>

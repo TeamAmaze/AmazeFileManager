@@ -35,6 +35,7 @@ import com.topjohnwu.superuser.Shell
 import io.mockk.every
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
+import io.mockk.verify
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -83,10 +84,14 @@ class ListFilesCommandTest2 {
 
                 override fun getCode(): Int = 0
             }
-        every { ListFilesCommand.runShellCommandToList("ls -l \"/bin\"") } returns lsLines
         every {
-            ListFilesCommand.runShellCommandToList(
+            ListFilesCommand.runShellCommandToListAllowPartialOutput("ls -l \"/bin\"", false, false)
+        } returns lsLines
+        every {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput(
                 "stat -c '%A %h %G %U %B %Y %N' /bin/*",
+                false,
+                true,
             )
         } throws ShellCommandInvalidException("Intentional exception")
     }
@@ -118,5 +123,15 @@ class ListFilesCommandTest2 {
         var lsCount = 0
         ListFilesCommand.listFiles("/bin", true, false, {}, { ++lsCount })
         assertEquals(lsLines.size - 1, lsCount)
+        verify(exactly = 1) {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput(
+                "stat -c '%A %h %G %U %B %Y %N' /bin/*",
+                false,
+                true,
+            )
+        }
+        verify(exactly = 2) {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput("ls -l \"/bin\"", false, false)
+        }
     }
 }

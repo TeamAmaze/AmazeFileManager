@@ -68,6 +68,12 @@ object FileProperties {
         }
 
     /**
+     * Convenient function to check if the path is so-called Android/data directories.
+     */
+    @JvmStatic
+    fun isAndroidDeviceDataPath(path: String): Boolean = ANDROID_DEVICE_DATA_DIRS.any { path == it || path.startsWith("$it/") }
+
+    /**
      * Check if a file is readable.
      *
      * @param file The file

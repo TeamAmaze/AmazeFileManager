@@ -20,6 +20,7 @@
 
 package com.amaze.filemanager.filesystem.root
 
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
 import com.amaze.filemanager.filesystem.RootHelper
 import com.amaze.filemanager.filesystem.root.base.IRootCommand
@@ -31,14 +32,16 @@ object MakeDirectoryCommand : IRootCommand() {
      * @param path path to new directory
      * @param name name of directory
      */
-    @Throws(ShellNotRunningException::class)
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
     fun makeDirectory(
         path: String,
         name: String,
+        parentPath: String,
     ) {
-        val mountPoint = MountPathCommand.mountPath(path, MountPathCommand.READ_WRITE)
         val filePath = "$path/$name"
-        runShellCommand("mkdir \"${RootHelper.getCommandLineString(filePath)}\"")
-        mountPoint?.let { MountPathCommand.mountPath(it, MountPathCommand.READ_ONLY) }
+        runShellCommandToListWithMountReadWrite(
+            "mkdir \"${RootHelper.getCommandLineString(filePath)}\"",
+            parentPath,
+        )
     }
 }

@@ -30,6 +30,7 @@ import java.util.Objects;
 import java.util.concurrent.Callable;
 
 import com.amaze.filemanager.application.AppConfig;
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException;
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException;
 import com.amaze.filemanager.fileoperations.exceptions.StreamNotFoundException;
 import com.amaze.filemanager.filesystem.EditableFileAbstraction;
@@ -68,7 +69,11 @@ public class ReadTextFileCallable implements Callable<ReturnedValueOnReadFile> {
   @WorkerThread
   @Override
   public ReturnedValueOnReadFile call()
-      throws StreamNotFoundException, IOException, OutOfMemoryError, ShellNotRunningException {
+      throws StreamNotFoundException,
+          IOException,
+          OutOfMemoryError,
+          ShellNotRunningException,
+          ShellCommandInvalidException {
     InputStream inputStream;
 
     switch (fileAbstraction.scheme) {
@@ -124,7 +129,8 @@ public class ReadTextFileCallable implements Callable<ReturnedValueOnReadFile> {
     return new ReturnedValueOnReadFile(fileContents, cachedFile, tooLong);
   }
 
-  private InputStream loadFile(File file) throws ShellNotRunningException, IOException {
+  private InputStream loadFile(File file)
+      throws ShellNotRunningException, ShellCommandInvalidException, IOException {
     InputStream inputStream;
 
     if (!file.canWrite() && isRootExplorer) {

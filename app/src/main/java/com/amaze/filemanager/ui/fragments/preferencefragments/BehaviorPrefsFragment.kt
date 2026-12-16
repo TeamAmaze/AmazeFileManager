@@ -29,6 +29,7 @@ import com.afollestad.materialdialogs.MaterialDialog
 import com.afollestad.materialdialogs.folderselector.FolderChooserDialog
 import com.amaze.filemanager.R
 import com.amaze.filemanager.application.AppConfig
+import com.amaze.filemanager.filesystem.root.shizuku.ShizukuRootRuntime
 import com.amaze.filemanager.ui.dialogs.OpenFileDialogFragment
 import com.amaze.filemanager.ui.dialogs.OpenFolderInTerminalFragment
 import com.amaze.trashbin.TrashBinConfig
@@ -37,11 +38,21 @@ import java.io.File
 class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCallback {
     override val title = R.string.behavior
 
+    private val shizukuStatusListener: (ShizukuRootRuntime.Status) -> Unit = ::updateShizukuStatus
+
     override fun onCreatePreferences(
         savedInstanceState: Bundle?,
         rootKey: String?,
     ) {
         setPreferencesFromResource(R.xml.behavior_prefs, rootKey)
+
+        findPreference<Preference>(PreferencesConstants.PREFERENCE_SHIZUKU_CONNECT)
+            ?.onPreferenceClickListener =
+            Preference.OnPreferenceClickListener {
+                ShizukuRootRuntime.connect()
+                true
+            }
+        ShizukuRootRuntime.addStatusListener(shizukuStatusListener)
 
         findPreference<Preference>("clear_open_file")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
@@ -93,6 +104,29 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
                 trashBinCleanupInterval()
                 true
             }
+    }
+
+    override fun onDestroy() {
+        ShizukuRootRuntime.removeStatusListener(shizukuStatusListener)
+        super.onDestroy()
+    }
+
+    private fun updateShizukuStatus(status: ShizukuRootRuntime.Status) {
+        val statusMessage =
+            when (status) {
+                ShizukuRootRuntime.Status.NOT_CONNECTED -> R.string.shizuku_status_not_connected
+                ShizukuRootRuntime.Status.NOT_RUNNING -> R.string.shizuku_status_not_running
+                ShizukuRootRuntime.Status.REQUESTING_PERMISSION -> R.string.shizuku_status_requesting_permission
+                ShizukuRootRuntime.Status.PERMISSION_DENIED -> R.string.shizuku_status_permission_denied
+                ShizukuRootRuntime.Status.CONNECTING -> R.string.shizuku_status_connecting
+                ShizukuRootRuntime.Status.CONNECTED_ROOT -> R.string.shizuku_status_connected_root
+                ShizukuRootRuntime.Status.CONNECTED_SHELL -> R.string.shizuku_status_connected_shell
+                ShizukuRootRuntime.Status.DISCONNECTED -> R.string.shizuku_status_disconnected
+                ShizukuRootRuntime.Status.UNSUPPORTED -> R.string.shizuku_status_unsupported
+                ShizukuRootRuntime.Status.CONNECTION_FAILED -> R.string.shizuku_status_connection_failed
+            }
+        findPreference<Preference>(PreferencesConstants.PREFERENCE_SHIZUKU_STATUS)
+            ?.summary = getString(statusMessage)
     }
 
     override fun onFolderSelection(
