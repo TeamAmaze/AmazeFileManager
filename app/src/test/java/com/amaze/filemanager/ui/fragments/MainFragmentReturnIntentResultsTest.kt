@@ -23,6 +23,7 @@ import android.app.Activity
 import android.content.Intent
 import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Build
 import android.os.Build.VERSION_CODES.M
 import android.provider.MediaStore
 import androidx.lifecycle.Lifecycle
@@ -30,6 +31,8 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.amaze.filemanager.R
+import com.amaze.filemanager.fileoperations.filesystem.OpenMode
+import com.amaze.filemanager.filesystem.FileProperties
 import com.amaze.filemanager.filesystem.HybridFileParcelable
 import com.amaze.filemanager.shadows.ShadowMultiDex
 import com.amaze.filemanager.shadows.jcifs.smb.ShadowSmbFile
@@ -316,6 +319,26 @@ class MainFragmentReturnIntentResultsTest {
                 "file",
                 resultData!!.scheme,
             )
+        }
+    }
+
+    /**
+     * Test to ensure file listing under restricted directories works.
+     */
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R])
+    fun refreshingAppDataRootKeepsPackageListingMode() {
+        val fragment = MainFragment()
+        val method =
+            MainFragment::class.java.getDeclaredMethod(
+                "loadPathInQ",
+                String::class.java,
+                String::class.java,
+                OpenMode::class.java,
+            ).apply { isAccessible = true }
+        for (path in FileProperties.ANDROID_DEVICE_DATA_DIRS) {
+            assertEquals(OpenMode.ANDROID_DATA, method.invoke(fragment, path, path, OpenMode.FILE))
+            assertEquals(OpenMode.ANDROID_DATA, method.invoke(fragment, path, path, OpenMode.ANDROID_DATA))
         }
     }
 }

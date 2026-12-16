@@ -20,6 +20,7 @@
 
 package com.amaze.filemanager.filesystem.root
 
+import android.os.Build
 import androidx.preference.PreferenceManager
 import com.amaze.filemanager.R
 import com.amaze.filemanager.application.AppConfig
@@ -27,6 +28,7 @@ import com.amaze.filemanager.exceptions.ShellCommandInvalidException
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
 import com.amaze.filemanager.fileoperations.filesystem.root.NativeOperations
+import com.amaze.filemanager.filesystem.FileProperties
 import com.amaze.filemanager.filesystem.HybridFileParcelable
 import com.amaze.filemanager.filesystem.RootHelper
 import com.amaze.filemanager.filesystem.files.FileUtils
@@ -50,9 +52,8 @@ object ListFilesCommand : IRootCommand() {
         onFileFoundCallback: (file: HybridFileParcelable) -> Unit,
     ) {
         val mode: OpenMode
-        if (root && FileUtils.isRunningAboveStorage(path)) {
-            // we're rooted and we're trying to load file with superuser
-            // we're at the root directories, superuser is required!
+        if (getOpenMode(path, root) == OpenMode.ROOT) {
+            // Use the selected privileged backend for root and restricted storage paths.
             val result =
                 try {
                     executeRootCommand(path, showHidden)
@@ -88,12 +89,21 @@ object ListFilesCommand : IRootCommand() {
     /**
      * Get open mode for path if it's a root path or normal storage
      */
+    @Suppress("ComplexCondition")
     fun getOpenMode(
         path: String,
         root: Boolean,
     ): OpenMode {
         val mode: OpenMode =
-            if (root && FileUtils.isRunningAboveStorage(path)) {
+            if (root &&
+                (
+                    FileUtils.isRunningAboveStorage(path) ||
+                        (
+                            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+                                FileProperties.isAndroidDeviceDataPath(path)
+                        )
+                )
+            ) {
                 OpenMode.ROOT
             } else {
                 OpenMode.FILE

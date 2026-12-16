@@ -675,9 +675,19 @@ public class MainFragment extends Fragment
     }
 
     OpenMode openMode = providedOpenMode;
-    String actualPath = FileProperties.remapPathForApi30OrAbove(providedPath, false);
+    boolean useRootForAppData =
+        SDK_INT >= Q
+            && getMainActivity() != null
+            && getMainActivity().isRootExplorer()
+            && FileProperties.isAndroidDeviceDataPath(providedPath);
+    String actualPath =
+        useRootForAppData
+            ? providedPath
+            : FileProperties.remapPathForApi30OrAbove(providedPath, false);
 
-    if (SDK_INT >= Q && ArraysKt.any(ANDROID_DATA_DIRS, providedPath::contains)) {
+    if (useRootForAppData) {
+      openMode = OpenMode.ROOT;
+    } else if (SDK_INT >= Q && ArraysKt.any(ANDROID_DATA_DIRS, providedPath::contains)) {
       openMode = loadPathInQ(actualPath, providedPath, providedOpenMode);
     }
     // Monkeypatch :( to fix problems with unexpected non content URI path while openMode is still
@@ -713,8 +723,7 @@ public class MainFragment extends Fragment
   @RequiresApi(api = Q)
   private OpenMode loadPathInQ(String actualPath, String providedPath, OpenMode providedMode) {
 
-    if (GenericExtKt.containsPath(ANDROID_DEVICE_DATA_DIRS, providedPath)
-        && !OpenMode.ANDROID_DATA.equals(providedMode)) {
+    if (GenericExtKt.containsPath(ANDROID_DEVICE_DATA_DIRS, providedPath)) {
       return OpenMode.ANDROID_DATA;
     } else if (actualPath.startsWith("/")) {
       return OpenMode.FILE;

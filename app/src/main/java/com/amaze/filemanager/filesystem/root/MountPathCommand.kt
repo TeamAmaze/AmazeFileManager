@@ -56,7 +56,7 @@ object MountPathCommand : IRootCommand() {
 
     private fun mountReadWrite(path: String): String? {
         val command = "mount"
-        val output = runShellCommandToList(command)
+        val output = filteredOutputOf(path, runShellCommandToList(command))
         var mountPoint = ""
         var types: String? = null
         var mountArgument: String? = null
@@ -106,5 +106,23 @@ object MountPathCommand : IRootCommand() {
             }
         }
         return null
+    }
+
+    private fun filteredOutputOf(
+        path: String,
+        output: List<String>,
+    ): List<String> {
+        var _path = path
+        while (_path != "/") {
+            val filteredOutput =
+                output.filter {
+                    it == path
+                }
+            if (filteredOutput.isNotEmpty()) {
+                return filteredOutput
+            }
+            _path = _path.substringBeforeLast("/")
+        }
+        return emptyList()
     }
 }

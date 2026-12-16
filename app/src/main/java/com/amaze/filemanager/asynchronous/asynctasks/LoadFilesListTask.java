@@ -837,10 +837,13 @@ public class LoadFilesListTask
   private List<LayoutElementParcelable> listDefault(
       @NonNull MainActivityViewModel mainActivityViewModel, @NonNull MainFragment mainFragment) {
     List<LayoutElementParcelable> list;
-    List<LayoutElementParcelable> localCache = mainActivityViewModel.getFromListCache(path);
     openmode =
         ListFilesCommand.INSTANCE.getOpenMode(
             path, mainFragment.requireMainActivity().isRootExplorer());
+    boolean cacheListing =
+        openmode != OpenMode.ROOT || !FileProperties.isAndroidDeviceDataPath(path);
+    List<LayoutElementParcelable> localCache =
+        cacheListing ? mainActivityViewModel.getFromListCache(path) : null;
     if (localCache != null && !forceReload) {
       list = localCache;
     } else {
@@ -859,7 +862,8 @@ public class LoadFilesListTask
             if (elem != null) list.add(elem);
             return null;
           });
-      if (list.size() > MainActivityViewModel.Companion.getCACHE_LOCAL_LIST_THRESHOLD()) {
+      if (cacheListing
+          && list.size() > MainActivityViewModel.Companion.getCACHE_LOCAL_LIST_THRESHOLD()) {
         mainActivityViewModel.putInCache(path, list);
       }
       if (null != currentOpenMode[0]) {
