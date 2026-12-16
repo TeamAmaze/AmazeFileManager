@@ -505,14 +505,41 @@ public class MainActivity extends PermissionsActivity
         transaction3.commit();
       } else {
         if (path != null && path.length() > 0) {
-          HybridFile file = new HybridFile(OpenMode.UNKNOWN, path);
-          file.generateMode(MainActivity.this);
-          if (file.isCloudDriveFile() && dataUtils.getAccounts().size() == 0) {
-            // not ready to serve cloud files
-            goToMain(null);
-          } else if (file.isDirectory(MainActivity.this) && !isCloudRefresh) {
-            goToMain(path);
-          } else {
+
+            HybridFile file = new HybridFile(OpenMode.UNKNOWN, path);
+            file.generateMode(MainActivity.this);
+
+            final File target = new File(path);
+            final boolean isLocalShortcut =
+                    target.isAbsolute()
+                            && Intent.ACTION_MAIN.equals(intent.getAction())
+                            && path.equals(intent.getStringExtra("path"));
+
+            if (isLocalShortcut) {
+                if (isCloudRefresh) {
+                    return;
+                }
+
+                if (target.isDirectory()) {
+                    goToMain(path);
+                } else if (target.isFile()) {
+                    goToMain(null);
+                    file.openFile(this, true);
+                } else {
+                    Toast.makeText(this, R.string.error_file_not_found, Toast.LENGTH_SHORT)
+                            .show();
+                    path = null;
+                    goToMain(null);
+                }
+                return;
+            }
+
+            if (file.isCloudDriveFile() && dataUtils.getAccounts().size() == 0) {
+                // not ready to serve cloud files
+                goToMain(null);
+            } else if (file.isDirectory(MainActivity.this) && !isCloudRefresh) {
+                goToMain(path);
+            } else {
             if (!isCloudRefresh) {
               goToMain(null);
             }
@@ -540,6 +567,7 @@ public class MainActivity extends PermissionsActivity
       getDrawer().selectCorrectDrawerItem(selectedStorage);
     }
   }
+
 
   @SuppressLint("CheckResult")
   public Unit invoke() {
@@ -2038,16 +2066,28 @@ public class MainActivity extends PermissionsActivity
     intent = i;
     path = i.getStringExtra("path");
 
-    if (path != null) {
-      if (new File(path).isDirectory()) {
-        final MainFragment mainFragment = getCurrentMainFragment();
-        if (mainFragment != null) {
-          mainFragment.loadlist(path, false, OpenMode.FILE, true);
-        } else {
-          goToMain(path);
-        }
-      } else FileUtils.openFile(new File(path), mainActivity, getPrefs());
-    } else if (i.getStringArrayListExtra(TAG_INTENT_FILTER_FAILED_OPS) != null) {
+      if (path != null) {
+          final File target = new File(path);
+
+          if (Intent.ACTION_MAIN.equals(i.getAction())
+                  && target.isAbsolute()
+                  && !target.exists()) {
+              Toast.makeText(this, R.string.error_file_not_found, Toast.LENGTH_SHORT).show();
+              path = null;
+              return;
+          }
+
+          if (target.isDirectory()) {
+              final MainFragment mainFragment = getCurrentMainFragment();
+              if (mainFragment != null) {
+                  mainFragment.loadlist(path, false, OpenMode.FILE, true);
+              } else {
+                  goToMain(path);
+              }
+          } else {
+              FileUtils.openFile(target, mainActivity, getPrefs());
+          }
+      } else if (i.getStringArrayListExtra(TAG_INTENT_FILTER_FAILED_OPS) != null) {
       ArrayList<HybridFileParcelable> failedOps =
           i.getParcelableArrayListExtra(TAG_INTENT_FILTER_FAILED_OPS);
       if (failedOps != null) {
