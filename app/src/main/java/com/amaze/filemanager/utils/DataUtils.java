@@ -30,7 +30,6 @@ import org.slf4j.LoggerFactory;
 
 import com.amaze.filemanager.R;
 import com.amaze.filemanager.adapters.data.LayoutElementParcelable;
-import com.amaze.filemanager.application.AppConfig;
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode;
 import com.amaze.filemanager.models.LanguageModel;
 import com.cloudrail.si.interfaces.CloudStorage;
@@ -421,10 +420,11 @@ public class DataUtils {
     return history;
   }
 
-  public void addHistoryFile(final String i) {
-    history.push(i);
+  public void addHistoryFile(final String path) {
+    history.remove(path);
+    history.push(path);
     if (dataChangeListener != null) {
-      dataChangeListener.onHistoryAdded(i);
+      dataChangeListener.onHistoryAdded(path);
     }
   }
 
@@ -524,7 +524,7 @@ public class DataUtils {
   public void clearHistory() {
     history.clear();
     if (dataChangeListener != null) {
-      AppConfig.getInstance().runInBackground(() -> dataChangeListener.onHistoryCleared());
+      dataChangeListener.onHistoryCleared();
     }
   }
 

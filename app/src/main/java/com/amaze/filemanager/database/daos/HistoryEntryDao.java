@@ -20,6 +20,7 @@
 
 package com.amaze.filemanager.database.daos;
 
+import static com.amaze.filemanager.database.UtilitiesDatabase.COLUMN_ID;
 import static com.amaze.filemanager.database.UtilitiesDatabase.COLUMN_PATH;
 import static com.amaze.filemanager.database.UtilitiesDatabase.TABLE_HISTORY;
 
@@ -31,6 +32,7 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Transaction;
 import androidx.room.Update;
 
 import io.reactivex.Completable;
@@ -47,17 +49,32 @@ import io.reactivex.Single;
 @Dao
 public interface HistoryEntryDao {
 
+  @Transaction
+  default void recordVisit(History entry) {
+    deleteByPath(entry.path);
+    insert(entry);
+  }
+
   @Insert(onConflict = OnConflictStrategy.REPLACE)
-  Completable insert(History instance);
+  void insert(History instance);
 
   @Update
   Completable update(History instance);
 
-  @Query("SELECT * FROM " + TABLE_HISTORY)
-  Single<List<History>> list();
+  @Query(
+      "SELECT "
+          + COLUMN_PATH
+          + " FROM "
+          + TABLE_HISTORY
+          + " GROUP BY "
+          + COLUMN_PATH
+          + " ORDER BY MAX("
+          + COLUMN_ID
+          + ") DESC")
+  Single<List<String>> listPaths();
 
   @Query("DELETE FROM " + TABLE_HISTORY + " WHERE " + COLUMN_PATH + " = :path")
-  Completable deleteByPath(String path);
+  void deleteByPath(String path);
 
   @Query("DELETE FROM " + TABLE_HISTORY)
   Completable clear();
