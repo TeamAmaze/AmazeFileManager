@@ -22,6 +22,9 @@ package com.amaze.filemanager.asynchronous;
 
 import java.lang.ref.WeakReference;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.amaze.filemanager.application.AppConfig;
 import com.amaze.filemanager.database.UtilsHandler;
 import com.amaze.filemanager.database.models.OperationData;
@@ -31,6 +34,8 @@ import com.amaze.filemanager.utils.DataUtils;
 import androidx.annotation.NonNull;
 
 public class SaveOnDataUtilsChange implements DataUtils.DataChangeListener {
+  private static final Logger LOG = LoggerFactory.getLogger(SaveOnDataUtilsChange.class);
+
   private final UtilsHandler utilsHandler = AppConfig.getInstance().getUtilsHandler();
 
   private final WeakReference<Drawer> drawer;
@@ -51,7 +56,9 @@ public class SaveOnDataUtilsChange implements DataUtils.DataChangeListener {
 
   @Override
   public void onHistoryAdded(String path) {
-    utilsHandler.saveToDatabase(new OperationData(UtilsHandler.Operation.HISTORY, path));
+    utilsHandler
+        .saveToDatabase(new OperationData(UtilsHandler.Operation.HISTORY, path))
+        .subscribe(() -> {}, error -> LOG.error("Failed to save history entry", error));
   }
 
   @Override

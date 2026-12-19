@@ -79,11 +79,10 @@ class UtilsHandler(
                     .insert(Hidden(operationData.path))
                     .subscribeOn(Schedulers.io())
             Operation.HISTORY ->
-                utilitiesDatabase.historyEntryDao().run {
-                    deleteByPath(operationData.path)
-                        .andThen(insert(History(operationData.path)))
-                        .subscribeOn(Schedulers.io())
-                }
+                // Serialize visits and clears so rapid navigation preserves the order of the dialog.
+                Completable.fromAction {
+                    utilitiesDatabase.historyEntryDao().recordVisit(History(operationData.path))
+                }.subscribeOn(Schedulers.single())
             Operation.LIST ->
                 utilitiesDatabase
                     .listEntryDao()
@@ -141,11 +140,10 @@ class UtilsHandler(
                     .subscribeOn(Schedulers.io())
                     .subscribe()
             Operation.HISTORY ->
-                utilitiesDatabase
-                    .historyEntryDao()
-                    .deleteByPath(operationData.path)
-                    .subscribeOn(Schedulers.io())
-                    .subscribe()
+                Completable.fromAction {
+                    utilitiesDatabase.historyEntryDao().deleteByPath(operationData.path)
+                }.subscribeOn(Schedulers.single())
+                    .subscribe({}, { log.error("Failed to remove history entry", it) })
             Operation.LIST ->
                 utilitiesDatabase
                     .listEntryDao()
@@ -219,16 +217,12 @@ class UtilsHandler(
      * Get browse history in [LinkedList].
      */
     val historyLinkedList: LinkedList<String>
-        get() {
-            val paths = LinkedList<String>()
-            for (
-            history in utilitiesDatabase.historyEntryDao().list().subscribeOn(Schedulers.io())
-                .blockingGet()
-            ) {
-                paths.add(history.path)
-            }
-            return paths
-        }
+        get() =
+            LinkedList(
+                utilitiesDatabase.historyEntryDao().listPaths()
+                    .subscribeOn(Schedulers.single())
+                    .blockingGet(),
+            )
 
     /**
      * Return list of Hidden values
@@ -499,7 +493,8 @@ class UtilsHandler(
         when (table) {
             Operation.HISTORY ->
                 utilitiesDatabase.historyEntryDao().clear()
-                    .subscribeOn(Schedulers.io()).subscribe()
+                    .subscribeOn(Schedulers.single())
+                    .subscribe({}, { log.error("Failed to clear history", it) })
             else -> {}
         }
     }
