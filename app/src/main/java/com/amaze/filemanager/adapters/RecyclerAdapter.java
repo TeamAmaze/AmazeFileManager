@@ -579,6 +579,8 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
   public void setItems(
       @NonNull RecyclerView recyclerView, @NonNull List<LayoutElementParcelable> elements) {
     setItems(recyclerView, elements, true);
+    invalidateSelection();
+    invalidateActionMode();
   }
 
   private void setItems(
