@@ -29,6 +29,7 @@ import com.amaze.filemanager.adapters.data.LayoutElementParcelable
 import com.amaze.filemanager.database.CloudHandler
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
 import com.amaze.filemanager.filesystem.HybridFileParcelable
+import com.amaze.filemanager.filesystem.files.FileUtils
 import com.amaze.filemanager.filesystem.files.sort.DirSortBy
 import com.amaze.filemanager.filesystem.files.sort.SortBy
 import com.amaze.filemanager.filesystem.files.sort.SortOrder
@@ -37,7 +38,10 @@ import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstan
 import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_GRID_COLUMNS
 import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants.PREFERENCE_GRID_COLUMNS_DEFAULT
 import com.amaze.filemanager.utils.DataUtils
+import com.amaze.filemanager.utils.PreferenceUtils.DEFAULT_SAVED_PATHS
 import java.util.Objects
+
+private const val SAVED_LOCAL_PATH = "currentLocalPath"
 
 class MainFragmentViewModel : ViewModel() {
     var currentPath: String? = null
@@ -88,6 +92,31 @@ class MainFragmentViewModel : ViewModel() {
     var primaryColor = 0
     var primaryTwoColor = 0
     var stopAnims = true
+
+    fun saveLocalPath(
+        state: Bundle,
+        preferences: SharedPreferences,
+    ) {
+        if (::openMode.isInitialized && openMode == OpenMode.FILE &&
+            preferences.getBoolean(PreferencesConstants.PREFERENCE_SAVED_PATHS, DEFAULT_SAVED_PATHS)
+        ) {
+            currentPath?.let { state.putString(SAVED_LOCAL_PATH, it) }
+        }
+    }
+
+    fun restoreLocalPath(
+        state: Bundle?,
+        preferences: SharedPreferences,
+    ) {
+        val path = state?.getString(SAVED_LOCAL_PATH) ?: return
+        if (currentPath.isNullOrBlank() &&
+            preferences.getBoolean(PreferencesConstants.PREFERENCE_SAVED_PATHS, DEFAULT_SAVED_PATHS) &&
+            FileUtils.isPathAccessible(path, preferences)
+        ) {
+            currentPath = path
+            openMode = OpenMode.FILE
+        }
+    }
 
     /**
      * Initialize arguemnts from bundle in MainFragment
