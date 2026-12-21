@@ -46,7 +46,6 @@ class BookmarksPrefsFragment : BasePrefsFragment() {
         private val dataUtils = DataUtils.getInstance()!!
     }
 
-    private val position: MutableMap<Preference, Int> = HashMap()
     private var bookmarksList: PreferenceCategory? = null
 
     private val itemOnEditListener = { it: PathSwitchPreference ->
@@ -71,20 +70,10 @@ class BookmarksPrefsFragment : BasePrefsFragment() {
             }
 
         bookmarksList = findPreference("bookmarks_list")
-        reload()
-    }
-
-    private fun reload() {
-        for (p in position) {
-            bookmarksList?.removePreference(p.key)
-        }
-
-        position.clear()
-        for (i in dataUtils.books.indices) {
+        for (book in dataUtils.books) {
             val p = PathSwitchPreference(activity, itemOnEditListener, itemOnDeleteListener)
-            p.title = dataUtils.books[i][0]
-            p.summary = dataUtils.books[i][1]
-            position[p] = i
+            p.title = book[0]
+            p.summary = book[1]
             bookmarksList?.addPreference(p)
         }
     }
@@ -126,7 +115,6 @@ class BookmarksPrefsFragment : BasePrefsFragment() {
                     val p = PathSwitchPreference(activity, itemOnEditListener, itemOnDeleteListener)
                     p.title = txtShortcutName.text
                     p.summary = txtShortcutPath.text
-                    position[p] = dataUtils.books.size
                     bookmarksList?.addPreference(p)
                     val values =
                         arrayOf(
@@ -203,12 +191,10 @@ class BookmarksPrefsFragment : BasePrefsFragment() {
                     return@setOnClickListener
                 }
 
-                dataUtils.removeBook(position[p]!!)
-                position.remove(p)
+                dataUtils.removeBook(oldName, oldPath)
                 bookmarksList?.removePreference(p)
                 p.title = editText1.text
                 p.summary = editText2.text
-                position[p] = position.size
                 bookmarksList?.addPreference(p)
                 val values = arrayOf(editText1.text.toString(), editText2.text.toString())
                 dataUtils.addBook(values)
@@ -241,7 +227,7 @@ class BookmarksPrefsFragment : BasePrefsFragment() {
                 .build()
         dialog.getActionButton(DialogAction.POSITIVE)
             .setOnClickListener {
-                dataUtils.removeBook(position[p]!!)
+                dataUtils.removeBook(p.title.toString(), p.summary.toString())
                 utilsHandler.removeFromDatabase(
                     OperationData(
                         UtilsHandler.Operation.BOOKMARKS,
@@ -250,7 +236,6 @@ class BookmarksPrefsFragment : BasePrefsFragment() {
                     ),
                 )
                 bookmarksList?.removePreference(p)
-                position.remove(p)
                 dialog.dismiss()
             }
         dialog.show()
