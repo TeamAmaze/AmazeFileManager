@@ -166,6 +166,34 @@ class UtilsHandler(
     }
 
     /**
+     * Moves the stored grid or list view entry of [oldPath] to [newPath], replacing any stale entry
+     * already stored there. Blocks until the database is updated, so call it off the main thread.
+     */
+    fun moveViewPath(
+        operation: Operation,
+        oldPath: String,
+        newPath: String,
+    ) {
+        when (operation) {
+            Operation.GRID ->
+                utilitiesDatabase.gridEntryDao().run {
+                    deleteByPath(newPath)
+                        .andThen(insert(Grid(newPath)))
+                        .andThen(deleteByPath(oldPath))
+                }
+            Operation.LIST ->
+                utilitiesDatabase.listEntryDao().run {
+                    deleteByPath(newPath)
+                        .andThen(
+                            insert(com.amaze.filemanager.database.models.utilities.List(newPath)),
+                        )
+                        .andThen(deleteByPath(oldPath))
+                }
+            else -> throw IllegalArgumentException("Not a view operation: $operation")
+        }.subscribeOn(Schedulers.io()).blockingAwait()
+    }
+
+    /**
      * Create common bookmarks to database.
      */
     fun addCommonBookmarks() {
