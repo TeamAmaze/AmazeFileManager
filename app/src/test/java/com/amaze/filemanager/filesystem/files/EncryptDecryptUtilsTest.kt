@@ -62,4 +62,18 @@ class EncryptDecryptUtilsTest {
 
         assertEquals("file-password", found?.password?.value)
     }
+
+    /**
+     * A file deleted and encrypted again at the same path leaves two entries for that path. The
+     * password of the newest one is the one that was just set, so it has to win.
+     */
+    @Test
+    fun findClosestEntryPrefersTheNewestEntryOfTheSamePath() {
+        val path = "/storage/emulated/0/Vault/note.txt.aze"
+        val old = entry(1, path, "old1")
+        val new = entry(2, path, "new2")
+
+        assertEquals("new2", EncryptDecryptUtils.findClosestEntry(path, arrayOf(old, new))?.password?.value)
+        assertEquals("new2", EncryptDecryptUtils.findClosestEntry(path, arrayOf(new, old))?.password?.value)
+    }
 }

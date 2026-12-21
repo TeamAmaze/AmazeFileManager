@@ -294,15 +294,20 @@ object EncryptDecryptUtils {
         // find closest path which matches with database entry
         for (encryptedEntry in entries) {
             if (path.contains(encryptedEntry.path)) {
-                if (matchedEntry == null ||
-                    matchedEntry.path.length < encryptedEntry.path.length
-                ) {
+                if (matchedEntry == null || encryptedEntry.isBetterMatchThan(matchedEntry)) {
                     matchedEntry = encryptedEntry
                 }
             }
         }
         return matchedEntry
     }
+
+    /**
+     * A longer path is a closer match. A file encrypted again at the same path leaves several
+     * entries for that path, of which the newest holds the password set last.
+     */
+    private fun EncryptedEntry.isBetterMatchThan(other: EncryptedEntry) =
+        path.length > other.path.length || (path == other.path && id > other.id)
 
     interface EncryptButtonCallbackInterface {
         /**
