@@ -450,7 +450,7 @@ public class Operations {
         // TODO: run this only when the operation gets completed successfully
         MediaConnectionUtils.scanFile(context, file.path);
 
-        if (file.name.equals(FileUtils.NOMEDIA_FILE))
+        if (FileUtils.NOMEDIA_FILE.equals(file.getName(context)))
           MediaConnectionUtils.scanFile(context, file.getParent(context));
       }
     }.executeOnExecutor(executor);
