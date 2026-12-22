@@ -29,8 +29,10 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Set;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -570,20 +572,64 @@ public class LoadFilesListTask
       return null;
     }
 
-    List<LayoutElementParcelable> recentFiles = new ArrayList<>(20);
+    final MainFragment mainFragment = mainFragmentReference.get();
+
+    if (mainFragment == null) {
+      cancel(true);
+      return null;
+    }
+
+    final MainFragmentViewModel viewModel = mainFragment.getMainFragmentViewModel();
+
+    if (viewModel == null) {
+      cancel(true);
+      return null;
+    }
+
+    List<LayoutElementParcelable> recentFiles = new ArrayList<>(40);
+    // MediaStore may return both a recently modified directory and the files it wraps; keep
+    // track of the paths already listed so that the same file doesn't show up twice.
+    Set<String> listedPaths = new HashSet<>();
+    Calendar calendar = Calendar.getInstance();
+    calendar.set(Calendar.DAY_OF_YEAR, calendar.get(Calendar.DAY_OF_YEAR) - 2);
+    Date cutoffDate = calendar.getTime();
+
+    Cursor cursor = getRecentFilesCursor(context);
+    if (cursor == null) return recentFiles;
+    if (cursor.getCount() > 0 && cursor.moveToFirst()) {
+      do {
+        String filePath = cursor.getString(cursor.getColumnIndex(MediaStore.MediaColumns.DATA));
+        if (filePath == null) continue;
+        File f = new File(filePath);
+        if (f.isDirectory()) {
+          List<File> files = getFilesFromDirectory(mainFragment, filePath);
+          for (File file : files) {
+            compareFileAndAddToList(viewModel, recentFiles, listedPaths, cutoffDate, file);
+          }
+        } else {
+          compareFileAndAddToList(viewModel, recentFiles, listedPaths, cutoffDate, f);
+        }
+      } while (cursor.moveToNext());
+    }
+    cursor.close();
+    // Files listed via directory rows are appended in listing order; sort the result
+    // newest first as the MediaStore query alone used to guarantee.
+    Collections.sort(recentFiles, (lhs, rhs) -> -1 * Long.valueOf(lhs.date).compareTo(rhs.date));
+    return recentFiles;
+  }
+
+  @Nullable
+  private Cursor getRecentFilesCursor(Context c) {
     final String[] projection = {
       MediaStore.Files.FileColumns.DATA, MediaStore.Files.FileColumns.DATE_MODIFIED
     };
     final String selection = MediaStore.Files.FileColumns.DATA + " NOT LIKE ?";
     final String[] selectionArgs = new String[] {AppConfig.getTrashBinBasePath() + "%"};
-    Calendar c = Calendar.getInstance();
-    c.set(Calendar.DAY_OF_YEAR, c.get(Calendar.DAY_OF_YEAR) - 2);
-    Date d = c.getTime();
     Cursor cursor;
     try {
       if (SDK_INT >= Q) {
         Bundle queryArgs = new Bundle();
-        queryArgs.putInt(ContentResolver.QUERY_ARG_LIMIT, 20);
+        queryArgs.putInt(ContentResolver.QUERY_ARG_LIMIT, 100);
         queryArgs.putStringArray(
             ContentResolver.QUERY_ARG_SORT_COLUMNS,
             new String[] {MediaStore.Files.FileColumns.DATE_MODIFIED});
@@ -593,41 +639,71 @@ public class LoadFilesListTask
         queryArgs.putString(ContentResolver.QUERY_ARG_SQL_SELECTION, selection);
         queryArgs.putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, selectionArgs);
         cursor =
-            context
-                .getContentResolver()
+            c.getContentResolver()
                 .query(MediaStore.Files.getContentUri("external"), projection, queryArgs, null);
       } else {
         cursor =
-            context
-                .getContentResolver()
+            c.getContentResolver()
                 .query(
                     MediaStore.Files.getContentUri("external"),
                     projection,
                     selection,
                     selectionArgs,
-                    MediaStore.Files.FileColumns.DATE_MODIFIED + " DESC LIMIT 20");
+                    MediaStore.Files.FileColumns.DATE_MODIFIED + " DESC LIMIT 100");
       }
     } catch (SecurityException e) {
       // Storage permission denied; treat as no recent files instead of crashing.
-      return recentFiles;
+      return null;
     }
-    if (cursor == null) return recentFiles;
-    if (cursor.getCount() > 0 && cursor.moveToFirst()) {
-      do {
-        String path = cursor.getString(cursor.getColumnIndex(MediaStore.Files.FileColumns.DATA));
-        File f = new File(path);
-        if (d.compareTo(new Date(f.lastModified())) != 1 && !f.isDirectory()) {
-          HybridFileParcelable strings =
-              RootHelper.generateBaseFile(new File(path), showHiddenFiles);
-          if (strings != null) {
-            LayoutElementParcelable parcelable = createListParcelables(strings);
-            if (parcelable != null) recentFiles.add(parcelable);
-          }
+    return cursor;
+  }
+
+  private void compareFileAndAddToList(
+      @NonNull MainFragmentViewModel viewModel,
+      List<LayoutElementParcelable> recentFiles,
+      Set<String> listedPaths,
+      Date cutoffDate,
+      File file) {
+    // list only the files modified within the last two days, and each of them exactly once
+    if (cutoffDate.compareTo(new Date(file.lastModified())) != 1
+        && !file.isDirectory()
+        && !listedPaths.contains(file.getPath())) {
+      HybridFileParcelable strings = RootHelper.generateBaseFile(file, showHiddenFiles);
+      if (strings != null) {
+        LayoutElementParcelable parcelable = createListParcelables(strings);
+        if (parcelable != null) {
+          listedPaths.add(file.getPath());
+          recentFiles.add(parcelable);
+          viewModel.incrementFileCount();
         }
-      } while (cursor.moveToNext());
+      }
     }
-    cursor.close();
-    return recentFiles;
+  }
+
+  /**
+   * Fetches the files in the given directory via the common list files mechanism.
+   *
+   * @param mainFragment the main fragment, to resolve the root explorer preference
+   * @param filePath the path of the directory to list; the listing is not recursive
+   * @return List of files in the directory.
+   */
+  private List<File> getFilesFromDirectory(@NonNull MainFragment mainFragment, String filePath) {
+
+    List<File> files = new ArrayList<>();
+
+    ListFilesCommand.INSTANCE.listFiles(
+        filePath,
+        mainFragment.requireMainActivity().isRootExplorer(),
+        showHiddenFiles,
+        mode -> {
+          return null;
+        },
+        hybridFileParcelable -> {
+          files.add(hybridFileParcelable.getFile());
+          return null;
+        });
+
+    return files;
   }
 
   private @Nullable List<LayoutElementParcelable> listTrashBinFiles() {
