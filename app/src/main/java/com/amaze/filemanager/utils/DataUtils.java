@@ -31,6 +31,7 @@ import org.slf4j.LoggerFactory;
 import com.amaze.filemanager.R;
 import com.amaze.filemanager.adapters.data.LayoutElementParcelable;
 import com.amaze.filemanager.application.AppConfig;
+import com.amaze.filemanager.database.UtilsHandler;
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode;
 import com.amaze.filemanager.models.LanguageModel;
 import com.cloudrail.si.interfaces.CloudStorage;
@@ -409,6 +410,25 @@ public class DataUtils {
     }
     if (dataChangeListener != null) {
       dataChangeListener.onHiddenFileRemoved(i);
+    }
+  }
+
+  public void renameHiddenFiles(final String oldPath, final String newPath) {
+    synchronized (hiddenfiles) {
+      ArrayList<String> oldPaths = new ArrayList<>();
+      ArrayList<String> newPaths = new ArrayList<>();
+      for (CharSequence key : hiddenfiles.getKeysStartingWith("")) {
+        String path = key.toString();
+        String renamedPath = UtilsHandler.renameHiddenPath(path, oldPath, newPath);
+        if (renamedPath != null) {
+          oldPaths.add(path);
+          newPaths.add(renamedPath);
+        }
+      }
+      for (int i = 0; i < oldPaths.size(); i++) {
+        hiddenfiles.remove(oldPaths.get(i));
+        hiddenfiles.put(newPaths.get(i), VoidValue.SINGLETON);
+      }
     }
   }
 
