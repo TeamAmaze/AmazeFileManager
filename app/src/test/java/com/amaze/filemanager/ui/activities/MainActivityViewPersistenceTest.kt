@@ -57,6 +57,9 @@ class MainActivityViewPersistenceTest : AbstractMainActivityTestBase() {
         }
     }
 
+    /**
+     * Runs the io scheduler inline and starts with empty tables.
+     */
     @Before
     fun runIoSchedulerSynchronously() {
         RxJavaPlugins.setIoSchedulerHandler { Schedulers.trampoline() }
@@ -64,11 +67,17 @@ class MainActivityViewPersistenceTest : AbstractMainActivityTestBase() {
         AppConfig.getInstance().utilitiesDatabase.clearAllTables()
     }
 
+    /**
+     * Restores the default RxJava plugins so other tests are not affected.
+     */
     @After
     fun resetRxPlugins() {
         RxJavaPlugins.reset()
     }
 
+    /**
+     * Choosing grid view from the options menu stores the folder in the grid table.
+     */
     @Test
     fun switchingToGridViewIsWrittenToTheDatabase() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
@@ -86,6 +95,9 @@ class MainActivityViewPersistenceTest : AbstractMainActivityTestBase() {
         }
     }
 
+    /**
+     * Choosing list view again moves the folder from the grid table to the list table.
+     */
     @Test
     fun switchingBackToListViewReplacesTheGridEntryInTheDatabase() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->

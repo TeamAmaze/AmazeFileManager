@@ -67,6 +67,9 @@ class SaveOnDataUtilsChangeTest {
     private val utilsHandler = AppConfig.getInstance().utilsHandler
     private val listener = SaveOnDataUtilsChange(mock(Drawer::class.java))
 
+    /**
+     * Runs the io scheduler inline and starts every test with empty tables.
+     */
     @Before
     fun setUp() {
         RxAndroidPlugins.reset()
@@ -76,6 +79,9 @@ class SaveOnDataUtilsChangeTest {
         AppConfig.getInstance().utilitiesDatabase.clearAllTables()
     }
 
+    /**
+     * A hidden file added in memory is also stored in the database.
+     */
     @Test
     fun hiddenFileIsWrittenToTheDatabase() {
         listener.onHiddenFileAdded("/storage/hidden")
@@ -83,6 +89,9 @@ class SaveOnDataUtilsChangeTest {
         assertNotNull(utilsHandler.hiddenFilesConcurrentRadixTree.getValueForExactKey("/storage/hidden"))
     }
 
+    /**
+     * A history entry added in memory is also stored in the database.
+     */
     @Test
     fun historyEntryIsWrittenToTheDatabase() {
         listener.onHistoryAdded("/storage/visited")
@@ -90,6 +99,9 @@ class SaveOnDataUtilsChangeTest {
         assertEquals(listOf("/storage/visited"), utilsHandler.historyLinkedList.toList())
     }
 
+    /**
+     * A bookmark added in memory is also stored in the database.
+     */
     @Test
     fun bookmarkIsWrittenToTheDatabase() {
         listener.onBookAdded(arrayOf("Shortcut", "/storage/shortcut"), false)
