@@ -275,21 +275,39 @@ object EncryptDecryptUtils {
     @JvmStatic
     @Throws(GeneralSecurityException::class, IOException::class)
     private fun findEncryptedEntry(path: String): EncryptedEntry? {
-        val handler = CryptHandler
+        return findClosestEntry(path, CryptHandler.allEntries)
+    }
 
+    /**
+     * Finds the entry whose path is the closest match to [path] among [entries].
+     *
+     * @param path the path to match with
+     * @param entries the entries stored in database
+     * @return the entry, or null if no entry path is contained in [path]
+     */
+    @JvmStatic
+    internal fun findClosestEntry(
+        path: String,
+        entries: Array<EncryptedEntry>,
+    ): EncryptedEntry? {
         var matchedEntry: EncryptedEntry? = null
         // find closest path which matches with database entry
-        for (encryptedEntry in handler.allEntries) {
+        for (encryptedEntry in entries) {
             if (path.contains(encryptedEntry.path)) {
-                if (matchedEntry == null ||
-                    matchedEntry.path.length < encryptedEntry.path.length
-                ) {
+                if (matchedEntry == null || encryptedEntry.isBetterMatchThan(matchedEntry)) {
                     matchedEntry = encryptedEntry
                 }
             }
         }
         return matchedEntry
     }
+
+    /**
+     * A longer path is a closer match. A file encrypted again at the same path leaves several
+     * entries for that path, of which the newest holds the password set last.
+     */
+    private fun EncryptedEntry.isBetterMatchThan(other: EncryptedEntry) =
+        path.length > other.path.length || (path == other.path && id > other.id)
 
     interface EncryptButtonCallbackInterface {
         /**
