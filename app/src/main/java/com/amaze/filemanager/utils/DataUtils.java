@@ -516,6 +516,20 @@ public class DataUtils {
     filesGridOrList.put(path, value);
   }
 
+  /** Forgets the grid or list view stored for exactly this path. */
+  public void removePathFromGridOrList(String path) {
+    filesGridOrList.remove(path);
+  }
+
+  /** Moves the grid or list view stored for exactly {@code oldPath} to {@code newPath}. */
+  public void movePathInGridOrList(String oldPath, String newPath) {
+    Integer value = filesGridOrList.getValueForExactKey(oldPath);
+    if (value != null) {
+      filesGridOrList.remove(oldPath);
+      filesGridOrList.put(newPath, value);
+    }
+  }
+
   public int getListOrGridForPath(String path, int defaultValue) {
     Integer value = filesGridOrList.getValueForLongestKeyPrefixing(path);
     return value != null ? value : defaultValue;
