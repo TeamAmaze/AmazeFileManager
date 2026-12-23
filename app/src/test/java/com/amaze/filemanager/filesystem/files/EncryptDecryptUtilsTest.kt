@@ -29,6 +29,10 @@ import org.junit.Test
  * Tests for [EncryptDecryptUtils.findClosestEntry].
  */
 class EncryptDecryptUtilsTest {
+    private companion object {
+        const val VAULT_NOTE = "/storage/emulated/0/Vault/note.txt.aze"
+    }
+
     private fun entry(
         id: Int,
         path: String,
@@ -53,11 +57,11 @@ class EncryptDecryptUtilsTest {
     @Test
     fun findClosestEntryPrefersTheLongestMatchingPath() {
         val folder = entry(1, "/storage/emulated/0/Vault", "folder-password")
-        val file = entry(2, "/storage/emulated/0/Vault/note.txt.aze", "file-password")
+        val file = entry(2, VAULT_NOTE, "file-password")
 
         val found =
             EncryptDecryptUtils.findClosestEntry(
-                "/storage/emulated/0/Vault/note.txt.aze",
+                VAULT_NOTE,
                 arrayOf(folder, file),
             )
 
@@ -70,7 +74,7 @@ class EncryptDecryptUtilsTest {
      */
     @Test
     fun findClosestEntryPrefersTheNewestEntryOfTheSamePath() {
-        val path = "/storage/emulated/0/Vault/note.txt.aze"
+        val path = VAULT_NOTE
         val old = entry(1, path, "old1")
         val new = entry(2, path, "new2")
 
