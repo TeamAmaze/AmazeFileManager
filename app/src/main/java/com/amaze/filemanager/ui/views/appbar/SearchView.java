@@ -40,6 +40,7 @@ import com.amaze.filemanager.filesystem.files.sort.SortOrder;
 import com.amaze.filemanager.filesystem.files.sort.SortType;
 import com.amaze.filemanager.ui.activities.MainActivity;
 import com.amaze.filemanager.ui.activities.MainActivityViewModel;
+import com.amaze.filemanager.ui.fragments.MainFragment;
 import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants;
 import com.amaze.filemanager.ui.theme.AppTheme;
 import com.amaze.filemanager.utils.Utils;
@@ -70,6 +71,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.AppCompatEditText;
 import androidx.appcompat.widget.AppCompatImageView;
@@ -171,8 +173,9 @@ public class SearchView {
 
     clearImageView.setOnClickListener(
         v -> {
-          // observers of last search are removed to stop updating the results
-          cancelLastSearch();
+          MainFragment fragment = getSearchFragment();
+          if (fragment == null) return;
+          cancelLastSearch(fragment);
 
           searchViewEditText.setText("");
           clearRecyclerView();
@@ -211,20 +214,21 @@ public class SearchView {
 
     deepSearchButton.setOnClickListener(
         v -> {
+          MainFragment fragment = getSearchFragment();
+          if (fragment == null) return;
           String s = getSearchTerm();
 
-          cancelLastSearch();
+          cancelLastSearch(fragment);
 
           if (searchMode == 1) {
 
             saveRecentPreference(s);
 
-            mainActivity
-                .getCurrentMainFragment()
+            fragment
                 .getMainActivityViewModel()
                 .indexedSearch(mainActivity, s)
                 .observe(
-                    mainActivity.getCurrentMainFragment().getViewLifecycleOwner(),
+                    fragment.getViewLifecycleOwner(),
                     hybridFileParcelables -> updateResultList(hybridFileParcelables, s));
 
             searchMode = 2;
@@ -233,12 +237,11 @@ public class SearchView {
 
           } else if (searchMode == 2) {
 
-            mainActivity
-                .getCurrentMainFragment()
+            fragment
                 .getMainActivityViewModel()
                 .deepSearch(mainActivity, s)
                 .observe(
-                    mainActivity.getCurrentMainFragment().getViewLifecycleOwner(),
+                    fragment.getViewLifecycleOwner(),
                     hybridFileParcelables -> updateResultList(hybridFileParcelables, s));
 
             deepSearchContainer.setVisibility(View.GONE);
@@ -248,9 +251,16 @@ public class SearchView {
     initSearchViewColor(mainActivity);
   }
 
-  @SuppressWarnings("ConstantConditions")
-  private boolean onSearch(boolean shouldSave) {
+  /** The activity owns the overlay, but only a live file browser can handle its callbacks. */
+  private @Nullable MainFragment getSearchFragment() {
+    if (searchViewLayout.getVisibility() != View.VISIBLE) return null;
+    MainFragment fragment = mainActivity.getCurrentMainFragment();
+    return fragment != null && fragment.isAdded() && fragment.getView() != null ? fragment : null;
+  }
 
+  private boolean onSearch(boolean shouldSave) {
+    MainFragment fragment = getSearchFragment();
+    if (fragment == null) return false;
     String s = getSearchTerm();
 
     if (s.isEmpty()) {
@@ -259,14 +269,14 @@ public class SearchView {
       return false;
     }
 
-    basicSearch(s);
+    basicSearch(fragment, s);
 
     if (shouldSave) saveRecentPreference(s);
 
     return true;
   }
 
-  private void basicSearch(String s) {
+  private void basicSearch(MainFragment fragment, String s) {
 
     clearRecyclerView();
 
@@ -274,8 +284,7 @@ public class SearchView {
     searchResultsSortButton.setVisibility(View.VISIBLE);
     searchResultsSortHintTV.setVisibility(View.VISIBLE);
 
-    OpenMode openMode =
-        mainActivity.getCurrentMainFragment().getMainFragmentViewModel().getOpenMode();
+    OpenMode openMode = fragment.getMainFragmentViewModel().getOpenMode();
 
     if (openMode == OpenMode.CUSTOM || openMode == OpenMode.TRASH_BIN) {
       deepSearchContainer.setVisibility(View.GONE);
@@ -286,12 +295,11 @@ public class SearchView {
       deepSearchButton.setText(mainActivity.getString(R.string.try_indexed_search));
     }
 
-    mainActivity
-        .getCurrentMainFragment()
+    fragment
         .getMainActivityViewModel()
         .basicSearch(mainActivity, s)
         .observe(
-            mainActivity.getCurrentMainFragment().getViewLifecycleOwner(),
+            fragment.getViewLifecycleOwner(),
             hybridFileParcelables -> updateResultList(hybridFileParcelables, s));
   }
 
@@ -350,13 +358,15 @@ public class SearchView {
 
       chip.setOnClickListener(
           v -> {
+            MainFragment fragment = getSearchFragment();
+            if (fragment == null) return;
             String s = ((Chip) v).getText().toString();
 
             searchViewEditText.setText(s);
 
             Utils.hideKeyboard(mainActivity);
 
-            basicSearch(s);
+            basicSearch(fragment, s);
           });
     }
   }
@@ -432,6 +442,7 @@ public class SearchView {
 
           @Override
           public void onAnimationEnd(Animator animation) {
+            if (searchViewLayout.getVisibility() != View.VISIBLE) return;
             searchViewEditText.requestFocus();
             InputMethodManager imm =
                 (InputMethodManager) mainActivity.getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -479,11 +490,13 @@ public class SearchView {
   }
 
   private void onSortTypeSelected(MaterialDialog dialog, int index, SortOrder sortOrder) {
-    this.sortType = new SortType(SortBy.getSortBy(index), sortOrder);
     dialog.dismiss();
+    MainFragment fragment = getSearchFragment();
+    if (fragment == null) return;
+    this.sortType = new SortType(SortBy.getSortBy(index), sortOrder);
     updateSearchResultsSortButtonDisplay();
     LiveData<List<SearchResult>> lastSearchLiveData =
-        mainActivity.getCurrentMainFragment().getMainActivityViewModel().getLastSearchLiveData();
+        fragment.getMainActivityViewModel().getLastSearchLiveData();
     updateResultList(lastSearchLiveData.getValue(), getSearchTerm());
   }
 
@@ -524,6 +537,24 @@ public class SearchView {
         null, null, orderDrawable, null);
   }
 
+  /** Close immediately before the drawer replaces the file browser and its toolbar actions. */
+  public void dismissForNavigation() {
+    if (searchViewLayout.getVisibility() != View.VISIBLE) return;
+    MainFragment fragment = getSearchFragment();
+    if (fragment != null) cancelLastSearch(fragment);
+    Utils.hideKeyboard(mainActivity);
+    searchViewEditText.setText("");
+    searchViewLayout.setVisibility(View.GONE);
+    enabled = false;
+    resetSearchUi();
+  }
+
+  private void resetSearchUi() {
+    clearRecyclerView();
+    mainActivity.hideSmokeScreen();
+    mainActivity.showFab();
+  }
+
   /** hide search view with a circular reveal animation */
   public void hideSearchView() {
     final int END_RADIUS = 16;
@@ -549,11 +580,7 @@ public class SearchView {
       animator = ObjectAnimator.ofFloat(searchViewLayout, "alpha", 1f, 0f);
     }
 
-    clearRecyclerView();
-
-    // removing background fade view
-    mainActivity.hideSmokeScreen();
-    mainActivity.showFab();
+    resetSearchUi();
     animator.setInterpolator(new AccelerateDecelerateInterpolator());
     animator.setDuration(600);
     animator.start();
@@ -654,14 +681,11 @@ public class SearchView {
     return searchViewEditText.getText().toString().trim();
   }
 
-  private void cancelLastSearch() {
-    MainActivityViewModel viewModel =
-        mainActivity.getCurrentMainFragment().getMainActivityViewModel();
+  private void cancelLastSearch(MainFragment fragment) {
+    MainActivityViewModel viewModel = fragment.getMainActivityViewModel();
 
     // remove all observers
-    viewModel
-        .getLastSearchLiveData()
-        .removeObservers(mainActivity.getCurrentMainFragment().getViewLifecycleOwner());
+    viewModel.getLastSearchLiveData().removeObservers(fragment.getViewLifecycleOwner());
 
     // stop the job
     Job lastJob = viewModel.getLastSearchJob();
