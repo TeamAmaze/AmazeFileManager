@@ -40,10 +40,11 @@ class EncryptDecryptUtilsTest {
      */
     @Test
     fun findClosestEntryReturnsNullWithoutMatch() {
+        val path = "/storage/emulated/0/note.txt.aze"
         val entries = arrayOf(entry(1, "/storage/emulated/0/other.txt.aze", "pw"))
 
-        assertNull(EncryptDecryptUtils.findClosestEntry("/storage/emulated/0/note.txt.aze", entries))
-        assertNull(EncryptDecryptUtils.findClosestEntry("/storage/emulated/0/note.txt.aze", emptyArray<EncryptedEntry>()))
+        assertNull(EncryptDecryptUtils.findClosestEntry(path, entries))
+        assertNull(EncryptDecryptUtils.findClosestEntry(path, emptyArray<EncryptedEntry>()))
     }
 
     /**
