@@ -39,6 +39,12 @@ import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
+private const val INITIAL_PATH = "/storage/initial"
+
+/**
+ * Tests saving and restoring a tab's current local folder in [MainFragmentViewModel], as happens when
+ * Android recreates the fragment after its process was killed in the background.
+ */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [Build.VERSION_CODES.R], application = Application::class)
 class MainFragmentPathTest {
@@ -49,10 +55,13 @@ class MainFragmentPathTest {
     private val arguments =
         Bundle().apply {
             putString("home", "/storage/home")
-            putString("lastpath", "/storage/initial")
+            putString("lastpath", INITIAL_PATH)
             putInt("no", 2)
         }
 
+    /**
+     * Start each test with empty preferences, so that "Remember paths" has its default value.
+     */
     @Before
     fun setUp() {
         preferences =
@@ -62,6 +71,9 @@ class MainFragmentPathTest {
         preferences.edit().clear().putBoolean(PREFERENCE_ROOTMODE, true).apply()
     }
 
+    /**
+     * Save the state of a tab that was launched with [arguments] and then moved to [path].
+     */
     private fun save(
         path: String,
         mode: OpenMode = OpenMode.FILE,
@@ -73,12 +85,19 @@ class MainFragmentPathTest {
         return Bundle().also { original.saveLocalPath(it, preferences) }
     }
 
+    /**
+     * Restore [state] into a new view model, in the same order as MainFragment.onCreate().
+     */
     private fun restore(state: Bundle): MainFragmentViewModel =
         MainFragmentViewModel().apply {
             restoreLocalPath(state, preferences)
             initBundleArguments(arguments)
         }
 
+    /**
+     * A recreated tab opens the folder it was showing, not the one it was launched with. Its home and
+     * tab number still come from the launch arguments.
+     */
     @Test
     fun recreatedTabResumesItsCurrentFolderAndKeepsItsHomeAndNumber() {
         val current = folders.newFolder("Music").absolutePath
@@ -89,14 +108,22 @@ class MainFragmentPathTest {
         assertEquals(2, restored.no)
     }
 
+    /**
+     * If the saved folder was deleted in the meantime, the tab opens the folder from the launch
+     * arguments.
+     */
     @Test
     fun missingFolderFallsBackToLaunchArguments() {
         val folder = folders.newFolder("removed")
         val state = save(folder.absolutePath)
         assertTrue(folder.delete())
-        assertEquals("/storage/initial", restore(state).currentPath)
+        assertEquals(INITIAL_PATH, restore(state).currentPath)
     }
 
+    /**
+     * If the view model survived, for example on rotation, its current folder is newer than the saved
+     * one and must not be overwritten.
+     */
     @Test
     fun retainedViewModelKeepsNewerNavigation() {
         val state = save(folders.newFolder("earlier").absolutePath)
@@ -107,13 +134,17 @@ class MainFragmentPathTest {
         assertEquals("/storage/newer", retained.currentPath)
     }
 
+    /**
+     * Folders of non-local tabs are never saved. With "Remember paths" turned off, a local folder is
+     * not saved, and one that was saved earlier is not restored.
+     */
     @Test
     fun disabledPathSavingAndRemoteTabsDoNotSavePaths() {
         val folder = folders.newFolder("private").absolutePath
         assertTrue(save(folder, OpenMode.SMB).isEmpty)
         val saved = save(folder)
         preferences.edit().putBoolean(PREFERENCE_SAVED_PATHS, false).apply()
-        assertEquals("/storage/initial", restore(saved).currentPath)
+        assertEquals(INITIAL_PATH, restore(saved).currentPath)
         assertTrue(save(folder).isEmpty)
     }
 }

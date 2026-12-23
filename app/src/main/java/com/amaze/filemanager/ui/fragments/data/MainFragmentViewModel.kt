@@ -93,6 +93,10 @@ class MainFragmentViewModel : ViewModel() {
     var primaryTwoColor = 0
     var stopAnims = true
 
+    /**
+     * Save the current folder to [state], so that the tab can reopen it after process death.
+     * Does nothing for non-local tabs, or if "Remember paths" is turned off.
+     */
     fun saveLocalPath(
         state: Bundle,
         preferences: SharedPreferences,
@@ -104,6 +108,13 @@ class MainFragmentViewModel : ViewModel() {
         }
     }
 
+    /**
+     * Restore the folder saved by [saveLocalPath]. Call this before [initBundleArguments], which only
+     * fills in the path if there is none yet.
+     *
+     * Does nothing if this view model already has a path, if "Remember paths" is turned off, or if the
+     * saved folder is no longer accessible.
+     */
     fun restoreLocalPath(
         state: Bundle?,
         preferences: SharedPreferences,
