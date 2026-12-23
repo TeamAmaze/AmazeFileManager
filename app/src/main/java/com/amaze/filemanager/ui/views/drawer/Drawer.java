@@ -281,7 +281,10 @@ public class Drawer implements NavigationView.OnNavigationItemSelectedListener {
 
   public void refreshDrawer() {
     Menu menu = navView.getMenu();
+    DrawerViewModel model = new ViewModelProvider(mainActivity).get(DrawerViewModel.class);
+    String selectedPath = model.resetDrawerMetadata(navView.getSelected());
     menu.clear();
+    dataUtils.clearDrawerPaths();
     actionViewStateManager.deselectCurrentActionView();
 
     int order = 0;
@@ -644,6 +647,12 @@ public class Drawer implements NavigationView.OnNavigationItemSelectedListener {
 
     for (int group : GROUPS) {
       menu.setGroupCheckable(group, true, true);
+    }
+
+    if (selectedPath != null) {
+      navView.deselectItems();
+      selectCorrectDrawerItemForPath(selectedPath);
+      return;
     }
 
     MenuItem item = navView.getSelected();
