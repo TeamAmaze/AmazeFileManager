@@ -62,6 +62,14 @@ import org.robolectric.annotation.Config
 )
 class FolderSettingsTest {
     companion object {
+        private const val OLD_FOLDER = "/storage/TestA"
+        private const val NEW_FOLDER = "/storage/TestB"
+        private const val SUBFOLDER = "/storage/TestA/sub"
+        private const val MOVED_SUBFOLDER = "/storage/TestB/sub"
+        private const val SIBLING = "/storage/TestAB"
+        private const val OLD_SORT_FOLDER = "/storage/SortMe"
+        private const val NEW_SORT_FOLDER = "/storage/SortMe2"
+
         /**
          * Enforce use of in-mem databases during test.
          */
@@ -81,6 +89,9 @@ class FolderSettingsTest {
     private val dataUtils = DataUtils.getInstance()
     private val utilsHandler: UtilsHandler = AppConfig.getInstance().utilsHandler
 
+    /**
+     * Runs the io scheduler inline and starts every test with empty tables and settings.
+     */
     @Before
     fun setUp() {
         RxAndroidPlugins.reset()
@@ -104,60 +115,75 @@ class FolderSettingsTest {
         )
     }
 
+    /**
+     * The grid view stored for a folder follows it to its new path.
+     */
     @Test
     fun renamedFolderKeepsItsGridView() {
-        saveView(UtilsHandler.Operation.GRID, "/storage/TestA")
+        saveView(UtilsHandler.Operation.GRID, OLD_FOLDER)
 
-        FolderSettings.moveToRenamedPath(context, "/storage/TestA", "/storage/TestB")
+        FolderSettings.moveToRenamedPath(context, OLD_FOLDER, NEW_FOLDER)
 
-        assertEquals(DataUtils.GRID, dataUtils.getListOrGridForPath("/storage/TestB", DataUtils.LIST))
-        assertEquals(listOf("/storage/TestB"), utilsHandler.gridViewList)
+        assertEquals(DataUtils.GRID, dataUtils.getListOrGridForPath(NEW_FOLDER, DataUtils.LIST))
+        assertEquals(listOf(NEW_FOLDER), utilsHandler.gridViewList)
     }
 
+    /**
+     * A grid view that was never written to the database follows the folder too.
+     */
     @Test
     fun renamedFolderKeepsAGridViewThatIsOnlyKnownInMemory() {
-        dataUtils.setPathAsGridOrList("/storage/TestA", DataUtils.GRID)
+        dataUtils.setPathAsGridOrList(OLD_FOLDER, DataUtils.GRID)
 
-        FolderSettings.moveToRenamedPath(context, "/storage/TestA", "/storage/TestB")
+        FolderSettings.moveToRenamedPath(context, OLD_FOLDER, NEW_FOLDER)
 
-        assertEquals(DataUtils.GRID, dataUtils.getListOrGridForPath("/storage/TestB", DataUtils.LIST))
-        assertEquals(DataUtils.LIST, dataUtils.getListOrGridForPath("/storage/TestA", DataUtils.LIST))
+        assertEquals(DataUtils.GRID, dataUtils.getListOrGridForPath(NEW_FOLDER, DataUtils.LIST))
+        assertEquals(DataUtils.LIST, dataUtils.getListOrGridForPath(OLD_FOLDER, DataUtils.LIST))
     }
 
+    /**
+     * A new folder created with the old name opens with the default view.
+     */
     @Test
     fun newFolderWithTheOldNameDoesNotInheritTheGridView() {
-        saveView(UtilsHandler.Operation.GRID, "/storage/TestA")
+        saveView(UtilsHandler.Operation.GRID, OLD_FOLDER)
 
-        FolderSettings.moveToRenamedPath(context, "/storage/TestA", "/storage/TestB")
+        FolderSettings.moveToRenamedPath(context, OLD_FOLDER, NEW_FOLDER)
 
-        assertEquals(DataUtils.LIST, dataUtils.getListOrGridForPath("/storage/TestA", DataUtils.LIST))
+        assertEquals(DataUtils.LIST, dataUtils.getListOrGridForPath(OLD_FOLDER, DataUtils.LIST))
     }
 
+    /**
+     * Subfolders move with the renamed folder, a sibling with a similar name does not.
+     */
     @Test
     fun renamedFolderKeepsTheViewOfItsSubfoldersAndLeavesSiblingsAlone() {
-        saveView(UtilsHandler.Operation.LIST, "/storage/TestA/sub")
-        saveView(UtilsHandler.Operation.GRID, "/storage/TestAB")
+        saveView(UtilsHandler.Operation.LIST, SUBFOLDER)
+        saveView(UtilsHandler.Operation.GRID, SIBLING)
 
-        FolderSettings.moveToRenamedPath(context, "/storage/TestA", "/storage/TestB")
+        FolderSettings.moveToRenamedPath(context, OLD_FOLDER, NEW_FOLDER)
 
-        assertEquals(listOf("/storage/TestB/sub"), utilsHandler.listViewList)
-        assertEquals(listOf("/storage/TestAB"), utilsHandler.gridViewList)
-        assertEquals(DataUtils.GRID, dataUtils.getListOrGridForPath("/storage/TestAB", DataUtils.LIST))
+        assertEquals(listOf(MOVED_SUBFOLDER), utilsHandler.listViewList)
+        assertEquals(listOf(SIBLING), utilsHandler.gridViewList)
+        assertEquals(DataUtils.GRID, dataUtils.getListOrGridForPath(SIBLING, DataUtils.LIST))
     }
 
+    /**
+     * The 'Only this folder' sort follows the folder to its new path.
+     */
     @Test
     fun renamedFolderKeepsItsOnlyThisFolderSort() {
         val sortType = SortType(SortBy.SIZE, SortOrder.DESC)
         val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-        preferences.edit().putStringSet(PREFERENCE_SORTBY_ONLY_THIS, setOf("/storage/SortMe")).commit()
-        SortHandler.getInstance().addEntry("/storage/SortMe", sortType)
+        preferences.edit().putStringSet(PREFERENCE_SORTBY_ONLY_THIS, setOf(OLD_SORT_FOLDER)).commit()
+        SortHandler.getInstance().addEntry(OLD_SORT_FOLDER, sortType)
 
-        FolderSettings.moveToRenamedPath(context, "/storage/SortMe", "/storage/SortMe2")
+        FolderSettings.moveToRenamedPath(context, OLD_SORT_FOLDER, NEW_SORT_FOLDER)
 
-        assertEquals(sortType, SortHandler.getSortType(context, "/storage/SortMe2"))
-        assertNull(SortHandler.getInstance().findEntry("/storage/SortMe"))
+        assertEquals(sortType, SortHandler.getSortType(context, NEW_SORT_FOLDER))
+        assertNull(SortHandler.getInstance().findEntry(OLD_SORT_FOLDER))
         assertEquals(
-            setOf("/storage/SortMe2"),
+            setOf(NEW_SORT_FOLDER),
             preferences.getStringSet(PREFERENCE_SORTBY_ONLY_THIS, emptySet()),
         )
     }

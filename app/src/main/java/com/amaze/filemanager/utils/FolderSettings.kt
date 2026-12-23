@@ -60,12 +60,12 @@ object FolderSettings {
             Triple(UtilsHandler.Operation.GRID, DataUtils.GRID, utilsHandler.gridViewList),
             Triple(UtilsHandler.Operation.LIST, DataUtils.LIST, utilsHandler.listViewList),
         ).forEach { (operation, layout, paths) ->
-            paths.forEach { path ->
-                val moved = path.rebase(from, to) ?: return@forEach
-                utilsHandler.moveViewPath(operation, path, moved)
-                dataUtils.removePathFromGridOrList(path)
-                dataUtils.setPathAsGridOrList(moved, layout)
-            }
+            paths.mapNotNull { path -> path.rebase(from, to)?.let { path to it } }
+                .forEach { (path, moved) ->
+                    utilsHandler.moveViewPath(operation, path, moved)
+                    dataUtils.removePathFromGridOrList(path)
+                    dataUtils.setPathAsGridOrList(moved, layout)
+                }
         }
     }
 
