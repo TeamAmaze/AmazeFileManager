@@ -25,6 +25,7 @@ import android.os.Environment
 import android.text.InputType
 import androidx.preference.Preference
 import androidx.preference.PreferenceManager
+import com.afollestad.materialdialogs.DialogAction
 import com.afollestad.materialdialogs.MaterialDialog
 import com.afollestad.materialdialogs.folderselector.FolderChooserDialog
 import com.amaze.filemanager.R
@@ -121,11 +122,15 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
                 TrashBinConfig.RETENTION_NUM_OF_FILES,
             )
         dialogBuilder.inputType(InputType.TYPE_CLASS_NUMBER)
+        dialogBuilder.alwaysCallInputCallback()
         dialogBuilder.input(
             "",
             "$numOfFiles",
             true,
-        ) { _, _ -> }
+        ) { dialog, input ->
+            dialog.getActionButton(DialogAction.POSITIVE).isEnabled =
+                input.toString().toIntOrNull() != null
+        }
         dialogBuilder.theme(
             activity.utilsProvider.appTheme.materialDialogTheme,
         )
@@ -136,10 +141,11 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
         dialogBuilder.negativeColor(activity.accent)
         dialogBuilder.neutralColor(activity.accent)
         dialogBuilder.onPositive { dialog, _ ->
-            val inputText = dialog.inputEditText?.text.toString()
+            val value =
+                dialog.inputEditText?.text?.toString()?.toIntOrNull() ?: return@onPositive
             sharedPrefs.edit().putInt(
                 PreferencesConstants.KEY_TRASH_BIN_RETENTION_NUM_OF_FILES,
-                inputText.toInt(),
+                value,
             ).apply()
         }
         dialogBuilder.onNeutral { _, _ ->
@@ -164,11 +170,15 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
                 TrashBinConfig.RETENTION_DAYS_INFINITE,
             )
         dialogBuilder.inputType(InputType.TYPE_CLASS_NUMBER)
+        dialogBuilder.alwaysCallInputCallback()
         dialogBuilder.input(
             "",
             "$days",
             true,
-        ) { _, _ -> }
+        ) { dialog, input ->
+            dialog.getActionButton(DialogAction.POSITIVE).isEnabled =
+                input.toString().toIntOrNull() != null
+        }
         dialogBuilder.theme(
             activity.utilsProvider.appTheme.materialDialogTheme,
         )
@@ -179,10 +189,11 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
         dialogBuilder.negativeColor(activity.accent)
         dialogBuilder.neutralColor(activity.accent)
         dialogBuilder.onPositive { dialog, _ ->
-            val inputText = dialog.inputEditText?.text.toString()
+            val value =
+                dialog.inputEditText?.text?.toString()?.toIntOrNull() ?: return@onPositive
             sharedPrefs.edit().putInt(
                 PreferencesConstants.KEY_TRASH_BIN_RETENTION_DAYS,
-                inputText.toInt(),
+                value,
             ).apply()
         }
         dialogBuilder.onNeutral { _, _ ->
@@ -207,11 +218,15 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
                 TrashBinConfig.RETENTION_BYTES_INFINITE,
             )
         dialogBuilder.inputType(InputType.TYPE_CLASS_NUMBER)
+        dialogBuilder.alwaysCallInputCallback()
         dialogBuilder.input(
             "",
             "$bytes",
             true,
-        ) { _, _ -> }
+        ) { dialog, input ->
+            dialog.getActionButton(DialogAction.POSITIVE).isEnabled =
+                input.toString().toLongOrNull() != null
+        }
         dialogBuilder.theme(
             activity.utilsProvider.appTheme.materialDialogTheme,
         )
@@ -222,10 +237,11 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
         dialogBuilder.negativeColor(activity.accent)
         dialogBuilder.neutralColor(activity.accent)
         dialogBuilder.onPositive { dialog, _ ->
-            val inputText = dialog.inputEditText?.text.toString()
+            val value =
+                dialog.inputEditText?.text?.toString()?.toLongOrNull() ?: return@onPositive
             sharedPrefs.edit().putLong(
                 PreferencesConstants.KEY_TRASH_BIN_RETENTION_BYTES,
-                inputText.toLong(),
+                value,
             ).apply()
         }
         dialogBuilder.onNeutral { _, _ ->
@@ -250,11 +266,15 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
                 TrashBinConfig.INTERVAL_CLEANUP_HOURS,
             )
         dialogBuilder.inputType(InputType.TYPE_CLASS_NUMBER)
+        dialogBuilder.alwaysCallInputCallback()
         dialogBuilder.input(
             "",
             "$intervalHours",
             true,
-        ) { _, _ -> }
+        ) { dialog, input ->
+            dialog.getActionButton(DialogAction.POSITIVE).isEnabled =
+                input.toString().toIntOrNull() != null
+        }
         dialogBuilder.theme(
             activity.utilsProvider.appTheme.materialDialogTheme,
         )
@@ -265,10 +285,11 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
         dialogBuilder.negativeColor(activity.accent)
         dialogBuilder.neutralColor(activity.accent)
         dialogBuilder.onPositive { dialog, _ ->
-            val inputText = dialog.inputEditText?.text.toString()
+            val value =
+                dialog.inputEditText?.text?.toString()?.toIntOrNull() ?: return@onPositive
             sharedPrefs.edit().putInt(
                 PreferencesConstants.KEY_TRASH_BIN_CLEANUP_INTERVAL_HOURS,
-                inputText.toInt(),
+                value,
             ).apply()
         }
         dialogBuilder.onNeutral { _, _ ->
