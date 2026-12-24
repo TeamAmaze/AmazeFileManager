@@ -1155,7 +1155,7 @@ public class MainFragment extends Fragment
     textfield.post(
         () -> {
           if (!f.isDirectory()) {
-            textfield.setSelection(f.getNameString(getContext()).length());
+            textfield.setSelection(f.getNameNoExtension(getContext()).length());
           }
         });
   }

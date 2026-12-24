@@ -18,7 +18,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.amaze.filemanager.filesystem.smb
+package com.amaze.filemanager.filesystem.hybridfile
 
 import android.content.Context
 import android.os.Build
@@ -48,7 +48,7 @@ import org.robolectric.shadows.ShadowSQLiteConnection
     sdk = [M, P, Build.VERSION_CODES.R],
 )
 @LooperMode(LooperMode.Mode.PAUSED)
-class SmbHybridFileTest {
+class SmbFileTest {
     private var ctx: Context? = null
 
     /**
