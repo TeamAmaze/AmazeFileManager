@@ -326,6 +326,7 @@
     <string name="translate_title">Itzuli</string>
     <string name="translate_summary">Itzuli Amaze zure hizkuntzara</string>
     <string name="paypal_copy_message">Paypal id-a arbelera kopiatu da</string>
+    <string name="smb_search_network_required">Gailu bilaketak sare lokaleko konexioa behar du. Ostalari helbidea eskuz sar dezakezu.</string>
     <string name="searching_devices">Gailuak bilatzen</string>
     <string name="smb_manual_enter_host">Sartu ostalari-izena eskuz</string>
     <string name="bookmark_lost">Ez da laster-marka aurkitu, birsortzen&amp;#8230;</string>
@@ -656,8 +657,7 @@ moldagailu beraren azpian zure ordenagailuaren IP helbidea jakiteko.
     <string name="encrypt_option_use_aze">Erabili Amaze zifratze-formatua</string>
     <string name="encrypt_option_use_aescrypt_desc"><![CDATA[
         <p>Aescrypt-ek iturburu irekiko fitxategien zifratze formatua da AES zifratzean oinarrituta. Gainera, eramangarria da, beste plataformetan AESCRIPT programekin deszifratu daiteke.</p>
-        <p><a href=&quot;https://www.aescrypt.com&quot; target=&quot;_blank&quot;>AESCrypt webgunea</a></p>
-    ]]></string>
+        <p><a href=\"https://www.aescrypt.com\" target=\"_blank>AESCrypt webgunea</a></p>]]>\n    </string>
     <string name="encrypt_option_use_azecrypt_desc"><![CDATA[
         <p>Amazen zifratze formatua AES zifratzean oinarrituta dago; baina AESCrypt formatuaren aldean, bakarrik deszifratu daiteke gailu honekin; gainera, ez duzu Amaze fitxategi kudeatzailea desinstalatu behar gailu honetatik, ezta aldatu pantaila blokeatzeko modua, bestela ez duzu izango zifratutako fitxategia berreskuratzeko modurik.</p>.
 ]]></string>
