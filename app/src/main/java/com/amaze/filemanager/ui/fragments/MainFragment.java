@@ -675,10 +675,8 @@ public class MainFragment extends Fragment
       loadFilesDisposable.dispose();
     }
 
-    String actualPath = FileProperties.remapPathForApi30OrAbove(providedPath, false);
-    OpenMode openMode = resolvePathOpenMode(actualPath, providedPath, providedOpenMode);
-
-    startLoadFiles(openMode, forceReload, actualPath, providedPath, back);
+    Pair<OpenMode, String> resolved = resolvePathOpenMode(providedPath, providedOpenMode);
+    startLoadFiles(resolved.first, forceReload, resolved.second, providedPath, back);
   }
 
   private void stopActionMode() {
@@ -689,10 +687,8 @@ public class MainFragment extends Fragment
     }
   }
 
-  private OpenMode resolvePathOpenMode(
-      String actualPath, String providedPath, OpenMode providedOpenMode) {
-    if (SDK_INT >= Q && ArraysKt.any(ANDROID_DATA_DIRS, providedPath::contains)) {
-      return loadPathInQ(actualPath, providedPath, providedOpenMode);
+  private Pair<OpenMode, String> resolvePathOpenMode(
+      String providedPath, OpenMode providedOpenMode) {
     OpenMode openMode = providedOpenMode;
     boolean useRootForAppData =
         SDK_INT >= Q
@@ -711,12 +707,11 @@ public class MainFragment extends Fragment
     }
     // Monkeypatch :( to fix problems with unexpected non content URI path while openMode is still
     // OpenMode.DOCUMENT_FILE
-    if (actualPath.startsWith("/")
-        && (OpenMode.DOCUMENT_FILE.equals(providedOpenMode)
-            || OpenMode.ANDROID_DATA.equals(providedOpenMode))) {
-      return OpenMode.FILE;
+    else if (actualPath.startsWith("/")
+        && (OpenMode.DOCUMENT_FILE.equals(openMode) || OpenMode.ANDROID_DATA.equals(openMode))) {
+      openMode = OpenMode.FILE;
     }
-    return providedOpenMode;
+    return new Pair<>(openMode, actualPath);
   }
 
   private void startLoadFiles(

@@ -196,7 +196,7 @@ public class LoadFilesListTask {
         try {
           list = listDefault(mainActivityViewModel, mainFragment);
         } catch (RootCommandFailureException e) {
-          publishProgress(e);
+          onProgressUpdate(e);
           return null;
         }
         break;
