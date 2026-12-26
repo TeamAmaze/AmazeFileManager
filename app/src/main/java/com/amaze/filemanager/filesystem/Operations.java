@@ -496,7 +496,8 @@ public class Operations {
                 LOG.warn("failed to rename file in local filesystem", e);
               }
               result = !file.exists() && file1.exists();
-              if (!result && rootMode) {
+              // mv would move the file into the target if that is an existing folder
+              if (!result && rootMode && !file1.exists()) {
                 try {
                   RenameFileCommand.INSTANCE.renameFile(file.getPath(), file1.getPath());
                 } catch (ShellNotRunningException e) {
@@ -529,7 +530,7 @@ public class Operations {
             // attempts to rollback
             // changes the temporary file name back to original file name
             LOG.warn("reverting temporary file rename");
-            return localRename(tempFile, oldFile);
+            localRename(tempFile, oldFile);
           }
         }
         return false;
