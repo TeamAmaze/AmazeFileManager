@@ -32,9 +32,12 @@ import android.os.Environment.DIRECTORY_PICTURES
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.amaze.filemanager.application.AppConfig
+import com.amaze.filemanager.asynchronous.SaveOnDataUtilsChange
 import com.amaze.filemanager.database.models.OperationData
 import com.amaze.filemanager.shadows.ShadowMultiDex
 import com.amaze.filemanager.test.ShadowPasswordUtil
+import com.amaze.filemanager.ui.views.drawer.Drawer
+import com.amaze.filemanager.utils.DataUtils
 import com.amaze.filemanager.utils.smb.SmbUtil
 import io.reactivex.android.plugins.RxAndroidPlugins
 import io.reactivex.plugins.RxJavaPlugins
@@ -47,6 +50,7 @@ import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito.mock
 import org.robolectric.annotation.Config
 import java.io.File
 
@@ -172,6 +176,39 @@ class UtilsHandlerTest {
                 assertEquals(1, verify.size)
                 assertEquals(verify[0], o.path)
             }
+        }
+    }
+
+    /** Reopening folders must preserve recency across a reload without resurrecting cleared rows. */
+    @Test
+    fun historyKeepsRevisitedPathsFirstAfterReloadAndClear() {
+        val data = DataUtils.getInstance()
+        val handler = AppConfig.getInstance().utilsHandler
+        val root = "/storage/emulated/0"
+        val downloads = "$root/Download"
+        val music = "$root/Music"
+        RxJavaPlugins.setSingleSchedulerHandler { Schedulers.trampoline() }
+        try {
+            data.history.clear()
+            data.registerOnDataChangedListener(SaveOnDataUtilsChange(mock(Drawer::class.java)))
+            listOf(root, downloads, root, music, music).forEach(data::addHistoryFile)
+            val expected = listOf(music, root, downloads)
+            assertEquals(expected, data.history)
+
+            data.setHistory(handler.historyLinkedList)
+            assertEquals(expected, data.history)
+            data.addHistoryFile(downloads)
+            assertEquals(listOf(downloads, music, root), data.history)
+            assertEquals(data.history, handler.historyLinkedList)
+
+            data.clearHistory()
+            data.addHistoryFile(root)
+            assertEquals(listOf(root), handler.historyLinkedList)
+            assertEquals(handler.historyLinkedList, data.history)
+        } finally {
+            data.registerOnDataChangedListener(null)
+            data.history.clear()
+            RxJavaPlugins.setSingleSchedulerHandler(null)
         }
     }
 
