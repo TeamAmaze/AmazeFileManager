@@ -25,10 +25,12 @@ import android.os.Environment
 import android.text.InputType
 import androidx.preference.Preference
 import androidx.preference.PreferenceManager
+import androidx.preference.SwitchPreference
 import com.afollestad.materialdialogs.MaterialDialog
 import com.afollestad.materialdialogs.folderselector.FolderChooserDialog
 import com.amaze.filemanager.R
 import com.amaze.filemanager.application.AppConfig
+import com.amaze.filemanager.filesystem.root.RootCommandBackend
 import com.amaze.filemanager.filesystem.root.shizuku.ShizukuRootRuntime
 import com.amaze.filemanager.ui.dialogs.OpenFileDialogFragment
 import com.amaze.filemanager.ui.dialogs.OpenFolderInTerminalFragment
@@ -40,18 +42,72 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
 
     private val shizukuStatusListener: (ShizukuRootRuntime.Status) -> Unit = ::updateShizukuStatus
 
+    private val currentRootBackend: RootCommandBackend
+        get() {
+            val value =
+                PreferenceManager.getDefaultSharedPreferences(AppConfig.getInstance())
+                    .getString(
+                        PreferencesConstants.PREFERENCE_ROOT_COMMAND_BACKEND,
+                        PreferencesConstants.PREFERENCE_ROOT_COMMAND_BACKEND_DEFAULT,
+                    )
+            return RootCommandBackend.fromPreference(value)
+        }
+
+    private val rootExplorerPref: SwitchPreference?
+        get() = findPreference(PreferencesConstants.PREFERENCE_ROOTMODE)
+
+    private val connectShizukuPref: Preference?
+        get() = findPreference(PreferencesConstants.PREFERENCE_SHIZUKU_CONNECT)
+
     override fun onCreatePreferences(
         savedInstanceState: Bundle?,
         rootKey: String?,
     ) {
         setPreferencesFromResource(R.xml.behavior_prefs, rootKey)
 
-        findPreference<Preference>(PreferencesConstants.PREFERENCE_SHIZUKU_CONNECT)
-            ?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                ShizukuRootRuntime.connect()
-                true
+        findPreference<Preference>(PreferencesConstants.PREFERENCE_ROOT_COMMAND_BACKEND)
+            ?.apply {
+                isEnabled = rootExplorerPref?.isChecked == true
+                summary =
+                    if (currentRootBackend == RootCommandBackend.LIBSU) {
+                        getString(R.string.root_command_backend_libsu)
+                    } else {
+                        getString(R.string.root_command_backend_shizuku)
+                    }
+                onPreferenceChangeListener =
+                    Preference.OnPreferenceChangeListener { _, newValue ->
+                        val newBackend = RootCommandBackend.fromPreference(newValue as String?)
+                        summary =
+                            if (newBackend == RootCommandBackend.LIBSU) {
+                                getString(R.string.root_command_backend_libsu)
+                            } else {
+                                getString(R.string.root_command_backend_shizuku)
+                            }
+                        connectShizukuPref?.isEnabled = newBackend == RootCommandBackend.SHIZUKU
+                        true
+                    }
             }
+
+        rootExplorerPref?.apply {
+            onPreferenceChangeListener =
+                Preference.OnPreferenceChangeListener { _, newValue ->
+                    val isRootEnabled = newValue as Boolean
+                    findPreference<Preference>(PreferencesConstants.PREFERENCE_ROOT_COMMAND_BACKEND)
+                        ?.isEnabled = isRootEnabled
+                    connectShizukuPref?.isEnabled =
+                        isRootEnabled && currentRootBackend == RootCommandBackend.SHIZUKU
+                    true
+                }
+        }
+
+        connectShizukuPref?.apply {
+            isEnabled = currentRootBackend == RootCommandBackend.SHIZUKU && rootExplorerPref?.isChecked == true
+            onPreferenceClickListener =
+                Preference.OnPreferenceClickListener {
+                    ShizukuRootRuntime.connect()
+                    true
+                }
+        }
         ShizukuRootRuntime.addStatusListener(shizukuStatusListener)
 
         findPreference<Preference>("clear_open_file")?.onPreferenceClickListener =
@@ -111,6 +167,16 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
         super.onDestroy()
     }
 
+    private fun updateRootBackendSummary(currentRootBackend: RootCommandBackend) {
+        findPreference<Preference>(PreferencesConstants.PREFERENCE_ROOT_COMMAND_BACKEND)
+            ?.summary =
+            if (currentRootBackend == RootCommandBackend.LIBSU) {
+                getString(R.string.root_command_backend_libsu)
+            } else {
+                getString(R.string.root_command_backend_shizuku)
+            }
+    }
+
     private fun updateShizukuStatus(status: ShizukuRootRuntime.Status) {
         val statusMessage =
             when (status) {
@@ -127,6 +193,8 @@ class BehaviorPrefsFragment : BasePrefsFragment(), FolderChooserDialog.FolderCal
             }
         findPreference<Preference>(PreferencesConstants.PREFERENCE_SHIZUKU_STATUS)
             ?.summary = getString(statusMessage)
+        connectShizukuPref
+            ?.isEnabled = currentRootBackend == RootCommandBackend.SHIZUKU
     }
 
     override fun onFolderSelection(
