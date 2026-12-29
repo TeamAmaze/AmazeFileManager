@@ -44,9 +44,9 @@ If we feel your PR is a significant help to us, we'll award you a bounty with an
 ## PS: please make sure to
 
 - Follow best practices & to write _clean code_.
-- Before opening a PR, run `./gradlew spotlessCheck` on your local and handle any resulting formatting issues. Most of them can be fixed by running `./gradlew spotlessApply` (others would need lil manual changes)
+- Before opening a PR, run `./gradlew spotlessCheck` of your local and handle any resulting formatting issues. Most of them can be fixed by running `./gradlew spotlessApply` (others would need lil manual changes)
 - Fill in the pull request template clearly (for eg: `fixes #XXXX` for bugfixes)
-- Once you've opened PR, look out for CI builds (`Checks` section on the top of your PR). If it's all green, you're good to go! Else, please fix the issues specified in the logs (you can get logs by clicking on the failed workflow & then the failed action).
+- Once you've opened PR, look out for CI builds (`Checks` section of the top of your PR). If it's all green, you're good to go! Else, please fix the issues specified in the logs (you can get logs by clicking on the failed workflow & then the failed action).
 - Include tests (either Unit tests or automated tests like [Robolectric](http://robolectric.org/)/[Espresso](https://developer.android.com/training/testing/espresso/)) if possible to your PR
 
 ### Finally!
