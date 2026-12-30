@@ -213,6 +213,7 @@ public class MainFragment extends Fragment
 
     utilsProvider = requireMainActivity().getUtilsProvider();
     sharedPref = PreferenceManager.getDefaultSharedPreferences(requireActivity());
+    mainFragmentViewModel.restoreLocalPath(savedInstanceState, sharedPref);
     mainFragmentViewModel.initBundleArguments(getArguments());
     mainFragmentViewModel.initIsList();
     mainFragmentViewModel.initColumns(sharedPref);
@@ -309,6 +310,7 @@ public class MainFragment extends Fragment
   @Override
   public void onSaveInstanceState(@NonNull Bundle outState) {
     super.onSaveInstanceState(outState);
+    mainFragmentViewModel.saveLocalPath(outState, sharedPref);
 
     FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
     fragmentManager.executePendingTransactions();
