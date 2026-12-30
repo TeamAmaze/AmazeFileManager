@@ -39,6 +39,7 @@ import android.os.IBinder
 import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.DocumentsContract
+import androidx.annotation.VisibleForTesting
 import androidx.core.app.ServiceCompat
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
@@ -63,6 +64,7 @@ import org.apache.ftpserver.FtpServerFactory
 import org.apache.ftpserver.filesystem.nativefs.NativeFileSystemFactory
 import org.apache.ftpserver.listener.ListenerFactory
 import org.apache.ftpserver.ssl.ClientAuth
+import org.apache.ftpserver.ssl.SslConfiguration
 import org.apache.ftpserver.ssl.impl.DefaultSslConfiguration
 import org.apache.ftpserver.usermanager.impl.BaseUser
 import org.apache.ftpserver.usermanager.impl.WritePermission
@@ -70,6 +72,7 @@ import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import java.io.IOException
 import java.security.GeneralSecurityException
+import java.security.KeyStore
 import java.util.LinkedList
 import java.util.concurrent.TimeUnit
 import javax.net.ssl.KeyManagerFactory
@@ -220,23 +223,7 @@ class FtpService : Service(), Runnable {
                 try {
                     val keyStore = FtpServerSslKeyStoreProvider.getKeyStore()
                     keyStore.load(null)
-                    val keyManagerFactory =
-                        KeyManagerFactory
-                            .getInstance(KeyManagerFactory.getDefaultAlgorithm())
-                    keyManagerFactory.init(keyStore, null)
-                    val trustManagerFactory =
-                        TrustManagerFactory
-                            .getInstance(TrustManagerFactory.getDefaultAlgorithm())
-                    trustManagerFactory.init(keyStore)
-                    fac.sslConfiguration =
-                        DefaultSslConfiguration(
-                            keyManagerFactory,
-                            trustManagerFactory,
-                            ClientAuth.WANT,
-                            "TLS",
-                            enabledCipherSuites,
-                            FTPS_CERT_ALIAS,
-                        )
+                    fac.sslConfiguration = createSslConfiguration(keyStore)
                     fac.isImplicitSsl = true
                 } catch (_: GeneralSecurityException) {
                     preferences.edit {
@@ -372,6 +359,30 @@ class FtpService : Service(), Runnable {
                     add("TLS_RSA_WITH_AES_256_CBC_SHA")
                 }
             }.toTypedArray()
+
+        /**
+         * Create the SSL configuration for the FTPS listener, using the certificate in [keyStore].
+         */
+        @VisibleForTesting
+        @Throws(GeneralSecurityException::class)
+        internal fun createSslConfiguration(keyStore: KeyStore): SslConfiguration {
+            val keyManagerFactory =
+                KeyManagerFactory
+                    .getInstance(KeyManagerFactory.getDefaultAlgorithm())
+            keyManagerFactory.init(keyStore, null)
+            val trustManagerFactory =
+                TrustManagerFactory
+                    .getInstance(TrustManagerFactory.getDefaultAlgorithm())
+            trustManagerFactory.init(keyStore)
+            return DefaultSslConfiguration(
+                keyManagerFactory,
+                trustManagerFactory,
+                ClientAuth.WANT,
+                "TLS",
+                enabledCipherSuites,
+                FTPS_CERT_ALIAS,
+            )
+        }
 
         private var serverThread: Thread? = null
         private var server: FtpServer? = null
