@@ -27,15 +27,22 @@ import android.os.Build.VERSION_CODES.P
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
+import com.amaze.filemanager.filesystem.FileProperties
 import com.amaze.filemanager.filesystem.HybridFileParcelable
+import com.amaze.filemanager.filesystem.files.FileUtils
 import com.amaze.filemanager.shadows.ShadowMultiDex
 import com.amaze.filemanager.test.ShadowNativeOperations
 import com.amaze.filemanager.ui.fragments.preferencefragments.PreferencesConstants
 import com.topjohnwu.superuser.Shell
 import io.mockk.every
 import io.mockk.mockkObject
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -107,6 +114,34 @@ class ListFilesCommandTest {
         every {
             ListFilesCommand.runShellCommandToList("stat -c '%A %h %G %U %B %Y %N' *")
         } answers { statRootLines }
+        every {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput(
+                "ls -l \"/bin\"",
+                false,
+                false,
+            )
+        } answers { lsLines }
+        every {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput(
+                "ls -l \"/\"",
+                false,
+                false,
+            )
+        } answers { lsRootLines }
+        every {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput(
+                "stat -c '%A %h %G %U %B %Y %N' /bin/*",
+                false,
+                true,
+            )
+        } answers { statLines }
+        every {
+            ListFilesCommand.runShellCommandToListAllowPartialOutput(
+                "stat -c '%A %h %G %U %B %Y %N' *",
+                false,
+                true,
+            )
+        } answers { statRootLines }
     }
 
     /**
@@ -158,5 +193,66 @@ class ListFilesCommandTest {
             onFileFoundCallback = { ++lsCount },
         )
         assertEquals(lsRootLines.size - 1, lsCount)
+    }
+
+    /**
+     * Test list files command doesn't produce empty list when app is disconnected from Shizuku.
+     */
+    @Test
+    fun disconnectedRootCommandDoesNotProduceAnEmptyListing() {
+        every { ListFilesCommand.runShellCommand("pwd") } throws ShellNotRunningException()
+        var openModeCallbackCalled = false
+
+        assertThrows(RootCommandFailureException::class.java) {
+            ListFilesCommand.listFiles(
+                "/",
+                root = true,
+                showHidden = false,
+                openModeCallback = { openModeCallbackCalled = true },
+                onFileFoundCallback = {},
+            )
+        }
+        assertFalse(openModeCallbackCalled)
+    }
+
+    /**
+     * Test root list restricted directories and their children.
+     */
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.R])
+    fun testRootListsRestrictedStorageDirectoriesAndTheirChildren() {
+        mockkStatic(FileUtils::class)
+        every { FileUtils.isRunningAboveStorage(any()) } returns false
+        try {
+            val dataPath = FileProperties.ANDROID_DEVICE_DATA_DIRS.first()
+            val childPath = "$dataPath/com.example"
+            val rootPaths = listOf(dataPath, "$dataPath/", childPath, FileProperties.ANDROID_DEVICE_DATA_DIRS.last())
+            rootPaths.forEach { path ->
+                assertEquals(OpenMode.ROOT, ListFilesCommand.getOpenMode(path, true))
+                assertEquals(OpenMode.FILE, ListFilesCommand.getOpenMode(path, false))
+            }
+            assertEquals(OpenMode.FILE, ListFilesCommand.getOpenMode("${dataPath}Backup", true))
+
+            every { ListFilesCommand.executeRootCommand(childPath, false, false) } returns
+                Pair(listOf("drwxrwx--- 2 group owner 512 1234567890 'files'"), false)
+            val files = mutableListOf<HybridFileParcelable>()
+            var mode: OpenMode? = null
+            ListFilesCommand.listFiles(childPath, true, false, { mode = it }, { files.add(it) })
+
+            assertEquals(OpenMode.ROOT, mode)
+            assertEquals(listOf("$childPath/files"), files.map { it.path })
+            assertEquals(OpenMode.ROOT, files.single().mode)
+        } finally {
+            unmockkStatic(FileUtils::class)
+        }
+    }
+
+    /**
+     * Test list restricted directories before Android 9 keeps FILE mode = no workarounds required.
+     */
+    @Test
+    @Config(sdk = [P])
+    fun restrictedStorageUsesNormalListingBeforeAndroidQ() {
+        assertEquals(OpenMode.FILE, ListFilesCommand.getOpenMode("/storage/emulated/0/Android/data", true))
     }
 }

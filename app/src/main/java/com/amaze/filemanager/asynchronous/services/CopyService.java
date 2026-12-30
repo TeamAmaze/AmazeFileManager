@@ -34,6 +34,7 @@ import com.amaze.filemanager.asynchronous.asynctasks.DeleteTask;
 import com.amaze.filemanager.asynchronous.management.ServiceWatcherUtil;
 import com.amaze.filemanager.database.CryptHandler;
 import com.amaze.filemanager.database.models.explorer.EncryptedEntry;
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException;
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException;
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode;
 import com.amaze.filemanager.filesystem.FileProperties;
@@ -461,7 +462,7 @@ public class CopyService extends AbstractProgressiveService {
             MoveFileCommand.INSTANCE.moveFile(sourceFile.getPath(), targetFile.getPath());
           }
           ServiceWatcherUtil.position += sourceFile.getSize();
-        } catch (ShellNotRunningException e) {
+        } catch (ShellNotRunningException | ShellCommandInvalidException e) {
           LOG.warn(
               "failed to copy root file source: {} dest: {}",
               sourceFile.getPath(),

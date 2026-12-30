@@ -20,48 +20,112 @@
 
 package com.amaze.filemanager.filesystem.root.base
 
+import android.util.Log
+import com.amaze.filemanager.BuildConfig
 import com.amaze.filemanager.exceptions.ShellCommandInvalidException
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
-import com.amaze.filemanager.ui.activities.MainActivity
-import com.topjohnwu.superuser.Shell
+import com.amaze.filemanager.filesystem.files.FileUtils
+import com.amaze.filemanager.filesystem.root.MountPathCommand
+import com.topjohnwu.superuser.Shell.Result
 
 open class IRootCommand {
-    /**
-     * Runs the command and stores output in a list. The listener is set on the handler thread [ ]
-     * [MainActivity.handlerThread] thus any code run in callback must be thread safe. Command is run
-     * from the root context (u:r:SuperSU0)
-     *
-     * @param cmd the command
-     * @return a list of results. Null only if the command passed is a blocking call or no output is
-     * there for the command passed
-     */
-    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
-    fun runShellCommandToList(cmd: String): List<String> {
-        var interrupt = false
-        var errorCode: Int = -1
-        // callback being called on a background handler thread
-        val commandResult = runShellCommand(cmd)
-        if (commandResult.code in 1..127) {
-            interrupt = true
-            errorCode = commandResult.code
-        }
-        val result = commandResult.out
-        if (interrupt) {
-            throw ShellCommandInvalidException("$cmd , error code - $errorCode")
-        }
-        return result
+    companion object {
+        private const val TAG = "IRootCommand"
     }
 
     /**
-     * Command is run from the root context (u:r:SuperSU0)
+     * Runs the command with mount filesystem to readwrite before execution, and mount it back to
+     * readonly after execution, no matter execution succeeded or not.
+     */
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
+    fun runShellCommandToListWithMountReadWrite(
+        cmd: String,
+        targetDir: String,
+        requiresRoot: Boolean = false,
+    ): List<String> {
+        val mountPoint =
+            MountPathCommand.mountPath(targetDir, MountPathCommand.READ_WRITE)
+        try {
+            return runShellCommandToList(cmd, requiresRoot)
+        } finally {
+            mountPoint?.let {
+                try {
+                    MountPathCommand.mountPath(it, MountPathCommand.READ_ONLY)
+                } catch (exception: ShellNotRunningException) {
+                    if (BuildConfig.DEBUG) {
+                        Log.e(TAG, "Failed to restore read-only mount: $it", exception)
+                    }
+                } catch (exception: ShellCommandInvalidException) {
+                    if (BuildConfig.DEBUG) {
+                        Log.e(TAG, "Failed to restore read-only mount: $it", exception)
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Run specified shell command and filter the output lines where it contains filenames.
+     *
+     * Used by [com.amaze.filemanager.filesystem.root.ListFilesCommand].
+     */
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
+    fun runShellCommandToListAllowPartialOutput(
+        cmd: String,
+        requiresRoot: Boolean = false,
+        isStat: Boolean = false,
+    ): List<String> {
+        val selectedBackend = RootCommandExecutor.selectedBackend()
+        val commandResult = RootCommandExecutor.run(cmd, requiresRoot, selectedBackend)
+        val lines = commandResult.out
+        if (hasRootCommandFailure(selectedBackend, commandResult.code)) {
+            val usableLines =
+                lines.filter { line ->
+                    FileUtils.parseName(line, isStat) != null
+                }
+            if (usableLines.isEmpty()) {
+                throw ShellCommandInvalidException(
+                    "$cmd , error code - ${commandResult.code}",
+                    commandResult.code,
+                )
+            }
+            return usableLines
+        }
+        return lines
+    }
+
+    /**
+     * Runs the command and stores output in a list using the selected root command backend.
      *
      * @param cmd the command
+     * @return output lines from the command
+     */
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
+    fun runShellCommandToList(
+        cmd: String,
+        requiresRoot: Boolean = false,
+    ): List<String> {
+        // callback being called on a background handler thread
+        val selectedBackend = RootCommandExecutor.selectedBackend()
+        val commandResult = RootCommandExecutor.run(cmd, requiresRoot, selectedBackend)
+        if (hasRootCommandFailure(selectedBackend, commandResult.code)) {
+            throw ShellCommandInvalidException(
+                "$cmd , error code - ${commandResult.code}",
+                commandResult.code,
+            )
+        }
+        return commandResult.out
+    }
+
+    /**
+     * Runs a command using the selected libsu or Shizuku backend.
+     *
+     * @param cmd the command
+     * @param requiresRoot whether this operation requires UID 0 when using Shizuku
      */
     @Throws(ShellNotRunningException::class)
-    fun runShellCommand(cmd: String): Shell.Result {
-        if (!Shell.getShell().isRoot) {
-            throw ShellNotRunningException()
-        }
-        return Shell.su(cmd).exec()
-    }
+    fun runShellCommand(
+        cmd: String,
+        requiresRoot: Boolean = false,
+    ): Result = RootCommandExecutor.run(cmd, requiresRoot)
 }

@@ -53,8 +53,8 @@ object ChangeFilePermissionsCommand : IRootCommand() {
                 RootHelper.getCommandLineString(filePath),
             )
 
-        runShellCommand(command).let { result: Shell.Result ->
-            if (result.code < 0) {
+        runShellCommand(command, requiresRoot = true).let { result: Shell.Result ->
+            if (result.code != 0) {
                 onOperationPerform(false)
             } else {
                 onOperationPerform(true)

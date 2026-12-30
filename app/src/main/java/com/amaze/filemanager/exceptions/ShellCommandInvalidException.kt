@@ -20,4 +20,7 @@
 
 package com.amaze.filemanager.exceptions
 
-class ShellCommandInvalidException(override val message: String?) : Exception()
+class ShellCommandInvalidException(
+    override val message: String?,
+    val exitCode: Int? = null,
+) : Exception()

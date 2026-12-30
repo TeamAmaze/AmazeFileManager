@@ -37,6 +37,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.amaze.filemanager.R;
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException;
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException;
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode;
 import com.amaze.filemanager.filesystem.cloud.CloudUtil;
@@ -47,6 +48,7 @@ import com.amaze.filemanager.filesystem.ftp.NetCopyClientUtils;
 import com.amaze.filemanager.filesystem.root.MakeDirectoryCommand;
 import com.amaze.filemanager.filesystem.root.MakeFileCommand;
 import com.amaze.filemanager.filesystem.root.RenameFileCommand;
+import com.amaze.filemanager.filesystem.root.RootCommandFailureException;
 import com.amaze.filemanager.filesystem.ssh.SFtpClientTemplate;
 import com.amaze.filemanager.filesystem.ssh.SshClientUtils;
 import com.amaze.filemanager.utils.DataUtils;
@@ -243,16 +245,22 @@ public class Operations {
               return null;
             }
             if (mode == 1 || mode == 0) MakeDirectoryOperation.mkdir(file.getFile(), context);
-            if (!file.exists() && rootMode) {
-              file.setMode(OpenMode.ROOT);
-              if (file.exists()) errorCallBack.exists(file);
-              try {
+            try {
+              if (!file.exists() && rootMode) {
+                file.setMode(OpenMode.ROOT);
+                if (file.exists()) errorCallBack.exists(file);
                 MakeDirectoryCommand.INSTANCE.makeDirectory(
-                    file.getParent(context), file.getName(context));
-              } catch (ShellNotRunningException e) {
-                LOG.warn("failed to make directory in local filesystem", e);
+                    file.getParent(context), file.getName(context), file.getParent(context));
+                errorCallBack.done(file, file.exists());
+                return null;
               }
-              errorCallBack.done(file, file.exists());
+            } catch (ShellNotRunningException | ShellCommandInvalidException e) {
+              LOG.warn("failed to make directory in local filesystem", e);
+              errorCallBack.done(file, false);
+              return null;
+            } catch (RootCommandFailureException e) {
+              LOG.warn("failed to check directory in local filesystem", e);
+              errorCallBack.done(file, false);
               return null;
             }
             errorCallBack.done(file, file.exists());
@@ -424,15 +432,21 @@ public class Operations {
               return null;
             }
             if (mode == 1 || mode == 0) MakeFileOperation.mkfile(file.getFile(), context);
-            if (!file.exists() && rootMode) {
-              file.setMode(OpenMode.ROOT);
-              if (file.exists()) errorCallBack.exists(file);
-              try {
+            try {
+              if (!file.exists() && rootMode) {
+                file.setMode(OpenMode.ROOT);
+                if (file.exists()) errorCallBack.exists(file);
                 MakeFileCommand.INSTANCE.makeFile(file.getPath());
-              } catch (ShellNotRunningException e) {
-                LOG.warn("failed to make file in local filesystem", e);
+                errorCallBack.done(file, file.exists());
+                return null;
               }
-              errorCallBack.done(file, file.exists());
+            } catch (ShellNotRunningException | ShellCommandInvalidException e) {
+              LOG.warn("failed to make file in local filesystem", e);
+              errorCallBack.done(file, false);
+              return null;
+            } catch (RootCommandFailureException e) {
+              LOG.warn("failed to check file in local filesystem", e);
+              errorCallBack.done(file, false);
               return null;
             }
             errorCallBack.done(file, file.exists());

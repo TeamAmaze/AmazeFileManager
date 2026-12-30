@@ -46,6 +46,7 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowContentResolver;
 
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException;
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException;
 import com.amaze.filemanager.fileoperations.exceptions.StreamNotFoundException;
 import com.amaze.filemanager.filesystem.EditableFileAbstraction;
@@ -72,7 +73,10 @@ public class WriteTextFileCallableTest {
 
   @Test
   public void testWriteContentUri()
-      throws ShellNotRunningException, IOException, StreamNotFoundException {
+      throws ShellNotRunningException,
+          ShellCommandInvalidException,
+          IOException,
+          StreamNotFoundException {
     Uri uri = Uri.parse("content://com.amaze.filemanager.test/foobar.txt");
     Context ctx = ApplicationProvider.getApplicationContext();
     ContentResolver cr = ctx.getContentResolver();
@@ -89,7 +93,10 @@ public class WriteTextFileCallableTest {
 
   @Test
   public void testWriteFileNonRoot()
-      throws IOException, StreamNotFoundException, ShellNotRunningException {
+      throws IOException,
+          StreamNotFoundException,
+          ShellNotRunningException,
+          ShellCommandInvalidException {
     File file = new File(Environment.getExternalStorageDirectory(), "test.txt");
     Uri uri = Uri.fromFile(file);
     Context ctx = ApplicationProvider.getApplicationContext();
@@ -105,7 +112,10 @@ public class WriteTextFileCallableTest {
 
   @Test
   public void testWriteFileOverwriting()
-      throws IOException, StreamNotFoundException, ShellNotRunningException {
+      throws IOException,
+          StreamNotFoundException,
+          ShellNotRunningException,
+          ShellCommandInvalidException {
     File file = new File(Environment.getExternalStorageDirectory(), "test.txt");
     IoUtils.copy(new StringReader("Dummy test content"), new FileWriter(file), 1024);
     Uri uri = Uri.fromFile(file);
@@ -123,7 +133,10 @@ public class WriteTextFileCallableTest {
   @Test
   @Config(shadows = {BlockAllOutputStreamsFileUtil.class, BypassMountPartitionRootUtils.class})
   public void testWriteFileRoot()
-      throws IOException, StreamNotFoundException, ShellNotRunningException {
+      throws IOException,
+          StreamNotFoundException,
+          ShellNotRunningException,
+          ShellCommandInvalidException {
     File file = new File(Environment.getExternalStorageDirectory(), "test.txt");
     File cacheFile = File.createTempFile("test.txt", "cache");
     cacheFile.deleteOnExit();
@@ -142,7 +155,10 @@ public class WriteTextFileCallableTest {
   @Test
   @Config(shadows = {BlockAllOutputStreamsFileUtil.class})
   public void testWriteFileRootNoCacheFile()
-      throws ShellNotRunningException, IOException, StreamNotFoundException {
+      throws ShellNotRunningException,
+          ShellCommandInvalidException,
+          IOException,
+          StreamNotFoundException {
     File file = new File(Environment.getExternalStorageDirectory(), "test.txt");
     Uri uri = Uri.fromFile(file);
     Context ctx = ApplicationProvider.getApplicationContext();
@@ -161,7 +177,10 @@ public class WriteTextFileCallableTest {
   @Test
   @Config(shadows = {BlockAllOutputStreamsFileUtil.class})
   public void testWriteFileRootCacheFileNotFound()
-      throws ShellNotRunningException, IOException, StreamNotFoundException {
+      throws ShellNotRunningException,
+          ShellCommandInvalidException,
+          IOException,
+          StreamNotFoundException {
     File file = new File(Environment.getExternalStorageDirectory(), "test.txt");
     Uri uri = Uri.fromFile(file);
     File cacheFile = new File(Environment.getExternalStorageDirectory(), "test.txt.cache");
@@ -182,7 +201,10 @@ public class WriteTextFileCallableTest {
   @Test
   @Config(shadows = {ShellNotRunningRootUtils.class})
   public void testWriteFileRootShellNotRunning()
-      throws IOException, StreamNotFoundException, ShellNotRunningException {
+      throws IOException,
+          StreamNotFoundException,
+          ShellNotRunningException,
+          ShellCommandInvalidException {
     File file = new File(Environment.getExternalStorageDirectory(), "test.txt");
     Uri uri = Uri.fromFile(file);
     File cacheFile = File.createTempFile("test.txt", "cache");
@@ -203,7 +225,10 @@ public class WriteTextFileCallableTest {
 
   @Test(expected = IllegalArgumentException.class)
   public void testWriteBogeyUri()
-      throws ShellNotRunningException, IOException, StreamNotFoundException {
+      throws ShellNotRunningException,
+          ShellCommandInvalidException,
+          IOException,
+          StreamNotFoundException {
     Uri uri = Uri.parse("ftp://bogey.ftp/test.txt");
     Context ctx = ApplicationProvider.getApplicationContext();
     ContentResolver cr = ctx.getContentResolver();
@@ -231,10 +256,10 @@ public class WriteTextFileCallableTest {
   public static class BypassMountPartitionRootUtils {
 
     @Implementation
-    public static void concatenateFile(String sourcePath, String destinationPath)
-        throws ShellNotRunningException {
+    public static void concatenateFile(File sourceFile, File destinationFile)
+        throws ShellNotRunningException, ShellCommandInvalidException {
       try {
-        IoUtils.copy(new FileInputStream(sourcePath), new FileOutputStream(destinationPath), 512);
+        IoUtils.copy(new FileInputStream(sourceFile), new FileOutputStream(destinationFile), 512);
       } catch (IOException e) {
         throw new ShellNotRunningException();
       }
@@ -244,8 +269,8 @@ public class WriteTextFileCallableTest {
   @Implements(ConcatenateFileCommand.class)
   public static class ShellNotRunningRootUtils {
     @Implementation
-    public static void concatenateFile(String sourcePath, String destinationPath)
-        throws ShellNotRunningException {
+    public static void concatenateFile(File sourceFile, File destinationFile)
+        throws ShellNotRunningException, ShellCommandInvalidException {
       throw new ShellNotRunningException();
     }
   }

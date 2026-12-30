@@ -80,6 +80,7 @@ import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.Toast;
 
@@ -847,6 +848,7 @@ public class FileUtils {
    *
    * @param line must be the line returned from 'ls' or 'stat' command
    */
+  @Nullable
   public static HybridFileParcelable parseName(String line, boolean isStat) {
     boolean linked = false;
     StringBuilder name = new StringBuilder();
@@ -855,6 +857,7 @@ public class FileUtils {
     String date = "";
     String[] array = line.split(" +");
     if (array.length < 6) return null;
+    if (!TextUtils.isEmpty(array[0]) && array[0].indexOf('?') > -1) return null;
     for (String anArray : array) {
       if (anArray.contains("->") && array[0].startsWith("l")) {
         linked = true;

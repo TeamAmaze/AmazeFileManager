@@ -20,10 +20,11 @@
 
 package com.amaze.filemanager.filesystem.root
 
+import com.amaze.filemanager.exceptions.ShellCommandInvalidException
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
 import com.amaze.filemanager.filesystem.RootHelper
-import com.amaze.filemanager.filesystem.root.MountPathCommand.mountPath
 import com.amaze.filemanager.filesystem.root.base.IRootCommand
+import java.io.File
 
 object CopyFilesCommand : IRootCommand() {
     /**
@@ -31,20 +32,15 @@ object CopyFilesCommand : IRootCommand() {
      * @param source given source
      * @param destination given destination
      */
-    @Throws(ShellNotRunningException::class)
+    @Throws(ShellNotRunningException::class, ShellCommandInvalidException::class)
     fun copyFiles(
         source: String,
         destination: String,
     ) {
-        // remounting destination as rw
-        val mountPoint = mountPath(destination, MountPathCommand.READ_WRITE)
-
-        runShellCommand(
+        runShellCommandToListWithMountReadWrite(
             "cp -r \"${RootHelper.getCommandLineString(source)}\" " +
                 "\"${RootHelper.getCommandLineString(destination)}\"",
+            File(destination).parent ?: "/",
         )
-
-        // we mounted the filesystem as rw, let's mount it back to ro
-        mountPoint?.let { mountPath(it, MountPathCommand.READ_ONLY) }
     }
 }
