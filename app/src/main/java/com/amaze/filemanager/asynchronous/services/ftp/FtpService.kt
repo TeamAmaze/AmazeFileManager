@@ -360,8 +360,19 @@ class FtpService : Service(), Runnable {
                 }
             }.toTypedArray()
 
+        private val enabledProtocols: Array<String> =
+            if (SDK_INT >= Q) {
+                arrayOf("TLSv1.3", "TLSv1.2")
+            } else {
+                arrayOf("TLSv1.2")
+            }
+
         /**
          * Create the SSL configuration for the FTPS listener, using the certificate in [keyStore].
+         *
+         * The enabled protocols must be specific TLS versions, since
+         * [javax.net.ssl.SSLEngine.setEnabledProtocols] rejects generic names like "TLS".
+         * TLS 1.3 is only available from Android 10.
          */
         @VisibleForTesting
         @Throws(GeneralSecurityException::class)
@@ -378,7 +389,7 @@ class FtpService : Service(), Runnable {
                 keyManagerFactory,
                 trustManagerFactory,
                 ClientAuth.WANT,
-                "TLS",
+                enabledProtocols,
                 enabledCipherSuites,
                 FTPS_CERT_ALIAS,
             )
