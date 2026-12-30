@@ -86,6 +86,7 @@ public class TextEditorActivity extends ThemedActivity
   ScrollView scrollView;
 
   private SearchTextTask searchTextTask;
+  private int searchGeneration = 0;
   private static final String KEY_MODIFIED_TEXT = "modified";
   private static final String KEY_INDEX = "index";
   private static final String KEY_ORIGINAL_TEXT = "original";
@@ -118,10 +119,10 @@ public class TextEditorActivity extends ThemedActivity
 
     searchEditText.addTextChangedListener(this);
 
-    upButton.setOnClickListener(this);
-    // upButton.setEnabled(false);
-    downButton.setOnClickListener(this);
-    // downButton.setEnabled(false);
+      upButton.setOnClickListener(this);
+      upButton.setEnabled(false);
+      downButton.setOnClickListener(this);
+      downButton.setEnabled(false);
 
     if (getSupportActionBar() != null) {
       boolean useNewStack = getBoolean(PREFERENCE_TEXTEDITOR_NEWSTACK);
@@ -354,23 +355,11 @@ public class TextEditorActivity extends ThemedActivity
     }
   }
 
-  @Override
-  public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    // condition to check if callback is called in search editText
-    if (searchEditText.getText() != null
-        && charSequence.hashCode() == searchEditText.getText().hashCode()) {
-      final TextEditorActivityViewModel viewModel =
-          new ViewModelProvider(this).get(TextEditorActivityViewModel.class);
-
-      // clearing before adding new values
-      if (searchTextTask != null) {
-        searchTextTask.cancel(true);
-        searchTextTask = null; // dereference the task for GC
-      }
-
-      cleanSpans(viewModel);
+    @Override
+    public void beforeTextChanged(
+            CharSequence charSequence, int i, int i2, int i3) {
+        // Search state is invalidated in afterTextChanged.
     }
-  }
 
   @Override
   public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
@@ -422,62 +411,114 @@ public class TextEditorActivity extends ThemedActivity
     }
   }
 
-  @Override
-  public void afterTextChanged(Editable editable) {
-    // searchBox callback block
-    if (searchEditText.getText() != null
-        && editable.hashCode() == searchEditText.getText().hashCode()) {
-      final WeakReference<TextEditorActivity> textEditorActivityWR = new WeakReference<>(this);
+    @Override
+    public void afterTextChanged(Editable editable) {
 
-      final OnProgressUpdate<SearchResultIndex> onProgressUpdate =
-          index -> {
-            final TextEditorActivity textEditorActivity = textEditorActivityWR.get();
-            if (textEditorActivity == null) {
-              return;
-            }
-            textEditorActivity.colorSearchResult(index, getPrimary());
-          };
+        if (mainTextView == null || searchEditText == null) {
+            return;
+        }
 
-      final OnAsyncTaskFinished<List<SearchResultIndex>> onAsyncTaskFinished =
-          data -> {
-            final TextEditorActivity textEditorActivity = textEditorActivityWR.get();
+        final boolean queryChanged =
+                editable == searchEditText.getText();
 
-            if (textEditorActivity == null) {
-              return;
-            }
+        final boolean documentChanged =
+                editable == mainTextView.getText();
 
-            final TextEditorActivityViewModel viewModel =
-                new ViewModelProvider(textEditorActivity).get(TextEditorActivityViewModel.class);
-            viewModel.setSearchResultIndices(data);
+        if (!queryChanged && !documentChanged) {
+            return;
+        }
 
-            for (SearchResultIndex searchResultIndex : data) {
-              textEditorActivity.colorSearchResult(searchResultIndex, getPrimary());
-            }
+        // Invalidate outdated search callbacks.
+        searchGeneration++;
 
-            if (data.size() != 0) {
-              textEditorActivity.upButton.setEnabled(true);
-              textEditorActivity.downButton.setEnabled(true);
+        // Cancel the previous search task.
+        if (searchTextTask != null) {
+            searchTextTask.cancel(true);
+            searchTextTask = null;
+        }
 
-              // downButton
-              textEditorActivity.onClick(textEditorActivity.downButton);
-            } else {
-              textEditorActivity.upButton.setEnabled(false);
-              textEditorActivity.downButton.setEnabled(false);
-            }
-          };
+        // Clear stale indices and highlights.
+        cleanSpans(viewModel);
 
-      if (mainTextView.getText() != null) {
+        // Disable navigation until fresh results are available.
+        upButton.setEnabled(false);
+        downButton.setEnabled(false);
+
+        if (!searchViewLayout.isShown()
+                || mainTextView.getText() == null
+                || searchEditText.getText() == null
+                || searchEditText.getText().length() == 0) {
+            return;
+        }
+
+        final int generation = searchGeneration;
+
+        final WeakReference<TextEditorActivity> activityRef =
+                new WeakReference<>(this);
+
+        final OnProgressUpdate<SearchResultIndex> onProgressUpdate =
+                index -> {
+
+                    final TextEditorActivity activity =
+                            activityRef.get();
+
+                    if (activity == null
+                            || activity.isDestroyed()
+                            || generation != activity.searchGeneration) {
+                        return;
+                    }
+
+                    activity.colorSearchResult(
+                            index, activity.getPrimary());
+                };
+
+        final OnAsyncTaskFinished<List<SearchResultIndex>>
+                onAsyncTaskFinished =
+                data -> {
+
+                    final TextEditorActivity activity =
+                            activityRef.get();
+
+                    if (activity == null
+                            || activity.isDestroyed()
+                            || generation != activity.searchGeneration) {
+                        return;
+                    }
+
+                    activity.viewModel.setSearchResultIndices(data);
+
+                    for (SearchResultIndex index : data) {
+                        activity.colorSearchResult(
+                                index, activity.getPrimary());
+                    }
+
+                    final boolean hasResults = !data.isEmpty();
+
+                    activity.upButton.setEnabled(hasResults);
+                    activity.downButton.setEnabled(hasResults);
+
+                    if (hasResults) {
+                        if (queryChanged) {
+                            activity.onClick(activity.downButton);
+                        } else {
+                            activity.viewModel.setCurrent(0);
+
+                            activity.colorSearchResult(
+                                    data.get(0), activity.getAccent());
+                        }
+                    }
+                };
+
+        // Search using the latest document content and query.
         searchTextTask =
-            new SearchTextTask(
-                mainTextView.getText().toString(),
-                editable.toString(),
-                onProgressUpdate,
-                onAsyncTaskFinished);
-        searchTextTask.execute();
-      }
-    }
-  }
+                new SearchTextTask(
+                        mainTextView.getText().toString(),
+                        searchEditText.getText().toString(),
+                        onProgressUpdate,
+                        onAsyncTaskFinished);
 
+        searchTextTask.execute();
+    }
   private void revealSearchView() {
 
     searchViewLayout.setVisibility(View.VISIBLE);
@@ -587,18 +628,29 @@ public class TextEditorActivity extends ThemedActivity
     }
   }
 
-  private void colorSearchResult(SearchResultIndex resultIndex, @ColorInt int color) {
-    if (mainTextView.getText() != null) {
-      mainTextView
-          .getText()
-          .setSpan(
-              new BackgroundColorSpan(color),
-              (Integer) resultIndex.getStartCharNumber(),
-              (Integer) resultIndex.getEndCharNumber(),
-              Spanned.SPAN_INCLUSIVE_INCLUSIVE);
-    }
-  }
+    private void colorSearchResult(
+            SearchResultIndex resultIndex, @ColorInt int color) {
 
+        final Editable text = mainTextView.getText();
+
+        if (text == null) {
+            return;
+        }
+
+        final int start = resultIndex.getStartCharNumber();
+        final int end = resultIndex.getEndCharNumber();
+
+        // Prevent invalid search ranges from causing a crash.
+        if (start < 0 || end <= start || end > text.length()) {
+            return;
+        }
+
+        text.setSpan(
+                new BackgroundColorSpan(color),
+                start,
+                end,
+                Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+    }
   private void cleanSpans(TextEditorActivityViewModel viewModel) {
     // resetting current highlight and line number
     viewModel.setSearchResultIndices(Collections.emptyList());
