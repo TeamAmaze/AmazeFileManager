@@ -27,21 +27,29 @@ import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.Shadows;
+import org.robolectric.android.util.concurrent.InlineExecutorService;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowPausedAsyncTask;
 
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode;
+import com.amaze.filemanager.filesystem.files.FileUtils;
 import com.amaze.filemanager.shadows.ShadowMultiDex;
 
+import android.content.Context;
 import android.os.Build;
 import android.os.Environment;
+import android.os.Looper;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+/** Tests for {@link Operations}. */
 @RunWith(AndroidJUnit4.class)
 @Config(
     shadows = {ShadowMultiDex.class},
@@ -50,6 +58,7 @@ public class OperationsTest {
 
   private File storageRoot = Environment.getExternalStorageDirectory();
 
+  /** Test {@link Operations#isFileNameValid(String)}. */
   @Test
   public void testIsFileNameValid() {
     assertTrue(Operations.isFileNameValid("file.txt"));
@@ -63,6 +72,10 @@ public class OperationsTest {
             "content://com.amaze.filemanager/storage_root/storage/emulated/0/Documents/file.txt"));
   }
 
+  /**
+   * Test {@link Operations#mkdir(HybridFile, HybridFile, Context, boolean,
+   * Operations.ErrorCallBack)}.
+   */
   @Test
   public void testMkdir() throws InterruptedException {
     File newFolder = new File(storageRoot, "test");
@@ -84,6 +97,37 @@ public class OperationsTest {
     assertTrue(newFolder.exists());
   }
 
+  /** Test create file with HybridFile that has path only without name property. */
+  @Test
+  public void testMkfileWithPathOnlyHybridFile() throws InterruptedException {
+    File folder = new File(storageRoot, "testMkfile");
+    assertTrue(folder.mkdir() || folder.exists());
+    File nomedia = new File(folder, FileUtils.NOMEDIA_FILE);
+    if (nomedia.exists()) {
+      assertTrue(nomedia.delete());
+    }
+
+    ShadowPausedAsyncTask.overrideExecutor(new InlineExecutorService());
+    HybridFile parentFile = new HybridFile(OpenMode.FILE, folder.getAbsolutePath());
+    HybridFile file = new HybridFile(OpenMode.FILE, nomedia.getAbsolutePath());
+    CountDownLatch waiter = new CountDownLatch(1);
+    Operations.mkfile(
+        parentFile,
+        file,
+        ApplicationProvider.getApplicationContext(),
+        false,
+        new AbstractErrorCallback() {
+          @Override
+          public void done(HybridFile hFile, boolean b) {
+            waiter.countDown();
+          }
+        });
+    assertTrue(waiter.await(5, TimeUnit.SECONDS));
+    Shadows.shadowOf(Looper.getMainLooper()).idle();
+    assertTrue(nomedia.exists());
+  }
+
+  /** Test create folder with duplicated name should fail. */
   @Test
   public void testMkdirDuplicate() throws InterruptedException {
     File newFolder = new File(storageRoot, "test");
@@ -122,6 +166,7 @@ public class OperationsTest {
     assertTrue(assertFlag.get());
   }
 
+  /** Test create new folder having the same name should fail. */
   @Test
   public void testMkdirNewFolderSameNameAsCurrentFolder() throws InterruptedException {
     File newFolder = new File(storageRoot, "test");
@@ -177,6 +222,7 @@ public class OperationsTest {
     assertTrue(assertFlag.get());
   }
 
+  /** Test renaming folder. */
   @Test
   public void testRename() throws InterruptedException {
     File oldFolder = new File(storageRoot, "test1");
@@ -216,6 +262,7 @@ public class OperationsTest {
     assertTrue(newFolder.exists());
   }
 
+  /** Test renaming the folder with the same name again. */
   @Test
   public void testRenameSameName() throws InterruptedException {
     File folder = new File(storageRoot, "test");
@@ -255,6 +302,7 @@ public class OperationsTest {
     assertTrue(assertFlag.get());
   }
 
+  /** Test renaming folders containing the same name. */
   @Test
   public void testRenameSameName2() throws InterruptedException {
     File folder = new File(storageRoot, "test");
@@ -312,6 +360,7 @@ public class OperationsTest {
     assertTrue(assertFlag.get());
   }
 
+  /** Test renaming folder containing the same name. */
   @Test
   public void testRenameSameName3() throws InterruptedException {
     File folder = new File(storageRoot, "test");
