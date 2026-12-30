@@ -20,7 +20,7 @@
 
 @file:Suppress("ktlint:standard:max-line-length")
 
-package com.amaze.filemanager.filesystem
+package com.amaze.filemanager.filesystem.hybridfile
 
 import android.os.Build
 import android.os.Build.VERSION_CODES.M
@@ -30,10 +30,10 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.amaze.filemanager.application.AppConfig
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
+import com.amaze.filemanager.filesystem.HybridFile
+import com.amaze.filemanager.filesystem.RandomPathGenerator
 import com.amaze.filemanager.shadows.ShadowMultiDex
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -46,66 +46,12 @@ import kotlin.random.Random
 @RunWith(AndroidJUnit4::class)
 @Config(shadows = [ShadowMultiDex::class], sdk = [M, P, Build.VERSION_CODES.R])
 @Suppress("StringLiteralDuplication")
-class HybridFileTest {
+class MiscTest {
     @get:Rule
     val tempFolder = TemporaryFolder()
 
     /**
-     * Test [HybridFile.toTrashBinFile] includes nested file bytes in directory metadata.
-     */
-    @Test
-    fun testToTrashBinFileIncludesNestedDirectoryContentsSize() {
-        val directory = tempFolder.newFolder("folder with spaces あいうえお")
-        File(directory, "first.bin").writeBytes(ByteArray(57))
-        val nestedDirectory = File(directory, "nested").apply { mkdir() }
-        File(nestedDirectory, "second.bin").writeBytes(ByteArray(4099))
-        File(nestedDirectory, "empty").mkdir()
-
-        val trashBinFile =
-            HybridFile(OpenMode.FILE, directory.absolutePath)
-                .toTrashBinFile(AppConfig.getInstance())
-
-        assertEquals(4156L, trashBinFile.sizeBytes)
-        assertTrue(trashBinFile.isDirectory)
-        assertEquals(directory.name, trashBinFile.fileName)
-        assertEquals(directory.absolutePath, trashBinFile.path)
-    }
-
-    /**
-     * Test [HybridFile.toTrashBinFile] records zero bytes for an empty directory.
-     */
-    @Test
-    fun testToTrashBinFileEmptyDirectoryHasZeroSize() {
-        val directory = tempFolder.newFolder("empty")
-
-        val trashBinFile =
-            HybridFile(OpenMode.FILE, directory.absolutePath)
-                .toTrashBinFile(AppConfig.getInstance())
-
-        assertEquals(0L, trashBinFile.sizeBytes)
-        assertTrue(trashBinFile.isDirectory)
-    }
-
-    /**
-     * Test [HybridFile.toTrashBinFile] preserves regular file size, name, path and type.
-     */
-    @Test
-    fun testToTrashBinFilePreservesRegularFileMetadata() {
-        val file = tempFolder.newFile("file with spaces あいうえお.bin")
-        file.writeBytes(ByteArray(57))
-
-        val trashBinFile =
-            HybridFile(OpenMode.FILE, file.absolutePath)
-                .toTrashBinFile(AppConfig.getInstance())
-
-        assertEquals(57L, trashBinFile.sizeBytes)
-        assertFalse(trashBinFile.isDirectory)
-        assertEquals(file.name, trashBinFile.fileName)
-        assertEquals(file.absolutePath, trashBinFile.path)
-    }
-
-    /**
-     * Test [HybridFile.getParent]
+     * Test [com.amaze.filemanager.filesystem.HybridFile.getParent]
      */
     @Test
     fun testGetParentGeneric() {

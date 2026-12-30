@@ -41,7 +41,7 @@ import java.io.File
  * networked files (SMB/FTP), and the no-parent fallback case.
  *
  * These tests exercise [MainActivity.teleportToFile] end-to-end (scrollToFileName + navigation),
- * on top of [com.amaze.filemanager.filesystem.HybridFileTest] which already covers the
+ * on top of [com.amaze.filemanager.filesystem.hybridfile.MiscTest] which already covers the
  * underlying getParent/getName path parsing for each protocol.
  *
  * Each test uses ActivityScenario's `.use { }` (Kotlin AutoCloseable extension) rather than a

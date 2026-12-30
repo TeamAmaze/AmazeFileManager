@@ -18,7 +18,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.amaze.filemanager.filesystem.ftp
+package com.amaze.filemanager.filesystem.hybridfile.ftp
 
 import com.amaze.filemanager.asynchronous.services.ftp.FtpServerSslKeyStoreProvider
 import com.amaze.filemanager.filesystem.ftp.NetCopyClientConnectionPool.FTPS_URI_PREFIX
@@ -38,7 +38,7 @@ import javax.net.ssl.KeyManagerFactory
 import javax.net.ssl.TrustManagerFactory
 
 @Ignore
-open class FtpsHybridFileTest : FtpHybridFileTest() {
+open class FtpsFileTest : FtpFileTest() {
     private lateinit var keyStore: KeyStore
     protected lateinit var certInfo: JSONObject
 

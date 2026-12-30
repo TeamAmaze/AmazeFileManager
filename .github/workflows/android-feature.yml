@@ -37,7 +37,7 @@ jobs:
         run: ./gradlew spotlessCheck --stacktrace
 
   build:
-    name: Build debug and run Jacoco tests
+    name: Build debug and run tests
     runs-on: ubuntu-latest
     steps:
       - name: Raise inotify limits for unit tests
