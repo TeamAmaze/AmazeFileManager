@@ -33,7 +33,6 @@ import com.amaze.filemanager.database.models.explorer.EncryptedEntry
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
 import com.amaze.filemanager.filesystem.HybridFile
 import com.amaze.filemanager.filesystem.HybridFileParcelable
-import com.amaze.filemanager.filesystem.files.CryptUtil
 import com.amaze.filemanager.filesystem.files.MediaConnectionUtils
 import com.amaze.filemanager.ui.activities.MainActivity
 import org.slf4j.Logger
@@ -111,24 +110,33 @@ class MoveFilesTask(
             MediaConnectionUtils.scanFiles(applicationContext, targetFiles.toTypedArray())
         }
 
-        // updating encrypted db entry if any encrypted file was moved
+        // updating encrypted db entry if any encrypted file was moved, on its own or in a folder
         AppConfig.getInstance()
             .runInBackground {
+                val entries = CryptHandler.allEntries
                 for (i in paths.indices) {
                     for (file in files[i]) {
-                        if (file.getName(applicationContext).endsWith(CryptUtil.CRYPT_EXTENSION)) {
-                            val oldEntry = CryptHandler.findEntry(file.path)
-                            if (oldEntry != null) {
-                                val newEntry = EncryptedEntry()
-                                newEntry.id = oldEntry.id
-                                newEntry.password = oldEntry.password
-                                newEntry.path = paths[i] + "/" + file.getName(applicationContext)
-                                CryptHandler.updateEntry(oldEntry, newEntry)
-                            }
-                        }
+                        val newPath = paths[i] + "/" + file.getName(applicationContext)
+                        updateEncryptedEntries(entries, file.path, newPath)
                     }
                 }
             }
+    }
+
+    private fun updateEncryptedEntries(
+        entries: Array<EncryptedEntry>,
+        oldPath: String,
+        newPath: String,
+    ) {
+        for (oldEntry in entries) {
+            if (oldEntry.path == oldPath || oldEntry.path.startsWith("$oldPath/")) {
+                val newEntry = EncryptedEntry()
+                newEntry.id = oldEntry.id
+                newEntry.password = oldEntry.password
+                newEntry.path = newPath + oldEntry.path.removePrefix(oldPath)
+                CryptHandler.updateEntry(oldEntry, newEntry)
+            }
+        }
     }
 
     private fun onMovedFail(
