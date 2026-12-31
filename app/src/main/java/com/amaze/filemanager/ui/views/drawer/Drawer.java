@@ -775,6 +775,7 @@ public class Drawer implements NavigationView.OnNavigationItemSelectedListener {
     if (pending_fragmentTransaction != null) {
       // The drawer can finish closing after the activity has saved its state.
       if (!mainActivity.getSupportFragmentManager().isStateSaved()) {
+        mainActivity.getAppbar().getSearchView().dismissForNavigation();
         pending_fragmentTransaction.commit();
       }
       pending_fragmentTransaction = null;
