@@ -29,6 +29,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.amaze.filemanager.application.AppConfig;
+import com.amaze.filemanager.database.daos.SortDao;
 import com.amaze.filemanager.database.models.explorer.Sort;
 import com.amaze.filemanager.filesystem.files.sort.SortType;
 
@@ -90,6 +91,23 @@ public class SortHandler {
   public void updateEntry(Sort oldSort, String newPath, SortType newSortType) {
     Sort newSort = new Sort(newPath, newSortType.toDirectorySortInt());
     database.sortDao().update(newSort).subscribeOn(Schedulers.io()).subscribe();
+  }
+
+  /**
+   * Moves the sort entry of a folder to a new path, replacing any stale entry already stored there.
+   * Does nothing if the old path has no entry.
+   */
+  public void moveEntry(String oldPath, String newPath) {
+    Sort oldSort = findEntry(oldPath);
+    if (oldSort == null) {
+      return;
+    }
+    SortDao dao = database.sortDao();
+    dao.clear(newPath)
+        .andThen(dao.insert(new Sort(newPath, oldSort.type)))
+        .andThen(dao.clear(oldPath))
+        .subscribeOn(Schedulers.io())
+        .subscribe(() -> {}, e -> LOG.error("couldn't move the sort entry", e));
   }
 
   @Nullable

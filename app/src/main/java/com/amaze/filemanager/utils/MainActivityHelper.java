@@ -402,6 +402,15 @@ public class MainActivityHelper {
                     intent.setPackage(mainActivity.getPackageName());
                     mainActivity.sendBroadcast(intent);
 
+                    // keep the folder's grid/list view and "only this folder" sort with it
+                    if (isDirectory) {
+                      AppConfig.getInstance()
+                          .runInBackground(
+                              () ->
+                                  FolderSettings.moveToRenamedPath(
+                                      context, oldFile.getPath(), newFile.getPath()));
+                    }
+
                     // update the database entry to reflect rename for encrypted file
                     if (oldPath.endsWith(CryptUtil.CRYPT_EXTENSION)) {
                       try {
