@@ -395,6 +395,17 @@ public class MainActivityHelper {
                    * instead of merely looking at the return value
                    */
                   if (b || newFile.exists(context)) {
+                    String renamedPath = newFile.getPath();
+                    dataUtils.renameHiddenFiles(oldPath, renamedPath);
+                    AppConfig.getInstance()
+                        .getUtilsHandler()
+                        .renameHiddenFiles(oldPath, renamedPath)
+                        .subscribe(
+                            () -> {},
+                            e ->
+                                LOG.warn(
+                                    "failure after rename, couldn't change hidden entries", e));
+
                     Intent intent = new Intent(MainActivity.KEY_INTENT_LOAD_LIST);
 
                     intent.putExtra(

@@ -40,6 +40,7 @@ import io.reactivex.android.plugins.RxAndroidPlugins
 import io.reactivex.plugins.RxJavaPlugins
 import io.reactivex.schedulers.Schedulers
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -241,6 +242,40 @@ class UtilsHandlerTest {
                     assertNull(it.sshKey)
                     assertNull(it.sshKeyName)
                 }
+            }
+        }
+    }
+
+    /**
+     * Test hidden file paths are rewritten after renaming their parent directory.
+     */
+    @Test
+    fun testRenameHiddenFiles() {
+        val oldPath = "/storage/emulated/0/Reports"
+        val newPath = "/storage/emulated/0/Reports2025"
+        val hiddenFile = "$oldPath/accounts.txt"
+        val hiddenNestedFile = "$oldPath/2025/summary.txt"
+        val hiddenExactDirectory = oldPath
+        val hiddenSiblingFile = "/storage/emulated/0/Reports-old/accounts.txt"
+
+        AppConfig.getInstance().run {
+            utilsHandler.run {
+                listOf(hiddenFile, hiddenNestedFile, hiddenExactDirectory, hiddenSiblingFile)
+                    .forEach {
+                        saveToDatabase(OperationData(UtilsHandler.Operation.HIDDEN, it)).blockingAwait()
+                    }
+
+                renameHiddenFiles(oldPath, newPath).blockingAwait()
+            }
+            utilitiesDatabase.run {
+                val verify = hiddenEntryDao().list().blockingGet().map { it.path }
+                assertTrue(verify.contains("$newPath/accounts.txt"))
+                assertTrue(verify.contains("$newPath/2025/summary.txt"))
+                assertTrue(verify.contains(newPath))
+                assertTrue(verify.contains(hiddenSiblingFile))
+                assertFalse(verify.contains(hiddenFile))
+                assertFalse(verify.contains(hiddenNestedFile))
+                assertFalse(verify.contains(hiddenExactDirectory))
             }
         }
     }
