@@ -22,101 +22,79 @@ package com.amaze.filemanager.filesystem
 
 import android.content.Context
 import android.os.Build
-import android.util.Log
 import com.amaze.filemanager.fileoperations.exceptions.ShellNotRunningException
 import com.amaze.filemanager.filesystem.MakeDirectoryOperation.mkdir
 import com.amaze.filemanager.filesystem.root.RenameFileCommand.renameFile
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.OutputStream
-import java.nio.channels.FileChannel
+import java.security.MessageDigest
 
 object RenameOperation {
-    private val LOG = "RenameOperation"
+    private val LOG: Logger = LoggerFactory.getLogger(RenameOperation::class.java)
 
     /**
      * Copy a file. The target file may even be on external SD card for Kitkat.
      *
      * @param source The source file
      * @param target The target file
-     * @return true if the copying was successful.
+     * @return true only if the target holds the same content as the source.
      */
     @JvmStatic
     private fun copyFile(
         source: File,
         target: File,
         context: Context,
-    ): Boolean {
-        var inStream: FileInputStream? = null
-        var outStream: OutputStream? = null
-        var inChannel: FileChannel? = null
-        var outChannel: FileChannel? = null
+    ): Boolean =
         try {
-            inStream = FileInputStream(source)
-            // First try the normal way
-            if (FileProperties.isWritable(target)) {
-                // standard way
-                outStream = FileOutputStream(target)
-                inChannel = inStream.channel
-                outChannel = outStream.channel
-                inChannel.transferTo(0, inChannel.size(), outChannel)
-            } else {
-                outStream =
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                        // Storage Access Framework
-                        val targetDocument =
-                            ExternalSdCardOperation.getDocumentFile(target, false, context)
-                        targetDocument ?: throw IOException("Couldn't get DocumentFile")
-                        context.contentResolver.openOutputStream(targetDocument.uri)
-                    } else if (Build.VERSION.SDK_INT == Build.VERSION_CODES.KITKAT) {
-                        // Workaround for Kitkat ext SD card
-                        val uri = MediaStoreHack.getUriFromFile(target.absolutePath, context)
-                        uri ?: return false
-                        context.contentResolver.openOutputStream(uri)
-                    } else {
-                        return false
-                    }
-                if (outStream != null) {
-                    // Both for SAF and for Kitkat, write to output stream.
-                    val buffer = ByteArray(16384) // MAGIC_NUMBER
-                    var bytesRead: Int
-                    while (inStream.read(buffer).also { bytesRead = it } != -1) {
-                        outStream.write(buffer, 0, bytesRead)
-                    }
-                }
+            FileInputStream(source).use { input ->
+                openOutputStream(target, context).use { output -> input.copyTo(output) }
             }
+            hasSameContent(source, target)
         } catch (e: IOException) {
-            Log.e(
-                LOG,
-                "Error when copying file from ${source.absolutePath} to ${target.absolutePath}",
-                e,
-            )
-            return false
-        } finally {
-            try {
-                inStream?.close()
-            } catch (e: IOException) {
-                // ignore exception
-            }
-            try {
-                outStream?.close()
-            } catch (e: IOException) {
-                // ignore exception
-            }
-            try {
-                inChannel?.close()
-            } catch (e: IOException) {
-                // ignore exception
-            }
-            try {
-                outChannel?.close()
-            } catch (e: IOException) {
-                // ignore exception
-            }
+            LOG.error("Error when copying file while renaming", e)
+            false
+        } catch (e: SecurityException) {
+            LOG.error("No permission to copy file while renaming", e)
+            false
         }
-        return true
+
+    @Throws(IOException::class)
+    private fun openOutputStream(
+        target: File,
+        context: Context,
+    ): OutputStream {
+        // First try the normal way
+        if (FileProperties.isWritable(target)) {
+            return FileOutputStream(target)
+        }
+        val uri =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                // Storage Access Framework
+                ExternalSdCardOperation.getDocumentFile(target, false, context)?.uri
+            } else {
+                // Workaround for Kitkat ext SD card
+                MediaStoreHack.getUriFromFile(target.absolutePath, context)
+            }
+        return uri?.let { context.contentResolver.openOutputStream(it) }
+            ?: throw IOException("Couldn't open the target file")
+    }
+
+    @Throws(IOException::class)
+    private fun hasSameContent(
+        source: File,
+        target: File,
+    ): Boolean = source.length() == target.length() && sha256(source).contentEquals(sha256(target))
+
+    @Throws(IOException::class)
+    private fun sha256(file: File): ByteArray {
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.forEachBlock { buffer, bytesRead -> digest.update(buffer, 0, bytesRead) }
+        return digest.digest()
     }
 
     @JvmStatic
@@ -140,11 +118,13 @@ object RenameOperation {
     }
 
     /**
-     * Rename a folder. In case of extSdCard in Kitkat, the old folder stays in place, but files are
-     * moved.
+     * Rename a file or a folder.
      *
-     * @param source The source folder.
-     * @param target The target folder.
+     * The source is only deleted once all of its content is verified to be in the target. If
+     * that fails, the source is left untouched and the incomplete target is removed.
+     *
+     * @param source The source file or folder.
+     * @param target The target file or folder.
      * @return true if the renaming was successful.
      */
     @JvmStatic
@@ -172,29 +152,54 @@ object RenameOperation {
             if (document.renameTo(target.name)) {
                 return true
             }
+            // renameTo() may return false even when the rename is successful.
+            if (target.exists()) {
+                return !source.exists()
+            }
         }
 
         // Try the manual way, moving files individually.
+        return if (source.isDirectory) {
+            moveFolderContent(source, target, context)
+        } else {
+            moveFile(source, target, context)
+        }
+    }
+
+    private fun moveFile(
+        source: File,
+        target: File,
+        context: Context,
+    ): Boolean {
+        if (!copyFile(source, target, context)) {
+            DeleteOperation.deleteFile(target, context)
+            return false
+        }
+        DeleteOperation.deleteFile(source, context)
+        if (source.exists()) {
+            // Don't leave two copies behind
+            DeleteOperation.deleteFile(target, context)
+            return false
+        }
+        return true
+    }
+
+    private fun moveFolderContent(
+        source: File,
+        target: File,
+        context: Context,
+    ): Boolean {
+        val sourceFiles = source.listFiles() ?: return false
         if (!mkdir(target, context)) {
             return false
         }
-        val sourceFiles = source.listFiles() as Array<File>?
-        sourceFiles ?: return true
-        for (sourceFile in sourceFiles) {
-            val fileName = sourceFile.name
-            val targetFile = File(target, fileName)
-            if (!copyFile(sourceFile, targetFile, context)) {
-                // stop on first error
-                return false
-            }
+        if (!sourceFiles.all { copyFile(it, File(target, it.name), context) }) {
+            DeleteOperation.deleteFile(target, context)
+            return false
         }
         // Only after successfully copying all files, delete files on source folder.
-        for (sourceFile in sourceFiles) {
-            if (!DeleteOperation.deleteFile(sourceFile, context)) {
-                // stop on first error
-                return false
-            }
-        }
-        return true
+        val areFilesMoved = sourceFiles.all { DeleteOperation.deleteFile(it, context) }
+        // Unlike DeleteOperation, this only succeeds when the folder is really empty
+        return source.delete() && areFilesMoved
     }
 }
