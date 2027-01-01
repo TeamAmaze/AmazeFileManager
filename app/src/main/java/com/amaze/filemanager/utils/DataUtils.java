@@ -272,7 +272,7 @@ public class DataUtils {
     filesGridOrList = new ConcurrentInvertedRadixTree<>(new DefaultCharArrayNodeFactory());
     history.clear();
     storages = new ArrayList<>();
-    tree = new ConcurrentInvertedRadixTree<>(new DefaultCharArrayNodeFactory());
+    clearDrawerPaths();
     servers = new ArrayList<>();
     books = new ArrayList<>();
     accounts = new ArrayList<>();
@@ -534,6 +534,11 @@ public class DataUtils {
 
   public synchronized void setStorages(ArrayList<String> storages) {
     this.storages = storages;
+  }
+
+  /** Discard the path-to-ID mappings when the navigation menu is rebuilt. */
+  public void clearDrawerPaths() {
+    tree = new ConcurrentInvertedRadixTree<>(new DefaultCharArrayNodeFactory());
   }
 
   public boolean putDrawerPath(MenuItem item, String path) {

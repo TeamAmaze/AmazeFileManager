@@ -26,6 +26,13 @@ import androidx.lifecycle.ViewModel
 class DrawerViewModel : ViewModel() {
     private val menuMetadataMap = HashMap<HasherOfMenuItem, MenuMetadata>()
 
+    /** Keep the selected path across a rebuild, as menu IDs are assigned by position. */
+    fun resetDrawerMetadata(selected: MenuItem?): String? {
+        val path = selected?.let { menuMetadataMap[it.toNonLeaking()]?.path }
+        menuMetadataMap.clear()
+        return path
+    }
+
     fun getDrawerMetadata(item: MenuItem): MenuMetadata {
         return requireNotNull(menuMetadataMap[item.toNonLeaking()])
     }

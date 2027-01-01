@@ -27,6 +27,9 @@ import android.os.Bundle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.amaze.filemanager.ui.activities.AbstractMainActivityTestBase
 import com.amaze.filemanager.ui.activities.MainActivity
+import com.amaze.filemanager.utils.DataUtils
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,6 +39,38 @@ import org.robolectric.annotation.Config
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [M, P, R])
 class DrawerStateSaveTest : AbstractMainActivityTestBase() {
+    /** A deleted path must not select the bookmark that inherits its menu ID. */
+    @Test
+    fun removingSelectedBookmarkFallsBackToParentWhenItsIdIsReused() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val drawer = controller.get().drawer
+        val data = DataUtils.getInstance()
+        val originalBooks = data.books
+        val parent = "/storage/emulated/0/Media"
+        val music = arrayOf("Music", "$parent/Music")
+        val pictures = arrayOf("Pictures", "$parent/Pictures")
+        try {
+            data.books = arrayListOf(arrayOf("Media", parent), music, pictures)
+            drawer.refreshDrawer()
+            val parentId = requireNotNull(data.findLongestContainingDrawerItem(parent))
+            drawer.selectCorrectDrawerItemForPath(music[1])
+            val musicId = drawer.drawerSelectedItem
+            assertNotEquals(parentId, musicId)
+
+            data.books.remove(music)
+            drawer.refreshDrawer()
+            assertEquals(parentId, drawer.drawerSelectedItem)
+            drawer.selectCorrectDrawerItemForPath("${music[1]}/Album")
+            assertEquals(parentId, drawer.drawerSelectedItem)
+            drawer.selectCorrectDrawerItemForPath(pictures[1])
+            assertEquals(musicId, drawer.drawerSelectedItem)
+        } finally {
+            data.books = originalBooks
+            drawer.refreshDrawer()
+            controller.pause().stop().destroy()
+        }
+    }
+
     /** A pending drawer transaction must be dropped once the activity state is saved. */
     @Test
     fun drawerClosedAfterStateSaveDoesNotCommitPendingTransaction() {
