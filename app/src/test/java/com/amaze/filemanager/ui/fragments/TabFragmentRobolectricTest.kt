@@ -122,22 +122,18 @@ class TabFragmentRobolectricTest : AbstractMainActivityTestBase() {
     @Test
     fun testRepeatedNavigationKeepsSavedStateBounded() {
         scenario.onActivity { activity ->
-            fun saveRegisteredKeyCount(): Int {
+            fun registeredKeyCount(): Int {
                 val outState = Bundle()
-                activity.savedStateRegistry.performSave(outState)
-                val registryBundle =
-                    outState
-                        .getBundle("androidx.lifecycle.BundlableSavedStateRegistry.key")
-                        ?.getBundle("android:support:activity-result")
-                return registryBundle
-                    ?.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS")
+                activity.activityResultRegistry.onSaveInstanceState(outState)
+                return outState
+                    .getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS")
                     ?.size ?: 0
             }
 
             activity.goToMain(null)
             activity.supportFragmentManager.executePendingTransactions()
             val baselineFragmentCount = activity.supportFragmentManager.fragments.size
-            val baselineRegisteredKeys = saveRegisteredKeyCount()
+            val baselineRegisteredKeys = registeredKeyCount()
 
             repeat(15) {
                 activity.supportFragmentManager
@@ -148,7 +144,7 @@ class TabFragmentRobolectricTest : AbstractMainActivityTestBase() {
                 activity.supportFragmentManager.executePendingTransactions()
             }
 
-            val finalRegisteredKeys = saveRegisteredKeyCount()
+            val finalRegisteredKeys = registeredKeyCount()
             assertEquals(0, activity.supportFragmentManager.backStackEntryCount)
             assertEquals(baselineFragmentCount, activity.supportFragmentManager.fragments.size)
             assertTrue(
