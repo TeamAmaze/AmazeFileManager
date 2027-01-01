@@ -67,7 +67,6 @@ import androidx.annotation.VisibleForTesting;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.preference.PreferenceManager;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
@@ -113,7 +112,7 @@ public class TabFragment extends Fragment {
       LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
     rootView = (ViewGroup) inflater.inflate(R.layout.tabfragment, container, false);
 
-    fragmentManager = requireActivity().getSupportFragmentManager();
+    fragmentManager = getChildFragmentManager();
     dragPlaceholder = rootView.findViewById(R.id.drag_placeholder);
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -137,7 +136,7 @@ public class TabFragment extends Fragment {
     requireMainActivity().supportInvalidateOptionsMenu();
     viewPager.registerOnPageChangeCallback(new OnPageChangeCallbackImpl());
 
-    sectionsPagerAdapter = new ScreenSlidePagerAdapter(requireActivity());
+    sectionsPagerAdapter = new ScreenSlidePagerAdapter(this);
     if (savedInstanceState == null) {
       int lastOpenTab = sharedPrefs.getInt(PREFERENCE_CURRENT_TAB, DEFAULT_CURRENT_TAB);
       MainActivity.currentTab = lastOpenTab;
@@ -162,8 +161,6 @@ public class TabFragment extends Fragment {
       } catch (Exception e) {
         LOG.warn("failed to clear fragments", e);
       }
-
-      sectionsPagerAdapter = new ScreenSlidePagerAdapter(requireActivity());
 
       viewPager.setAdapter(sectionsPagerAdapter);
       int pos1 = savedInstanceState.getInt(KEY_POSITION, 0);
@@ -195,6 +192,9 @@ public class TabFragment extends Fragment {
 
   @Override
   public void onDestroyView() {
+    if (viewPager != null) {
+      viewPager.setAdapter(null);
+    }
     indicator = null; // Free the strong reference
     sharedPrefs.edit().putInt(PREFERENCE_CURRENT_TAB, MainActivity.currentTab).apply();
     super.onDestroyView();
@@ -243,20 +243,22 @@ public class TabFragment extends Fragment {
     }
 
     if (fragments.size() != 0) {
-      if (fragmentManager == null) {
+      if (fragmentManager == null || !isAdded()) {
         return;
       }
 
       fragmentManager.executePendingTransactions();
 
       try {
-        if (fragments.get(0) != null && fragments.get(0).isAdded()) {
+        if (fragments.size() > 0 && fragments.get(0) != null && fragments.get(0).isAdded()) {
           fragmentManager.putFragment(outState, KEY_FRAGMENT_0, fragments.get(0));
         }
-        if (fragments.get(1) != null && fragments.get(1).isAdded()) {
+        if (fragments.size() > 1 && fragments.get(1) != null && fragments.get(1).isAdded()) {
           fragmentManager.putFragment(outState, KEY_FRAGMENT_1, fragments.get(1));
         }
-        outState.putInt(KEY_POSITION, viewPager.getCurrentItem());
+        if (viewPager != null) {
+          outState.putInt(KEY_POSITION, viewPager.getCurrentItem());
+        }
       } catch (IllegalStateException e) {
         LOG.warn("Failed to save fragment states", e);
       }
@@ -376,8 +378,8 @@ public class TabFragment extends Fragment {
   }
 
   private class ScreenSlidePagerAdapter extends FragmentStateAdapter {
-    public ScreenSlidePagerAdapter(FragmentActivity fragmentActivity) {
-      super(fragmentActivity);
+    public ScreenSlidePagerAdapter(@NonNull Fragment fragment) {
+      super(fragment);
     }
 
     @Override
