@@ -308,6 +308,19 @@ public class DataUtils {
     return -1;
   }
 
+  /** Remove the exact bookmark even if earlier edits have changed its position. */
+  public void removeBook(String name, String path) {
+    synchronized (books) {
+      for (int i = 0; i < books.size(); i++) {
+        String[] book = books.get(i);
+        if (book[0].equals(name) && book[1].equals(path)) {
+          books.remove(i);
+          return;
+        }
+      }
+    }
+  }
+
   public void removeBook(int i) {
     synchronized (books) {
       if (books.size() > i) books.remove(i);
