@@ -31,7 +31,7 @@ class UnknownCompressedHelperCallableTest : AbstractCompressedHelperCallableTest
      */
     @Test
     fun testExtract() {
-        listOf("lzma", "gz", "xz", "bz2").forEach { ext ->
+        listOf("lzma", "gz", "xz", "bz2", "zst").forEach { ext ->
             doTestExtract(
                 UnknownCompressedFileHelperCallable(
                     File(
