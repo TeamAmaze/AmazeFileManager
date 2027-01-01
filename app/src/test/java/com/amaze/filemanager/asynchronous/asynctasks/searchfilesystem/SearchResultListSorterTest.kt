@@ -25,6 +25,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.amaze.filemanager.adapters.data.LayoutElementParcelable
 import com.amaze.filemanager.fileoperations.filesystem.OpenMode
+import com.amaze.filemanager.filesystem.HybridFileParcelable
 import com.amaze.filemanager.filesystem.files.sort.DirSortBy
 import com.amaze.filemanager.filesystem.files.sort.SortBy
 import com.amaze.filemanager.filesystem.files.sort.SortOrder
@@ -60,6 +61,30 @@ class SearchResultListSorterTest {
         val matcher = pattern.matcher(fileName)
         matcher.find()
         return matcher.start()..matcher.end()
+    }
+
+    @Test
+    fun testSortBySizeReversesFoldersAndFilesIncludingTies() {
+        fun result(
+            path: String,
+            size: Long,
+            directory: Boolean = false,
+        ) = SearchResult(HybridFileParcelable(path, "", 0L, size, directory), 0..4)
+
+        val large = result("/item-a", 900L)
+        val folder = result("/item-b", 0L, directory = true)
+        val empty = result("/item-c", 0L)
+        val otherFolder = result("/item-d", 42L, directory = true)
+        val first = result("/one/item-e", 1L)
+        val second = result("/two/item-e", 1L)
+        val sameSize = result("/item-f", 1L)
+        val results = listOf(large, folder, empty, sameSize, second, otherFolder, first)
+        val expected = listOf(folder, otherFolder, empty, first, second, sameSize, large)
+
+        fun sorter(order: SortOrder) = SearchResultListSorter(DirSortBy.NONE_ON_TOP, SortType(SortBy.SIZE, order), "item")
+
+        Assert.assertEquals(expected, results.sortedWith(sorter(SortOrder.ASC)))
+        Assert.assertEquals(expected.reversed(), results.sortedWith(sorter(SortOrder.DESC)))
     }
 
     /**

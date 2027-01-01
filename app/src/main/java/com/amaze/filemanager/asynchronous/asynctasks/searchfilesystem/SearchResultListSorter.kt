@@ -34,6 +34,13 @@ class SearchResultListSorter(
 ) : Comparator<SearchResult> {
     private val fileListSorter: FileListSorter by lazy { FileListSorter(dirArg, sortType) }
 
+    private val sizeComparator: Comparator<SearchResult> by lazy {
+        // A null key groups folders before even zero-byte files without using folder sizes.
+        compareBy<SearchResult> { if (it.file.isDirectory()) null else it.file.getSize() }
+            .thenBy(String.CASE_INSENSITIVE_ORDER) { it.file.getParcelableName() }
+            .thenBy { it.file.path }
+    }
+
     private val relevanceComparator: Comparator<SearchResult> by lazy {
         Comparator { o1, o2 ->
             val currentTime = Date().time
@@ -88,6 +95,10 @@ class SearchResultListSorter(
         result1: SearchResult,
         result2: SearchResult,
     ): Int {
+        if (sortType.sortBy == SortBy.SIZE && dirArg == DirSortBy.NONE_ON_TOP) {
+            return sortType.sortOrder.sortFactor * sizeComparator.compare(result1, result2)
+        }
+
         return when (sortType.sortBy) {
             SortBy.RELEVANCE -> relevanceComparator.compare(result1, result2)
             SortBy.SIZE, SortBy.TYPE, SortBy.LAST_MODIFIED, SortBy.NAME ->
