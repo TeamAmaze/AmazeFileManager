@@ -20,12 +20,15 @@
 
 package com.amaze.filemanager.ui.fragments
 
+import android.os.Bundle
 import androidx.test.core.app.ActivityScenario
 import androidx.viewpager2.widget.ViewPager2
 import com.amaze.filemanager.R
 import com.amaze.filemanager.ui.activities.AbstractMainActivityTestBase
 import com.amaze.filemanager.ui.activities.MainActivity
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -102,13 +105,57 @@ class TabFragmentRobolectricTest : AbstractMainActivityTestBase() {
                     .findFragmentById(R.id.content_frame) as TabFragment
 
             // detach fragment from FragmentManager
-            activity.supportFragmentManager.beginTransaction().apply {
+            tabFragment.childFragmentManager.beginTransaction().apply {
                 tabFragment.fragments.firstOrNull()?.let { detach(it) }
                 commit()
             }
 
             // Trigger configuration save
             activity.recreate()
+        }
+    }
+
+    /**
+     * Check that repeated navigation between other drawer fragments and [TabFragment]
+     * does not leak back-stack entries, orphaned fragments, or ActivityResultRegistry keys.
+     */
+    @Test
+    fun testRepeatedNavigationKeepsSavedStateBounded() {
+        scenario.onActivity { activity ->
+            fun saveRegisteredKeyCount(): Int {
+                val outState = Bundle()
+                activity.savedStateRegistry.performSave(outState)
+                val registryBundle =
+                    outState
+                        .getBundle("androidx.lifecycle.BundlableSavedStateRegistry.key")
+                        ?.getBundle("android:support:activity-result")
+                return registryBundle
+                    ?.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS")
+                    ?.size ?: 0
+            }
+
+            activity.goToMain(null)
+            activity.supportFragmentManager.executePendingTransactions()
+            val baselineFragmentCount = activity.supportFragmentManager.fragments.size
+            val baselineRegisteredKeys = saveRegisteredKeyCount()
+
+            repeat(15) {
+                activity.supportFragmentManager
+                    .beginTransaction()
+                    .replace(R.id.content_frame, FtpServerFragment())
+                    .commitNow()
+                activity.goToMain(null)
+                activity.supportFragmentManager.executePendingTransactions()
+            }
+
+            val finalRegisteredKeys = saveRegisteredKeyCount()
+            assertEquals(0, activity.supportFragmentManager.backStackEntryCount)
+            assertEquals(baselineFragmentCount, activity.supportFragmentManager.fragments.size)
+            assertTrue(
+                "Expected ActivityResult keys to stay bounded " +
+                    "(baseline=$baselineRegisteredKeys, final=$finalRegisteredKeys)",
+                finalRegisteredKeys <= baselineRegisteredKeys + 2,
+            )
         }
     }
 }

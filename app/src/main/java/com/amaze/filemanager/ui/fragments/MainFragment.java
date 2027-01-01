@@ -126,7 +126,6 @@ import androidx.core.graphics.drawable.IconCompat;
 import androidx.core.util.Pair;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
-import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.DefaultItemAnimator;
@@ -151,7 +150,6 @@ public class MainFragment extends Fragment
         AdjustListViewForTv<ItemViewHolder> {
 
   private static final Logger LOG = LoggerFactory.getLogger(MainFragment.class);
-  private static final String KEY_FRAGMENT_MAIN = "main";
 
   /** Key for boolean in arguments whether to hide the FAB if this {@link MainFragment} is shown */
   public static final String BUNDLE_HIDE_FAB = "hideFab";
@@ -304,15 +302,6 @@ public class MainFragment extends Fragment
     listView.setItemAnimator(animator);
     mToolbarContainer.getViewTreeObserver().addOnGlobalLayoutListener(this);
     loadViews();
-  }
-
-  @Override
-  public void onSaveInstanceState(@NonNull Bundle outState) {
-    super.onSaveInstanceState(outState);
-
-    FragmentManager fragmentManager = requireActivity().getSupportFragmentManager();
-    fragmentManager.executePendingTransactions();
-    fragmentManager.putFragment(outState, KEY_FRAGMENT_MAIN, this);
   }
 
   public void stopAnimation() {
